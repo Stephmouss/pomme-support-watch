@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Configurez votre HomePod, HomePod mini, Apple HomeView ou Apple TV en tant que concentrateur - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Configurez votre HomePod, HomePod mini, Apple HomeView ou Apple TV en tant que concentrateur - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/102557">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+20 ajouts</span>
+      <span class="badge removed">−24 suppressions</span>
+      <span class="badge">2 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="diff-line previous removed"><span class="line-number">1</span><code class="line-text"># Configure<mark class="inline-remove">r</mark> votre HomePod, HomePod mini ou Apple TV en tant que concentrateur</code></div>
+<div class="diff-line current added"><span class="line-number">1</span><code class="line-text"># Configure<mark class="inline-add">z</mark> votre HomePod, HomePod mini<mark class="inline-add">, Apple HomeView</mark> ou Apple TV en tant que concentrateur</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">3</span><code class="line-text"><mark class="inline-remove">C</mark>onfigurez un concentrateur <mark class="inline-remove">pour contrôler vos accessoires de maison connectée </mark>lorsque vous <mark class="inline-remove">ê</mark>te<mark class="inline-remove">s</mark> <mark class="inline-remove">abse</mark>n<mark class="inline-remove">t d</mark>e <mark class="inline-remove">votr</mark>e d<mark class="inline-remove">omicile, p</mark>a<mark class="inline-remove">rtager</mark> l<mark class="inline-remove">e contrôle de vos accessoires avec d</mark>’a<mark class="inline-remove">utres</mark> <mark class="inline-remove">per</mark>son<mark class="inline-remove">nes et automatiser vos accessoires pour les utiliser comme vous le souhaitez</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">3</span><code class="line-text"><mark class="inline-add">Le HomePod et le HomeView deviennent automatiquement des concentrateurs lorsque vous les c</mark>onfigurez<mark class="inline-add">. L’Apple TV devient</mark> un concentrateur lorsque vous <mark class="inline-add">l’ajou</mark>te<mark class="inline-add">z</mark> <mark class="inline-add">à u</mark>ne <mark class="inline-add">pièc</mark>e da<mark class="inline-add">ns</mark> l’a<mark class="inline-add">pp</mark> <mark class="inline-add">Mai</mark>son.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">5</span><code class="line-text"><mark class="inline-remove">-</mark> <mark class="inline-remove">[À propos des</mark> concentrateur<mark class="inline-remove">s</mark> e<mark class="inline-remove">t</mark> <mark class="inline-remove">de</mark>s accessoires <mark class="inline-remove">Mat</mark>te<mark class="inline-remove">r](h</mark>ttp<mark class="inline-remove">s://suppo</mark>rt<mark class="inline-remove">.</mark>a<mark class="inline-remove">pp</mark>le<mark class="inline-remove">.</mark>c<mark class="inline-remove">om/fr-fr/102557#</mark>a<mark class="inline-remove">bo</mark>ut<mark class="inline-remove">-</mark>mat<mark class="inline-remove">t</mark>er<mark class="inline-remove">)</mark></code></div>
+<div class="diff-line current added"><span class="line-number">5</span><code class="line-text"><mark class="inline-add">Configurez</mark> <mark class="inline-add">un</mark> concentrateur <mark class="inline-add">pour contrôl</mark>e<mark class="inline-add">r</mark> <mark class="inline-add">vo</mark>s accessoires <mark class="inline-add">in</mark>te<mark class="inline-add">lligen</mark>t<mark class="inline-add">s à dis</mark>t<mark class="inline-add">ance, </mark>p<mark class="inline-add">a</mark>rta<mark class="inline-add">ger </mark>l<mark class="inline-add">’accès av</mark>ec<mark class="inline-add"> d’</mark>aut<mark class="inline-add">res personnes et auto</mark>mat<mark class="inline-add">is</mark>er<mark class="inline-add"> vos accessoires pour qu’ils fassent ce que vous voulez, quand vous le voulez.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">7</span><code class="line-text">- [Configurer <mark class="inline-remove">un</mark> HomePod <mark class="inline-remove">mini </mark>ou <mark class="inline-remove">un</mark> Home<mark class="inline-remove">P</mark>o<mark class="inline-remove">d en tant qu</mark>e concentrateur](https://support.apple.com/fr-fr/102557#homepod)</code></div>
+<div class="diff-line current added"><span class="line-number">7</span><code class="line-text">- [Configurer <mark class="inline-add">le</mark> HomePod ou <mark class="inline-add">la</mark> Home<mark class="inline-add">View c</mark>o<mark class="inline-add">mm</mark>e concentrateur](https://support.apple.com/fr-fr/102557#homepod)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">9</span><code class="line-text">- [Configurer une Apple TV en tant que concentrateur](https://support.apple.com/fr-fr/102557#appletv)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">9</span><code class="line-text">- [Configurer une Apple TV en tant que concentrateur](https://support.apple.com/fr-fr/102557#appletv)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">11</span><code class="line-text">- [Afficher et sélectionner un concentrateur préféré](https://support.apple.com/fr-fr/102557#preferred-hub)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">11</span><code class="line-text">- [Afficher et sélectionner un concentrateur préféré](https://support.apple.com/fr-fr/102557#preferred-hub)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">13</span><code class="line-text">- [À propos des concentrateurs avec des accessoires Matter](https://support.apple.com/fr-fr/102557#about-matter)</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">13</span><code class="line-text">- [Si votre concentrateur ne fonctionne pas comme prévu](https://support.apple.com/fr-fr/102557#help)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">15</span><code class="line-text">- [Si votre concentrateur ne fonctionne pas comme prévu](https://support.apple.com/fr-fr/102557#help)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">15</span><code class="line-text">## <mark class="inline-remove">À</mark> <mark class="inline-remove">pr</mark>o<mark class="inline-remove">p</mark>o<mark class="inline-remove">s</mark> <mark class="inline-remove">d</mark>e<mark class="inline-remove">s</mark> concentrateur<mark class="inline-remove">s et des accessoires Matter</mark></code></div>
+<div class="diff-line current added"><span class="line-number">17</span><code class="line-text">## <mark class="inline-add">Configurer</mark> <mark class="inline-add">un H</mark>o<mark class="inline-add">meP</mark>o<mark class="inline-add">d</mark> <mark class="inline-add">ou un Hom</mark>e<mark class="inline-add">View comme</mark> concentrateur</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">17</span><code class="line-text"><mark class="inline-remove">- P</mark>ou<mark class="inline-remove">r pouvoir ajout</mark>e<mark class="inline-remove">r des accessoires Matter à l’app Maison, il</mark> vous <mark class="inline-remove">faut </mark>configurer un concentrateur.</code></div>
+<div class="diff-line current added"><span class="line-number">19</span><code class="line-text"><mark class="inline-add">L</mark>o<mark class="inline-add">rsq</mark>ue vous <mark class="inline-add">[</mark>configure<mark class="inline-add">z le HomePod mini et le HomePod](https://suppo</mark>r<mark class="inline-add">t.apple.com/fr-fr/111110)</mark> <mark class="inline-add">o</mark>u<mark class="inline-add"> [co</mark>n<mark class="inline-add">figurez HomeView](https://support.apple.com/fr-fr/122786) ,* ils deviennent automatiquement des</mark> concentrateur<mark class="inline-add">s</mark>.</code></div>
+<div class="diff-line previous removed"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">19</span><code class="line-text">- Les accessoires Matter compatibles Thread nécessitent un concentrateur compatible Thread, comme un HomePod mini, une Apple TV 4K (3e génération) Wi-Fi + Ethernet ou un routeur de bordure tiers.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">21</span><code class="line-text">## Configurer un HomePod mini ou un HomePod en tant que concentrateur</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text">Lorsque vous [configurez le HomePod mini et le HomePod](https://support.apple.com/fr-fr/111110) *, ils deviennent automatiquement des concentrateurs.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">25</span><code class="line-text">## Configurer une Apple TV en tant que concentrateur</code></div>
+<div class="diff-line current unchanged"><span class="line-number">21</span><code class="line-text">## Configurer une Apple TV en tant que concentrateur</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">27</span><code class="line-text">- Ouvrez Réglages sur l’Apple TV.</code></div>
+<div class="diff-line current added"><span class="line-number">23</span><code class="line-text">- Ouvrez Réglages sur l’Apple TV.<mark class="inline-add">*</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">29</span><code class="line-text">- Sélectionnez AirPlay et Apple Home.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">25</span><code class="line-text">- Sélectionnez AirPlay et Apple Home.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">31</span><code class="line-text">- Sélectionnez Pièce, puis choisissez une pièce ou ajoutez-en une nouvelle.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">27</span><code class="line-text">- Sélectionnez Pièce, puis choisissez une pièce ou ajoutez-en une nouvelle.</code></div>
+<div class="diff-line previous removed"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">33</span><code class="line-text">L’Apple TV* devient un concentrateur lorsque vous l’ajoutez à une pièce dans l’app Maison.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">35</span><code class="line-text">## Afficher et sélectionner un concentrateur préféré</code></div>
+<div class="diff-line current unchanged"><span class="line-number">29</span><code class="line-text">## Afficher et sélectionner un concentrateur préféré</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">39</span><code class="line-text">- Touchez ou cliquez sur le bouton Plus .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">33</span><code class="line-text">- Touchez ou cliquez sur le bouton Plus .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">41</span><code class="line-text">[Image: null]</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">43</span><code class="line-text">- Sélectionnez Réglages du domicile , puis Concentrateurs et ponts .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">35</span><code class="line-text">- Sélectionnez Réglages du domicile , puis Concentrateurs et ponts .</code></div>
+<div class="diff-line previous removed"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">45</span><code class="line-text">[Image: null]</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">47</span><code class="line-text">- Votre concentrateur actif apparaît en haut de l’écran. Vous pouvez désactiver la sélection automatique pour sélectionner manuellement un concentrateur.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">37</span><code class="line-text">- Votre concentrateur actif apparaît en haut de l’écran. Vous pouvez désactiver la sélection automatique pour sélectionner manuellement un concentrateur.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">39</span><code class="line-text">## À propos des concentrateurs avec des accessoires Matter</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">41</span><code class="line-text">- Pour pouvoir ajouter des accessoires Matter à l’app Maison, il vous faut configurer un concentrateur.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">43</span><code class="line-text">- Les accessoires Matter compatibles Thread nécessitent un concentrateur compatible Thread, tel qu’un HomePod mini ou une Apple TV 4K (3e génération ou ultérieure) Wi-Fi + Ethernet, ou un routeur de bordure tiers pris en charge.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">49</span><code class="line-text">## Si votre concentrateur ne fonctionne pas comme prévu</code></div>
+<div class="diff-line current unchanged"><span class="line-number">45</span><code class="line-text">## Si votre concentrateur ne fonctionne pas comme prévu</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">51</span><code class="line-text">- Seuls les propriétaires du domicile peuvent ajouter un HomePod ou une Apple TV à l’app Maison pour les configurer comme concentrateurs. Ouvrez l’app Maison sur votre iPhone, iPad ou Mac, touchez ou cliquez sur le bouton Plus, puis sélectionnez Réglages du domicile pour afficher la ou le propriétaire du domicile.</code></div>
+<div class="diff-line current added"><span class="line-number">47</span><code class="line-text">- Seul<mark class="inline-add">e</mark>s l<mark class="inline-add">es personn</mark>es propriétaires du domicile peuvent ajouter un HomePod<mark class="inline-add">, un HomeView</mark> ou une Apple TV à l’app Maison pour les configurer comme concentrateurs<mark class="inline-add"> du domicile</mark>. Ouvrez l’app Maison sur votre iPhone, iPad ou Mac, touchez ou cliquez sur le bouton Plus, puis sélectionnez Réglages du domicile pour afficher la ou le propriétaire du domicile.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">53</span><code class="line-text">- Si vous <mark class="inline-remove">êt</mark>e<mark class="inline-remove">s la ou</mark> le<mark class="inline-remove"> propriétaire du</mark> domicile et que vous ne p<mark class="inline-remove">ou</mark>vez pas ajouter l’Apple TV à une pièce d<mark class="inline-remove">e</mark> l’app <mark class="inline-remove">D</mark>o<mark class="inline-remove">micile</mark>, accédez à Réglages <mark class="inline-remove">&gt;</mark> Utilisateurs et comptes<mark class="inline-remove"> sur l’Apple TV</mark> et assurez-vous que votre nom est sélectionné sous Utilisateur par défaut. Découvrez comment modifier l<mark class="inline-remove">’ut</mark>il<mark class="inline-remove">isateur ou l’utilisatrice</mark> par défaut sur l’Apple TV.</code></div>
+<div class="diff-line current added"><span class="line-number">49</span><code class="line-text">- Si vous <mark class="inline-add">posséd</mark>e<mark class="inline-add">z</mark> le domicile et que vous ne p<mark class="inline-add">ar</mark>v<mark class="inline-add">en</mark>ez pas<mark class="inline-add"> à</mark> ajouter l’Apple TV à une pièce d<mark class="inline-add">ans</mark> l’app <mark class="inline-add">Mais</mark>o<mark class="inline-add">n</mark>, accédez à Réglages<mark class="inline-add">,</mark> <mark class="inline-add">puis à</mark> Utilisateurs et comptes<mark class="inline-add">,</mark> et assurez-vous que votre nom est sélectionné sous Utilisateur par défaut. <mark class="inline-add">[</mark>Découvrez comment modifier l<mark class="inline-add">e prof</mark>il par défaut sur l’Apple TV<mark class="inline-add">](https://support</mark>.<mark class="inline-add">apple.com/guide/tv/change-the-default-profile-atvbe8e26fee/tvos) .</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">55</span><code class="line-text">- <mark class="inline-remove">I</mark>n<mark class="inline-remove">stal</mark>le<mark class="inline-remove">z</mark> la dernière version du logiciel<mark class="inline-remove"> sur votre HomePod, HomePod mini, Apple TV ou iPad</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">51</span><code class="line-text">- <mark class="inline-add">Mettez à jour votre HomePod, HomePod mi</mark>n<mark class="inline-add">i, HomeView ou App</mark>le<mark class="inline-add"> TV vers</mark> la dernière version du logiciel.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">57</span><code class="line-text">- Redémarrez votre HomePod, HomePod mini, Apple TV<mark class="inline-remove"> ou iPad</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">53</span><code class="line-text">- Redémarrez votre HomePod, HomePod mini, <mark class="inline-add">HomeView ou </mark>Apple TV.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">59</span><code class="line-text">- Vérifiez que l’appareil configuré en tant que concentrateur se trouve bien à votre domicile, et qu’il est [connecté à votre réseau Wi-Fi](https://support.apple.com/fr-fr/111107) et allumé.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">55</span><code class="line-text">- Vérifiez que l’appareil configuré en tant que concentrateur se trouve bien à votre domicile, et qu’il est [connecté à votre réseau Wi-Fi](https://support.apple.com/fr-fr/111107) et allumé.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">61</span><code class="line-text">- Activez le [trousseau iCloud](https://support.apple.com/fr-fr/109016) et [l’identification à deux facteurs pour votre compte Apple](https://support.apple.com/fr-fr/102660) .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">57</span><code class="line-text">- Activez le [trousseau iCloud](https://support.apple.com/fr-fr/109016) et [l’identification à deux facteurs pour votre compte Apple](https://support.apple.com/fr-fr/102660) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">63</span><code class="line-text">* Le HomePod mini, le HomePod et l’Apple TV ne sont pas disponibles dans tous les pays <mark class="inline-remove">et</mark> toutes les régions.</code></div>
+<div class="diff-line current added"><span class="line-number">59</span><code class="line-text">* Le HomePod mini, le HomePod<mark class="inline-add">, la HomeView</mark> et l’Apple TV ne sont pas disponibles dans tous les pays <mark class="inline-add">ou</mark> toutes les régions.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">65</span><code class="line-text">Les informations se rapportant à des produits non fabriqués par Apple, ou à des sites Web indépendants qui ne sont ni contrôlés ni testés par Apple, sont fournies uniquement à titre indicatif et ne constituent aucune recommandation. Apple ne saurait être tenu responsable de problèmes liés à l’utilisation de tels sites ou produits tiers, ou à leurs performances. Apple ne garantit en aucune façon la fiabilité d’un site Web tiers ni l’exactitude des informations que ce dernier propose. [Contactez le fournisseur](https://support.apple.com/fr-fr/103190) pour plus d’informations.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">61</span><code class="line-text">Les informations se rapportant à des produits non fabriqués par Apple, ou à des sites Web indépendants qui ne sont ni contrôlés ni testés par Apple, sont fournies uniquement à titre indicatif et ne constituent aucune recommandation. Apple ne saurait être tenu responsable de problèmes liés à l’utilisation de tels sites ou produits tiers, ou à leurs performances. Apple ne garantit en aucune façon la fiabilité d’un site Web tiers ni l’exactitude des informations que ce dernier propose. [Contactez le fournisseur](https://support.apple.com/fr-fr/103190) pour plus d’informations.</code></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
