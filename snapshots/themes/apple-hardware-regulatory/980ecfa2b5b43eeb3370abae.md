@@ -45,12 +45,40 @@ Category: Electronic regulatory labels
       "originalFileName": "18_UKR_A3376_2026-10-22_CHN.png"
     },
     {
-      "fileId": "eLabels/A3376_10272026_1793292869540/19_NGA_A3376_2026-11-05_CHN_1794418800594.png",
+      "fileId": "eLabels/A3376_10272026_1793292869540/19_NGA_A3376_2026-11-05_CHN.png",
       "originalFileName": "19_NGA_A3376_2026-11-05_CHN.png"
     },
     {
       "fileId": "eLabels/A3376_10272026_1793292869540/1_US_A3376_2026-07-24_CHN.png",
       "originalFileName": "1_US_A3376_2026-07-24_CHN.png"
+    },
+    {
+      "fileId": "eLabels/A3376_10272026_1793292869540/20_MZB_A3376_2026-11-17_CHN.png",
+      "originalFileName": "20_MZB_A3376_2026-11-17_CHN.png"
+    },
+    {
+      "fileId": "eLabels/A3376_10272026_1793292869540/21_ZMB_A3376_2026-11-17_CHN.png",
+      "originalFileName": "21_ZMB_A3376_2026-11-17_CHN.png"
+    },
+    {
+      "fileId": "eLabels/A3376_10272026_1793292869540/22_TAN_A3376_2026-11-17_CHN.png",
+      "originalFileName": "22_TAN_A3376_2026-11-17_CHN.png"
+    },
+    {
+      "fileId": "eLabels/A3376_10272026_1793292869540/23_COR_A3376_2026-12-01_CHN.png",
+      "originalFileName": "23_COR_A3376_2026-12-01_CHN.png"
+    },
+    {
+      "fileId": "eLabels/A3376_10272026_1793292869540/24_MAL_A3376_2026-12-01_CHN.png",
+      "originalFileName": "24_MAL_A3376_2026-12-01_CHN.png"
+    },
+    {
+      "fileId": "eLabels/A3376_10272026_1793292869540/25_IND_A3376_2026-12-01_CHN.png",
+      "originalFileName": "25_IND_A3376_2026-12-01_CHN.png"
+    },
+    {
+      "fileId": "eLabels/A3376_10272026_1793292869540/26_IND_A3376_2026-12-01_VNM.png",
+      "originalFileName": "26_IND_A3376_2026-12-01_VNM.png"
     },
     {
       "fileId": "eLabels/A3376_10272026_1793292869540/2_CAN_A3376_2026-07-24_CHN.png",
