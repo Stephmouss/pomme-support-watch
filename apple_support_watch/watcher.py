@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .diffing import unified_changes, write_html_diff
-from .discovery import publication_date, search_candidates
+from .discovery import linked_candidates, merge_candidates, publication_date, search_candidates
 from .extract import article_id_from_url, extract_article
 from .feeds import write_feed
 from .http import HttpClient
@@ -186,9 +186,9 @@ class Watcher:
         )
 
     def _discover_recent(self, source: Source, state: dict, ids: list[str], timestamp: str,
-                         events: list[Event]) -> None:
+                         events: list[Event], *, days: int = 14, batch_size: int | None = None) -> None:
         today = date.fromisoformat(timestamp[:10])
-        cutoff = today - timedelta(days=14)
+        cutoff = today - timedelta(days=days)
         records = state["articles"]
         deferred = state.setdefault("discovery_retry_after", {})
         for url in list(deferred):
@@ -197,7 +197,8 @@ class Watcher:
 
         urls = [f"https://support.apple.com/{source.locale}/{article_id}" for article_id in ids]
         unseen = [url for url in urls if url not in records and url not in deferred]
-        for url in unseen[:int(self.config.get("discovery_batch_size", 30))]:
+        limit = int(self.config.get("discovery_batch_size", 30)) if batch_size is None else batch_size
+        for url in unseen[:limit]:
             try:
                 article = extract_article(self.client.get_text(url), url, source.locale, verify_canonical=True)
             except Exception:
@@ -276,6 +277,15 @@ class Watcher:
             fetched_maps[source.locale] = fetch_articles(self.client, source.index, source.locale)
 
         candidate_ids, discovery_errors = search_candidates(self.client, self.config.get("discovery_queries", []))
+        localized: dict[str, list[str]] = {}
+        for source in sources:
+            queries = self.config.get("localized_discovery_queries", {}).get(source.locale, [])
+            if queries:
+                ids, errors = search_candidates(self.client, queries, source.locale)
+                localized[source.locale] = ids
+                discovery_errors.update({f"{source.locale}: {query}": error for query, error in errors.items()})
+        linked_ids, hub_errors = linked_candidates(self.client, self.config.get("discovery_hubs", []))
+        discovery_errors.update(hub_errors)
 
         for source in sources:
             current = fetched_maps[source.locale]
@@ -381,8 +391,12 @@ class Watcher:
                     events.insert(0, event)
                     self.created_events.append(event)
 
-            if candidate_ids:
-                self._discover_recent(source, state, candidate_ids, timestamp, events)
+            # Official indexes have their own budget and a longer recovery window.
+            if linked_ids:
+                self._discover_recent(source, state, linked_ids, timestamp, events, days=35, batch_size=12)
+            ids = merge_candidates(localized.get(source.locale, []), candidate_ids)
+            if ids:
+                self._discover_recent(source, state, ids, timestamp, events)
             state["last_success"] = timestamp
             state["sitemap_count"] = len(current)
             if not self.dry_run:
@@ -398,7 +412,9 @@ class Watcher:
                 self._save_events(locale, events)
 
         status = {"last_success": timestamp, "sources": {},
-                  "discovery": {"candidates": len(candidate_ids), "errors": discovery_errors}}
+                  "discovery": {"candidates": len(candidate_ids),
+                                "localized_candidates": {locale: len(ids) for locale, ids in localized.items()},
+                                "index_candidates": len(linked_ids), "errors": discovery_errors}}
         for source in sources:
             records = states[source.locale].get("articles", {})
             status["sources"][source.locale] = {

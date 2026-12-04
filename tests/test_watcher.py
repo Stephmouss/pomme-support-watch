@@ -133,6 +133,51 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual((self.root / "public/feeds/en-us-new.xml").read_text().count("[NEW]"), 1)
         self.assertNotIn("[NEW]", (self.root / "public/feeds/fr-fr-new.xml").read_text())
 
+    def test_recovers_index_links_and_french_search_without_duplicate(self):
+        hub = "https://support.apple.com/en-us/100100"
+        tvos = "https://support.apple.com/en-us/149721"
+        stale = "https://support.apple.com/en-us/149524"
+        french = "https://support.apple.com/fr-fr/149999"
+        search_url = "https://www.apple.com/fr/search/Cartes?src=globalnav&tab=support"
+        self.config["sources"].append(
+            {"locale": "fr-fr", "label": "French", "index": "https://example.test/fr.xml"}
+        )
+        self.config.update(discovery_hubs=[hub], localized_discovery_queries={"fr-fr": ["Cartes"]})
+
+        def page(url, published):
+            return (f'<link rel="canonical" href="{url}"><meta property="og:title" content="Example">'
+                    '<article><p>A complete Support article with enough text to store and emit a snapshot.</p>'
+                    f'</article><time itemprop="datePublished">{published}</time>')
+
+        responses = {
+            hub: '<main><a href="/en-us/149721?device-type=appletv">tvOS</a>'
+                 '<a href="/en-us/149524">Old update</a></main>',
+            search_url: f'<a class="rf-serp-support-title-link" href="{french}">Cartes</a>',
+            tvos: page(tvos, "November 13, 2026"),
+            stale: page(stale, "October 26, 2026"),
+            french: page(french, "1er décembre 2026"),
+            # Missing translated pages can redirect to the original.
+            tvos.replace("en-us", "fr-fr"): page(tvos, "November 13, 2026"),
+        }
+        with patch("apple_support_watch.watcher.now_iso", return_value="2026-12-04T18:00:00Z"), patch(
+            "apple_support_watch.watcher.fetch_articles", return_value={}
+        ), patch("apple_support_watch.http.HttpClient.get_text", side_effect=responses.__getitem__):
+            first = Watcher(self.root, self.config)
+            first.run()
+            second = Watcher(self.root, self.config)
+            second.run()
+            with patch("apple_support_watch.watcher.fetch_articles",
+                       side_effect=[{tvos: "2026-12-04"}, {}]):
+                third = Watcher(self.root, self.config)
+                third.run()
+
+        self.assertEqual([(event.kind, event.url) for event in first.created_events],
+                         [("new", tvos), ("new", french)])
+        self.assertEqual(second.created_events + third.created_events, [])
+        self.assertEqual((self.root / "public/feeds/en-us-new.xml").read_text().count("[NEW]"), 1)
+        self.assertEqual((self.root / "public/feeds/fr-fr-new.xml").read_text().count("[NEW]"), 1)
+        self.assertNotIn("[UPDATED]", (self.root / "public/feeds/en-us-updated.xml").read_text())
+
     def test_migrates_device_variants_and_keeps_one_canonical_event(self):
         variant_urls = [
             self.url,
