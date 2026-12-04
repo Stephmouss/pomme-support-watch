@@ -15,6 +15,7 @@ from .feeds import write_feed
 from .http import HttpClient
 from .models import Article, Event, Source
 from .site import write_index
+from .secondary_discovery import newsroom_candidates, web_audit_urls
 from .sitemaps import canonical_article_url, fetch_articles
 from .thematic import ThematicWatcher
 
@@ -216,9 +217,46 @@ class Watcher:
                 events.insert(0, event)
                 self.created_events.append(event)
 
-    def _check_content(self, source: Source, record: dict, timestamp: str, emit: bool = True) -> Event | None:
+    def _check_secondary(self, source: Source, state: dict, urls: list[str], timestamp: str,
+                         events: list[Event], initial: bool) -> None:
+        today = date.fromisoformat(timestamp[:10])
+        checked = state.setdefault("secondary_checked", {})
+        for url, day in list(checked.items()):
+            if day != today.isoformat():
+                del checked[url]
+
+        records = state["articles"]
+        budget = 12
+        for url in urls:
+            record = records.get(url)
+            if url in checked or (record and record.get("last_checked") == timestamp):
+                continue
+            if budget == 0:
+                break
+            budget -= 1
+            checked[url] = today.isoformat()
+            try:
+                article = extract_article(self.client.get_text(url), url, source.locale, verify_canonical=True)
+            except Exception:
+                continue
+            published = publication_date(article.published_date)
+            if published is None or not today - timedelta(days=14) <= published <= today + timedelta(days=1):
+                continue
+            if record and not record.get("new_pending"):
+                event = self._check_content(source, record, timestamp, emit=not initial, article=article)
+            else:
+                record = record or {"url": url, "first_seen": timestamp, "active": True,
+                                    "missing_count": 0, "outside_sitemap": True}
+                event = self._record_new(source, record, record.get("sitemap_lastmod"), timestamp, article=article)
+                records[url] = record
+            if event:
+                events.insert(0, event)
+                self.created_events.append(event)
+
+    def _check_content(self, source: Source, record: dict, timestamp: str, emit: bool = True,
+                       *, article: Article | None = None) -> Event | None:
         try:
-            article = self._fetch_article(record["url"], source.locale)
+            article = article or self._fetch_article(record["url"], source.locale)
         except Exception as exc:
             record["last_error"] = str(exc)
             return None
@@ -286,6 +324,21 @@ class Watcher:
                 discovery_errors.update({f"{source.locale}: {query}": error for query, error in errors.items()})
         linked_ids, hub_errors = linked_candidates(self.client, self.config.get("discovery_hubs", []))
         discovery_errors.update(hub_errors)
+        today = date.fromisoformat(timestamp[:10])
+        newsroom_ids = []
+        if self.config.get("newsroom_discovery"):
+            cache_path = self.state_dir / "newsroom-discovery.json"
+            cache = load_json(cache_path, {})
+            newsroom_ids, newsroom_errors = newsroom_candidates(self.client, cache, today)
+            discovery_errors.update(newsroom_errors)
+            if not self.dry_run:
+                save_json(cache_path, cache)
+        audit_file = self.root / "config" / "web-audit.json"
+        try:
+            audit_urls = web_audit_urls(load_json(audit_file, []), today)
+        except (ValueError, OSError) as exc:
+            audit_urls = []
+            discovery_errors["web-audit"] = str(exc)
 
         for source in sources:
             current = fetched_maps[source.locale]
@@ -376,6 +429,12 @@ class Watcher:
             for record in pending[: int(self.config["bootstrap_batch_size"])]:
                 self._check_content(source, record, timestamp, emit=False)
 
+            prefix = f"https://support.apple.com/{source.locale}/"
+            signal_urls = merge_candidates([url for url in audit_urls if url.startswith(prefix)],
+                                           [prefix + article_id for article_id in newsroom_ids])
+            if signal_urls or state.get("secondary_checked"):
+                self._check_secondary(source, state, signal_urls, timestamp, events, initial)
+
             # Rotate a small content audit independently of sitemap lastmod.
             audited = [
                 record
@@ -414,7 +473,9 @@ class Watcher:
         status = {"last_success": timestamp, "sources": {},
                   "discovery": {"candidates": len(candidate_ids),
                                 "localized_candidates": {locale: len(ids) for locale, ids in localized.items()},
-                                "index_candidates": len(linked_ids), "errors": discovery_errors}}
+                                "index_candidates": len(linked_ids),
+                                "newsroom_candidates": len(newsroom_ids),
+                                "web_audit_candidates": len(audit_urls), "errors": discovery_errors}}
         for source in sources:
             records = states[source.locale].get("articles", {})
             status["sources"][source.locale] = {
