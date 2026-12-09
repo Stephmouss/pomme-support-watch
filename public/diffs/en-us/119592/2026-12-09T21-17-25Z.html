@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Set up eSIM on iPad — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Set up eSIM on iPad</h1></div>
+      <a class="source" href="https://support.apple.com/en-us/119592">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+36 ajouts</span>
+      <span class="badge removed">−36 suppressions</span>
+      <span class="badge">9 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">5</span><code class="line-text">[Image: Play the video.]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">5</span><code class="line-text">[Image: Play the video.]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">7</span><code class="line-text">## What<mark class="inline-remove"> i</mark>s eSIM on iPad?</code></div>
+<div class="diff-line current added"><span class="line-number">7</span><code class="line-text">## What<mark class="inline-add">&#x27;</mark>s eSIM on iPad?</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">9</span><code class="line-text">An eSIM is an industry-standard digital SIM built into your iPad, eliminating the need for a physical SIM card. This innovative feature enables you to switch between SIMs effortlessly, manage eight or more eSIMs, and activate new plans digitally. With eSIM, you enjoy greater flexibility, enhanced convenience, better security, and seamless connectivity, especially when traveling internationally.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">9</span><code class="line-text">An eSIM is an industry-standard digital SIM built into your iPad, eliminating the need for a physical SIM card. This innovative feature enables you to switch between SIMs effortlessly, manage eight or more eSIMs, and activate new plans digitally. With eSIM, you enjoy greater flexibility, enhanced convenience, better security, and seamless connectivity, especially when traveling internationally.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 7 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">19</span><code class="line-text">- An iPad that supports eSIM:</code></div>
+<div class="diff-line current unchanged"><span class="line-number">19</span><code class="line-text">- An iPad that supports eSIM:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">21</span><code class="line-text">- iPad Pro 13-inch (<mark class="inline-remove">M4,</mark> <mark class="inline-remove">M5</mark>) Wi-Fi + Cellular*</code></div>
+<div class="diff-line current added"><span class="line-number">21</span><code class="line-text">- iPad Pro 13-inch (<mark class="inline-add">3rd</mark> <mark class="inline-add">generation and later</mark>) Wi-Fi + Cellular*</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text">- iPad Pro 11-inch (<mark class="inline-remove">M4,</mark> <mark class="inline-remove">M5</mark>) Wi-Fi + Cellular*</code></div>
+<div class="diff-line current added"><span class="line-number">23</span><code class="line-text">- iPad Pro 11-inch (<mark class="inline-add">1st</mark> <mark class="inline-add">generation and later</mark>) Wi-Fi + Cellular*</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">25</span><code class="line-text">- iPad <mark class="inline-remove">P</mark>r<mark class="inline-remove">o 11-inch</mark> (<mark class="inline-remove">1st th</mark>r<mark class="inline-remove">ough 4th</mark> generation) Wi-Fi + Cellular</code></div>
+<div class="diff-line current added"><span class="line-number">25</span><code class="line-text">- iPad <mark class="inline-add">Ai</mark>r (<mark class="inline-add">3</mark>r<mark class="inline-add">d</mark> generation<mark class="inline-add"> and later</mark>) Wi-Fi + Cellular<mark class="inline-add">*</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">27</span><code class="line-text">- iPad <mark class="inline-remove">Pro 12.9-inch </mark>(<mark class="inline-remove">3rd through 6</mark>th generation) Wi-Fi + Cellular</code></div>
+<div class="diff-line current added"><span class="line-number">27</span><code class="line-text">- iPad (<mark class="inline-add">7</mark>th generation<mark class="inline-add"> and later</mark>) Wi-Fi + Cellular<mark class="inline-add">*</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">29</span><code class="line-text">- iPad <mark class="inline-remove">Air 13-</mark>in<mark class="inline-remove">c</mark>h <mark class="inline-remove">(M2,</mark> <mark class="inline-remove">M3,</mark> <mark class="inline-remove">M4</mark>) Wi-Fi + Cellular*</code></div>
+<div class="diff-line current added"><span class="line-number">29</span><code class="line-text">- iPad <mark class="inline-add">m</mark>in<mark class="inline-add">i (5t</mark>h <mark class="inline-add">generation</mark> <mark class="inline-add">and</mark> <mark class="inline-add">later</mark>) Wi-Fi + Cellular*</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">31</span><code class="line-text"><mark class="inline-remove">- </mark>i<mark class="inline-remove">P</mark>a<mark class="inline-remove">d Air 11-</mark>inc<mark class="inline-remove">h (M2, M3, M4) Wi-Fi + C</mark>ellular<mark class="inline-remove">*</mark></code></div>
+<div class="diff-line current added"><span class="line-number">31</span><code class="line-text"><mark class="inline-add">Act</mark>i<mark class="inline-add">v</mark>a<mark class="inline-add">t</mark>in<mark class="inline-add">g a </mark>cellular<mark class="inline-add"> data plan with eSIM in China mainland is only available with [iPad models that support eSIM in China mainland](https://support.apple.com/en-us/104991) .</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">33</span><code class="line-text">- iPad <mark class="inline-remove">Air</mark> <mark class="inline-remove">(3rd thr</mark>ou<mark class="inline-remove">g</mark>h<mark class="inline-remove"> 5</mark>t<mark class="inline-remove">h g</mark>en<mark class="inline-remove">eration</mark>)<mark class="inline-remove"> Wi-Fi + Cellular</mark></code></div>
+<div class="diff-line current added"><span class="line-number">33</span><code class="line-text">-<mark class="inline-add"> [Find out which</mark> iPad <mark class="inline-add">model</mark> <mark class="inline-add">y</mark>ou<mark class="inline-add"> </mark>h<mark class="inline-add">ave](h</mark>t<mark class="inline-add">tps://support.apple.com/</mark>en<mark class="inline-add">-us/108043</mark>)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">35</span><code class="line-text">- <mark class="inline-remove">iP</mark>a<mark class="inline-remove">d (A16) Wi-Fi +</mark> Cellul<mark class="inline-remove">ar*</mark></code></div>
+<div class="diff-line current added"><span class="line-number">35</span><code class="line-text">- <mark class="inline-add">[Cont</mark>a<mark class="inline-add">ct</mark> C<mark class="inline-add">hina Unicom for mor</mark>e<mark class="inline-add"> details](https://ma</mark>ll<mark class="inline-add">.10010.com/static/homepage/s</mark>u<mark class="inline-add">bjectpage/5980000010023.htm</mark>l<mark class="inline-add">)</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">37</span><code class="line-text">- iPad (7th t<mark class="inline-remove">hrough 10th gene</mark>ra<mark class="inline-remove">tion) Wi-Fi + Cellular</mark></code></div>
+<div class="diff-line current added"><span class="line-number">37</span><code class="line-text"><mark class="inline-add">*iPad Pro 11</mark>-<mark class="inline-add">inch (M4) and later, iPad Pro 13-inch (M4) and later, iPad Air 11-inch (M2) and later, iPad Air 13-inch (M2) and later,</mark> iPad (<mark class="inline-add">A16) and later, and iPad mini (A1</mark>7<mark class="inline-add"> Pro) and la</mark>t<mark class="inline-add">er are eSIM-only and don&#x27;t </mark>h<mark class="inline-add">ave a physical SIM card</mark> tra<mark class="inline-add">y.</mark></code></div>
+<div class="diff-line previous removed"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">39</span><code class="line-text">- iPad mini (A17 Pro) Wi-Fi + Cellular *</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">41</span><code class="line-text">- iPad mini (5th and 6th generation) Wi-Fi + Cellular</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">43</span><code class="line-text">Activating a cellular data plan with eSIM in China mainland is only available with [iPad models that support eSIM in China mainland](https://support.apple.com/en-us/104991) . [Find out which iPad model you have](https://support.apple.com/en-us/108043) . [Contact China Unicom for more details](https://mall.10010.com/static/homepage/subjectpage/5980000010023.html) .</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">45</span><code class="line-text">*iPad (A16) Wi-Fi + Cellular models and later, iPad Pro (M4) Wi-Fi + Cellular models and later, iPad Air (M2) Wi-Fi + Cellular models and later, and iPad mini (A17 Pro) Wi-Fi + Cellular models and later are activated with an eSIM and do not have a physical SIM card.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">47</span><code class="line-text">## How to activate an eSIM on iPad</code></div>
+<div class="diff-line current unchanged"><span class="line-number">39</span><code class="line-text">## How to activate an eSIM on iPad</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">53</span><code class="line-text">### Use eSIM Carrier Activation on iPad</code></div>
+<div class="diff-line current unchanged"><span class="line-number">45</span><code class="line-text">### Use eSIM Carrier Activation on iPad</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">55</span><code class="line-text">If your provider supports eSIM Carrier Activation, they can assign a new eSIM to your iPad.<mark class="inline-remove"> If an eSIM was assigned to your iPad when you bought it, turn on your iPad and follow the onscreen instructions. Your eSIM will be installed through setup.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">47</span><code class="line-text"><mark class="inline-add">- </mark>If your provider supports eSIM Carrier Activation, they can assign a new eSIM to your iPad.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">49</span><code class="line-text">- If your provider assigned an eSIM to your iPad when you bought it, turn on your iPad and follow the onscreen instructions.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">51</span><code class="line-text">- Setup will install your eSIM.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">57</span><code class="line-text">If you contacted your carrier for an eSIM after you set up your iPad, and they set up eSIM Carrier Activation:</code></div>
+<div class="diff-line current unchanged"><span class="line-number">53</span><code class="line-text">If you contacted your carrier for an eSIM after you set up your iPad, and they set up eSIM Carrier Activation:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">63</span><code class="line-text">- Tap Continue.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">59</span><code class="line-text">- Tap Continue.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">65</span><code class="line-text">If the plan you activated replaces the plan on your physical SIM card<mark class="inline-remove">, remove your SIM card, then restart your iPad.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">61</span><code class="line-text">If the plan you activated replaces the plan on your physical SIM card<mark class="inline-add">:</mark></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">63</span><code class="line-text">- Remove your SIM card.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">65</span><code class="line-text">- Restart your iPad.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">67</span><code class="line-text">### Transfer your plan from another iPad</code></div>
+<div class="diff-line current unchanged"><span class="line-number">67</span><code class="line-text">### Transfer your plan from another iPad</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">69</span><code class="line-text">Some carriers support eSIM Quick Transfer, allowing you to transfer the SIM from your previous iPad to your new iPad without needing to contact them. If you&#x27;re asked to transfer your cellular plan during setup, <mark class="inline-remove">follow the </mark>onscreen instructions.</code></div>
+<div class="diff-line current added"><span class="line-number">69</span><code class="line-text">Some carriers support eSIM Quick Transfer, allowing you to transfer the SIM from your previous iPad to your new iPad without needing to contact them. If you&#x27;re asked to transfer your cellular plan during setup, onscreen instructions<mark class="inline-add"> will guide you</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">71</span><code class="line-text">You can also transfer your eSIM from another iPad after setup<mark class="inline-remove"> as follows</mark>:</code></div>
+<div class="diff-line current added"><span class="line-number">71</span><code class="line-text">You can also transfer your eSIM from another iPad after setup:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">73</span><code class="line-text">- Make sure your iPad is using [the latest version of iPadOS](https://support.apple.com/en-us/118575) .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">73</span><code class="line-text">- Make sure your iPad is using [the latest version of iPadOS](https://support.apple.com/en-us/118575) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">80</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">80</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">81</span><code class="line-text">- Follow the onscreen instructions to transfer service. You might need to wait a few minutes for activation to complete.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">81</span><code class="line-text">- Follow the onscreen instructions to transfer service. You might need to wait a few minutes for activation to complete.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">83</span><code class="line-text">If you don&#x27;t see a Transfer button, or if you can&#x27;t transfer a plan, <mark class="inline-remove">you might need to </mark>contact your carrier. 1</code></div>
+<div class="diff-line current added"><span class="line-number">83</span><code class="line-text">If you don&#x27;t see a Transfer button, or if you can&#x27;t transfer a plan, contact your carrier. 1</code></div>
+<div class="diff-line previous removed"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">85</span><code class="line-text">1 Your iPad is subject to your wireless service provider’s policies, which might include restrictions on transferring a data plan. Contact your carrier for more details. If you aren&#x27;t sure which carrier to call, open the Settings app on your iPad and tap Carrier.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">87</span><code class="line-text">### Join an existing iPhone plan</code></div>
+<div class="diff-line current unchanged"><span class="line-number">85</span><code class="line-text">### Join an existing iPhone plan</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 7 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">97</span><code class="line-text">- Tap Join iPhone Plan and follow the onscreen instructions.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">95</span><code class="line-text">- Tap Join iPhone Plan and follow the onscreen instructions.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">99</span><code class="line-text">If<mark class="inline-remove"> you can&#x27;t select</mark> Join iPhone Plan,<mark class="inline-remove"> make sure that you</mark> enable<mark class="inline-remove">d</mark> Wi-Fi on <mark class="inline-remove">the</mark> iPad<mark class="inline-remove">,</mark> and <mark class="inline-remove">that you&#x27;re </mark>sign<mark class="inline-remove">ed</mark> in with the same Apple Account on both your iPhone and iPad.</code></div>
+<div class="diff-line current added"><span class="line-number">97</span><code class="line-text"><mark class="inline-add">- </mark>If Join iPhone Plan<mark class="inline-add"> is unavailable</mark>, enable Wi-Fi on <mark class="inline-add">your</mark> iPad and sign in with the same Apple Account on both your iPhone and iPad.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">100</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">101</span><code class="line-text">### Find and set up a new plan</code></div>
+<div class="diff-line current unchanged"><span class="line-number">99</span><code class="line-text">### Find and set up a new plan</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">102</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">100</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 21 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">124</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">122</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">125</span><code class="line-text">- Follow the onscreen instructions to set up and activate your new cellular data plan on your iPad.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">123</span><code class="line-text">- Follow the onscreen instructions to set up and activate your new cellular data plan on your iPad.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">126</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">124</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">127</span><code class="line-text">### <mark class="inline-remove">Us</mark>e <mark class="inline-remove">a</mark> QR code</code></div>
+<div class="diff-line current added"><span class="line-number">125</span><code class="line-text">### <mark class="inline-add">Activat</mark>e <mark class="inline-add">eSIM with</mark> QR code</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">128</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">126</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">129</span><code class="line-text">You can use a QR code from your carrier to activate an eSIM on your iPad.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">127</span><code class="line-text">You can use a QR code from your carrier to activate an eSIM on your iPad.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">130</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">128</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">131</span><code class="line-text">Activate an eSIM using a QR code while setting up your iPad for the first time<mark class="inline-remove"> as follows</mark>:</code></div>
+<div class="diff-line current added"><span class="line-number">129</span><code class="line-text">Activate an eSIM using a QR code while setting up your iPad for the first time:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">132</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">130</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">133</span><code class="line-text">- When you get to the Set Up Cellular screen, tap Use QR code.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">131</span><code class="line-text">- When you get to the Set Up Cellular screen, tap Use QR code.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">134</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">132</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">135</span><code class="line-text">- Follow the onscreen instructions.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">133</span><code class="line-text">- Follow the onscreen instructions.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">136</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">134</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">137</span><code class="line-text">Activate an eSIM using a QR code after setting up your iPad<mark class="inline-remove"> as follows</mark>:</code></div>
+<div class="diff-line current added"><span class="line-number">135</span><code class="line-text">Activate an eSIM using a QR code after setting up your iPad:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">138</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">136</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">139</span><code class="line-text">- Contact your carrier to get a QR code.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">137</span><code class="line-text">- Contact your carrier to get a QR code.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">140</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">138</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">141</span><code class="line-text">- Open the Camera app and scan your QR code. When the Cellular Plan Detected notification appears, tap it.</code></div>
+<div class="diff-line current added"><span class="line-number">139</span><code class="line-text">- Open the Camera app and scan your QR code. When the Cellular Plan Detected notification appears, tap <mark class="inline-add">the not</mark>i<mark class="inline-add">fica</mark>t<mark class="inline-add">ion</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">142</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">140</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">143</span><code class="line-text">- If you&#x27;re using an iPad with iPadOS 17.4 or later, <mark class="inline-remove">and </mark>you ge<mark class="inline-remove">t</mark> a QR from your carrier i<mark class="inline-remove">n </mark>a<mark class="inline-remove">n</mark> email or <mark class="inline-remove">from </mark>the<mark class="inline-remove"> ca</mark>r<mark class="inline-remove">rier&#x27;s</mark> webpage<mark class="inline-remove">,</mark> <mark class="inline-remove">t</mark>ouch and hold the QR code, then tap Add eSIM.</code></div>
+<div class="diff-line current added"><span class="line-number">141</span><code class="line-text">- If you&#x27;re using an iPad with iPadOS 17.4 or later, you <mark class="inline-add">mi</mark>g<mark class="inline-add">ht r</mark>e<mark class="inline-add">ceive</mark> a QR<mark class="inline-add"> code</mark> from your carrier <mark class="inline-add">v</mark>ia email or the<mark class="inline-add">i</mark>r webpage<mark class="inline-add">.</mark> <mark class="inline-add">T</mark>ouch and hold the QR code, then tap Add eSIM.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">144</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">142</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">145</span><code class="line-text">- Tap Continue.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">143</span><code class="line-text">- Tap Continue.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">146</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">144</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">147</span><code class="line-text">- Tap Add Cellular Plan.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">145</span><code class="line-text">- Tap Add Cellular Plan.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">148</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">146</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">149</span><code class="line-text">Your carrier may require<mark class="inline-remove"> the use of</mark> a confirmation code for additional authentication<mark class="inline-remove">.</mark> <mark class="inline-remove">E</mark>n<mark class="inline-remove">t</mark>e<mark class="inline-remove">r the confirmation code provid</mark>ed <mark class="inline-remove">by</mark> t<mark class="inline-remove">he carri</mark>er when prompted.</code></div>
+<div class="diff-line current added"><span class="line-number">147</span><code class="line-text">Your carrier may require a confirmation code for additional authentication<mark class="inline-add">,</mark> <mark class="inline-add">which you&#x27;ll </mark>need <mark class="inline-add">to</mark> <mark class="inline-add">en</mark>ter when prompted.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">150</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">148</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">151</span><code class="line-text">### <mark class="inline-remove">O</mark>t<mark class="inline-remove">h</mark>e<mark class="inline-remove">r</mark> eSIM <mark class="inline-remove">ac</mark>t<mark class="inline-remove">ivation</mark> methods</code></div>
+<div class="diff-line current added"><span class="line-number">149</span><code class="line-text">### <mark class="inline-add">Ac</mark>t<mark class="inline-add">ivat</mark>e eSIM <mark class="inline-add">using o</mark>t<mark class="inline-add">her</mark> methods</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">152</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">150</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">153</span><code class="line-text">Some carriers might support other eSIM activation methods to help you to set up a cellular data plan on your iPad.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">151</span><code class="line-text">Some carriers might support other eSIM activation methods to help you to set up a cellular data plan on your iPad.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">154</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">152</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">155</span><code class="line-text">#### Use a link</code></div>
+<div class="diff-line current unchanged"><span class="line-number">153</span><code class="line-text">#### Use a link</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">156</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">154</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">157</span><code class="line-text">If your carrier sends you a link to download and activate your eSIM<mark class="inline-remove">, follow these steps</mark>:</code></div>
+<div class="diff-line current added"><span class="line-number">155</span><code class="line-text">If your carrier sends you a link to download and activate your eSIM:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">158</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">156</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">159</span><code class="line-text">- On your iPad with iPadOS 17.4 or later, tap the link.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">157</span><code class="line-text">- On your iPad with iPadOS 17.4 or later, tap the link.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">160</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">158</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">164</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">162</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">165</span><code class="line-text">#### Use a carrier app</code></div>
+<div class="diff-line current unchanged"><span class="line-number">163</span><code class="line-text">#### Use a carrier app</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">166</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">164</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">167</span><code class="line-text">If your carrier supports activating eSIM using an app, download <mark class="inline-remove">you</mark>r<mark class="inline-remove"> carrier&#x27;s</mark> app from the App Store and <mark class="inline-remove">follow</mark> the onscreen instructions.</code></div>
+<div class="diff-line current added"><span class="line-number">165</span><code class="line-text">If your carrier supports activating eSIM using an app, <mark class="inline-add">you can </mark>download <mark class="inline-add">thei</mark>r app from the App Store and <mark class="inline-add">use</mark> the<mark class="inline-add"> provided</mark> onscreen instructions.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">168</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">166</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">169</span><code class="line-text">## Travel<mark class="inline-remove">ing</mark> internationally with your iPad</code></div>
+<div class="diff-line current added"><span class="line-number">167</span><code class="line-text">## Travel internationally with your iPad</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">170</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">168</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">171</span><code class="line-text">[Learn about the options and benefits of using eSIM while traveling abroad](https://support.apple.com/en-us/126987)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">169</span><code class="line-text">[Learn about the options and benefits of using eSIM while traveling abroad](https://support.apple.com/en-us/126987)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">172</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">170</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 2 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">175</span><code class="line-text">Tell us more about what&#x27;s happening, and we’ll suggest what you can do next.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">173</span><code class="line-text">Tell us more about what&#x27;s happening, and we’ll suggest what you can do next.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">176</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">174</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">177</span><code class="line-text">[Get suggestions](https://getsupport.apple.com/?caller=ikb)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">175</span><code class="line-text">[Get suggestions](https://getsupport.apple.com/?caller=ikb)</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">176</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">177</span><code class="line-text">- Your iPad is subject to your wireless service provider’s policies, which might include restrictions on transferring a data plan. Contact your carrier for more details. If you aren&#x27;t sure which carrier to call, open the Settings app on your iPad and tap Carrier.</code></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
