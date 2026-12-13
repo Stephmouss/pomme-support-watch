@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Utiliser un domaine de messagerie personnalisé avec Mail iCloud - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Utiliser un domaine de messagerie personnalisé avec Mail iCloud - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/102540">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+12 ajouts</span>
+      <span class="badge removed">−10 suppressions</span>
+      <span class="badge">2 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">7</span><code class="line-text">- Vous pouvez utiliser jusqu’à cinq domaines personnalisés, avec jusqu’à 10 adresses e-mail personnalisées par domaine.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">7</span><code class="line-text">- Vous pouvez utiliser jusqu’à cinq domaines personnalisés, avec jusqu’à 10 adresses e-mail personnalisées par domaine.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">9</span><code class="line-text">- Vous pouvez utiliser votre adresse e-mail personnalisée dans l’app Mail sur <mark class="inline-remove">n’imp</mark>o<mark class="inline-remove">r</mark>t<mark class="inline-remove">e quel</mark> appareil connecté à votre compte Apple et sur lequel <mark class="inline-remove">Mail </mark>iCloud est activé, ainsi que sur [icloud.com/mail](https://www.icloud.com/mail) . Vous avez également la possibilité d’utiliser votre adresse e-mail personnalisée avec les apps Messages, FaceTime et Calendrier, pour vous connecter à votre appareil et plus encore.</code></div>
+<div class="diff-line current added"><span class="line-number">9</span><code class="line-text">- Vous pouvez utiliser votre adresse e-mail personnalisée dans l’app Mail sur <mark class="inline-add">t</mark>o<mark class="inline-add">u</mark>t appareil connecté à votre compte Apple et sur lequel iCloud<mark class="inline-add"> Mail</mark> est activé, ainsi que sur [icloud.com/mail](https://www.icloud.com/mail) . Vous avez également la possibilité d’utiliser votre adresse e-mail personnalisée avec les apps Messages, FaceTime et Calendrier, pour vous connecter à votre appareil et plus encore.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">11</span><code class="line-text">- Vous pouvez importer <mark class="inline-remove">l</mark>es adresses e-mail existantes utilisées avec votre domaine personnalisé, ou créer de nouvelles adresses e-mail personnalisées après avoir configuré votre domaine avec <mark class="inline-remove">Mail </mark>iCloud.</code></div>
+<div class="diff-line current added"><span class="line-number">11</span><code class="line-text">- Vous pouvez importer <mark class="inline-add">d</mark>es adresses e-mail existantes utilisées avec votre domaine personnalisé, ou<mark class="inline-add"> vous pouvez</mark> créer de nouvelles adresses e-mail personnalisées après avoir configuré votre domaine avec iCloud<mark class="inline-add"> Mail</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">13</span><code class="line-text">- Si vous partagez iCloud+ avec votre groupe de Partage familial, vous pouvez partager votre domaine personnalisé avec <mark class="inline-remove">votr</mark>e groupe<mark class="inline-remove"> de Partage familial</mark> et autoriser ses membres à créer des adresses personnalisées. Sous iOS 16 ou<mark class="inline-remove"> une</mark> version ultérieure, vous pouvez également partager votre domaine personnalisé avec des personnes extérieures à votre famille et les autoriser à créer des adresses personnalisées.*</code></div>
+<div class="diff-line current added"><span class="line-number">13</span><code class="line-text">- Si vous partagez iCloud+ avec votre groupe de Partage familial, vous pouvez partager votre domaine personnalisé avec <mark class="inline-add">c</mark>e groupe et autoriser ses membres à créer des adresses personnalisées. Sous iOS 16 ou version ultérieure, vous pouvez également partager votre domaine personnalisé avec des personnes extérieures à votre famille et les autoriser à créer des adresses personnalisées.*</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">15</span><code class="line-text">- Vous pouvez partager votre domaine avec jusqu’à cinq autres personnes. Si vous ajoutez une personne qui ne fait pas partie de votre groupe de partage familial, celle-ci doit accepter l’invitation avant d’être ajoutée au domaine.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">15</span><code class="line-text">- Vous pouvez partager votre domaine avec jusqu’à cinq autres personnes. Si vous ajoutez une personne qui ne fait pas partie de votre groupe de partage familial, celle-ci doit accepter l’invitation avant d’être ajoutée au domaine.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">17</span><code class="line-text">- Chaque personne avec qu<mark class="inline-remove">i</mark> vous partagez votre domaine peut créer jusqu’à 10 adresses e-mail personnalisées sur le domaine de messagerie personnalisé.</code></div>
+<div class="diff-line current added"><span class="line-number">17</span><code class="line-text">- Chaque personne avec <mark class="inline-add">la</mark>qu<mark class="inline-add">elle</mark> vous partagez votre domaine peut créer jusqu’à 10 adresses e-mail personnalisées sur le domaine de messagerie personnalisé.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">19</span><code class="line-text">Si vous ne possédez pas de domaine personnalisé, [vous pouvez acheter un domaine de messagerie à utiliser avec <mark class="inline-remove">Mail </mark>iCloud](https://support.apple.com/fr-fr/102270) .</code></div>
+<div class="diff-line current added"><span class="line-number">19</span><code class="line-text">Si vous ne possédez pas de domaine personnalisé, [vous pouvez acheter un domaine de messagerie à utiliser avec iCloud<mark class="inline-add"> Mail</mark>](https://support.apple.com/fr-fr/102270) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">21</span><code class="line-text">* Si vous utilisez un appareil doté d’iOS 15 ou d’une version antérieure, il se peut que vous ne voyiez pas toutes les adresses e-mail personnalisées que vous avez configurées sur un appareil doté d’iOS 16 ou d’une version ultérieure.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">21</span><code class="line-text">* Si vous utilisez un appareil doté d’iOS 15 ou d’une version antérieure, il se peut que vous ne voyiez pas toutes les adresses e-mail personnalisées que vous avez configurées sur un appareil doté d’iOS 16 ou d’une version ultérieure.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">27</span><code class="line-text">- Un compte Apple avec l’identification à deux facteurs activée</code></div>
+<div class="diff-line current unchanged"><span class="line-number">27</span><code class="line-text">- Un compte Apple avec l’identification à deux facteurs activée</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">29</span><code class="line-text">- [<mark class="inline-remove">c</mark>onfigur<mark class="inline-remove">ation d</mark>e Mail iCloud sur vos appareils](https://support.apple.com/guide/icloud/mmdd8d1d47/) .</code></div>
+<div class="diff-line current added"><span class="line-number">29</span><code class="line-text">- [<mark class="inline-add">C</mark>onfigure<mark class="inline-add">r</mark> Mail iCloud sur vos appareils](https://support.apple.com/guide/icloud/mmdd8d1d47/) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">31</span><code class="line-text">Pour ajouter une adresse e-mail personnalisée à un domaine personnalisé que vous utilisez avec Mail iCloud, prenez en compte ce qui suit :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">31</span><code class="line-text">Pour ajouter une adresse e-mail personnalisée à un domaine personnalisé que vous utilisez avec Mail iCloud, prenez en compte ce qui suit :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">33</span><code class="line-text">- Cette adresse e-mail ne <mark class="inline-remove">doi</mark>t pas déjà être utilisée avec un autre compte Apple. Si cette adresse e-mail est utilisée avec un autre compte Apple, vous devez [modifier l’adresse e-mail de ce compte Apple](https://support.apple.com/fr-fr/109353) .</code></div>
+<div class="diff-line current added"><span class="line-number">33</span><code class="line-text">- Cette adresse e-mail ne <mark class="inline-add">peu</mark>t pas déjà être utilisée avec un autre compte Apple. Si cette adresse e-mail est utilisée avec un autre compte Apple, vous devez [modifier l’adresse e-mail de ce compte Apple](https://support.apple.com/fr-fr/109353) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">35</span><code class="line-text">- Si vous supprimez cet autre compte Apple, vous ne pourrez toujours pas ajouter votre adresse e-mail personnalisée.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">35</span><code class="line-text">- Si vous supprimez cet autre compte Apple, vous ne pourrez toujours pas ajouter votre adresse e-mail personnalisée.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">37</span><code class="line-text"><mark class="inline-remove">[Découvrez</mark> <mark class="inline-remove">comment ajouter</mark> un domaine personnalisé pour Mail iCloud<mark class="inline-remove"> sur iCloud</mark>.<mark class="inline-remove">com](https://support.apple.com/guide/icloud/mma473945269)</mark></code></div>
+<div class="diff-line current added"><span class="line-number">37</span><code class="line-text"><mark class="inline-add">-</mark> <mark class="inline-add">Si</mark> un domain<mark class="inline-add">e est enregistré en tant que Domaine d’organisation dans Apple Business, vous ne pouvez pas l’ajouter en tant que Domaine de messageri</mark>e personnalisé pour Mail iCloud.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">39</span><code class="line-text">[Découvrez comment ajouter un domaine personnalisé pour iCloud Mail sur iCloud.com](https://support.apple.com/guide/icloud/mma473945269)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">39</span><code class="line-text">## Supprimer un domaine de messagerie personnalisé</code></div>
+<div class="diff-line current unchanged"><span class="line-number">41</span><code class="line-text">## Supprimer un domaine de messagerie personnalisé</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">41</span><code class="line-text">Si vous ne souhaitez plus utiliser un domaine personnalisé configuré pour Mail iCloud, vous pouvez le supprimer. <mark class="inline-remove">Une fois que vou</mark>s l’a<mark class="inline-remove">u</mark>r<mark class="inline-remove">ez</mark> supprimé, vous ne pourrez plus envoyer ni recevoir d’e-mails à partir des adresses de ce domaine dans <mark class="inline-remove">Mail </mark>iCloud.</code></div>
+<div class="diff-line current added"><span class="line-number">43</span><code class="line-text">Si vous ne souhaitez plus utiliser un domaine personnalisé configuré pour Mail iCloud, vous pouvez le supprimer. <mark class="inline-add">Aprè</mark>s l’a<mark class="inline-add">voi</mark>r supprimé, vous ne pourrez plus envoyer ni recevoir d’e-mails à partir des adresses de ce domaine dans iCloud<mark class="inline-add"> Mail</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">43</span><code class="line-text">[Découvrez comment cesser d’utiliser un domaine personnalisé sur iCloud.com](https://support.apple.com/guide/icloud/mmaca557cdf1/)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">45</span><code class="line-text">[Découvrez comment cesser d’utiliser un domaine personnalisé sur iCloud.com](https://support.apple.com/guide/icloud/mmaca557cdf1/)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">45</span><code class="line-text"><mark class="inline-remove">Le d</mark>omaine de messagerie personnalisé ne prend pas en charge les [comptes gérés](https://support.apple.com/guide/icloud/mm2f4706130d/) .</code></div>
+<div class="diff-line current added"><span class="line-number">47</span><code class="line-text"><mark class="inline-add">D</mark>omaine de messagerie personnalisé ne prend pas en charge les [comptes gérés](https://support.apple.com/guide/icloud/mm2f4706130d/) .</code></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
