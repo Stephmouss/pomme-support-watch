@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>About the intelligence features in Apple Creator Studio — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>About the intelligence features in Apple Creator Studio</h1></div>
+      <a class="source" href="https://support.apple.com/en-us/127888">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+129 ajouts</span>
+      <span class="badge removed">−23 suppressions</span>
+      <span class="badge">4 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="diff-line previous unchanged"><span class="line-number">1</span><code class="line-text"># About the intelligence features in Apple Creator Studio</code></div>
+<div class="diff-line current unchanged"><span class="line-number">1</span><code class="line-text"># About the intelligence features in Apple Creator Studio</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">3</span><code class="line-text">When you subscribe to Apple Creator Studio, you get access to intelligence features in Keynote, Pages, Numbers, Freeform, and Pixelmator Pro.</code></div>
+<div class="diff-line current added"><span class="line-number">3</span><code class="line-text">When you subscribe to Apple Creator Studio, you get access to intelligence features in Keynote, Pages, Numbers, Freeform, <mark class="inline-add">Logic Pro, Final Cut Pro, Motion, </mark>and Pixelmator Pro.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">5</span><code class="line-text">[Intelligence features in Apple Creator Studio apps](https://support.apple.com/en-us/127888#Features)</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">7</span><code class="line-text">[Intelligence features system requirements](https://support.apple.com/en-us/127888#requirements)</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">9</span><code class="line-text">[Intelligence features limitations](https://support.apple.com/en-us/127888#limitations)</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">11</span><code class="line-text">[Intelligence usage packs](https://support.apple.com/en-us/127888#packs)</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">13</span><code class="line-text">[Intelligence features and privacy](https://support.apple.com/en-us/127888#privacy)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">5</span><code class="line-text">## Intelligence features in Apple Creator Studio apps</code></div>
+<div class="diff-line current unchanged"><span class="line-number">15</span><code class="line-text">## Intelligence features in Apple Creator Studio apps</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">7</span><code class="line-text">The following intelligence features are available exclusively to Apple Creator Studio subscribers:</code></div>
+<div class="diff-line current unchanged"><span class="line-number">17</span><code class="line-text">The following intelligence features are available exclusively to Apple Creator Studio subscribers:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">9</span><code class="line-text">-<mark class="inline-remove"> Image</mark> Generat<mark class="inline-remove">ion</mark> 1 in Keynote, Pages, Numbers, Pixelmator Pro, <mark class="inline-remove">and </mark>Freeform.</code></div>
+<div class="diff-line current added"><span class="line-number">19</span><code class="line-text">- Generat<mark class="inline-add">e Image</mark> 1 in Keynote, Pages, Numbers, Pixelmator Pro, Freeform<mark class="inline-add">, Motion, and Final Cut Pro</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">11</span><code class="line-text">-<mark class="inline-remove"> Shape</mark> Generat<mark class="inline-remove">ion</mark> 1 in Keynote, Pages, Numbers, and Pixelmator Pro.</code></div>
+<div class="diff-line current added"><span class="line-number">21</span><code class="line-text">- Generat<mark class="inline-add">e Shape</mark> 1 in Keynote, Pages, Numbers, and Pixelmator Pro.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">13</span><code class="line-text">- Super Resolution and Auto Crop in Keynote, Pages, Numbers, and Freeform.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">23</span><code class="line-text">- Super Resolution and Auto Crop in Keynote, Pages, Numbers, and Freeform.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">15</span><code class="line-text">- Generate Presentation 2,3 , Generate Presenter Notes 1,3 , and Slide Clean Up 3 in Keynote.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">25</span><code class="line-text">- Generate Presentation 2,3 , Generate Presenter Notes 1,3 , and Slide Clean Up 3 in Keynote.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">27</span><code class="line-text">- Generate Fill 1,3 in Pixelmator Pro.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">29</span><code class="line-text">- The assistants in Keynote 2 , Pages 2 , Numbers 2 , and Logic Pro for Mac. 1,3</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">31</span><code class="line-text">- Model Context Protocol (MCP) support 3 in Keynote, Pages, and Numbers for Mac.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">17</span><code class="line-text">- Magic Fill in Numbers.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">33</span><code class="line-text">- Magic Fill in Numbers.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">21</span><code class="line-text">## Intelligence features system requirements</code></div>
+<div class="diff-line current unchanged"><span class="line-number">37</span><code class="line-text">## Intelligence features system requirements</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text"><mark class="inline-remove">The Generate </mark>I<mark class="inline-remove">mage, Generate Shape, Generate Prese</mark>nte<mark class="inline-remove">r Notes, and G</mark>ene<mark class="inline-remove">rate Presentation</mark> features require specific devices, iOS, iPadOS, and macOS versions, and an Apple Account with iCloud enabled<mark class="inline-remove">:</mark></code></div>
+<div class="diff-line current added"><span class="line-number">39</span><code class="line-text">Inte<mark class="inline-add">llig</mark>en<mark class="inline-add">c</mark>e features require specific devices, iOS, iPad<mark class="inline-add"> </mark>OS, and macOS versions, and an Apple Account with iCloud enabled<mark class="inline-add">.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">25</span><code class="line-text"><mark class="inline-remove">-</mark> <mark class="inline-remove">An iPho</mark>ne <mark class="inline-remove">15</mark> Pr<mark class="inline-remove">o or a</mark>n<mark class="inline-remove"> iPhone 15 Pro Max or la</mark>ter r<mark class="inline-remove">unning iOS 26 or l</mark>ater<mark class="inline-remove">.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">41</span><code class="line-text"><mark class="inline-add">###</mark> <mark class="inline-add">Ge</mark>ne<mark class="inline-add">rate</mark> <mark class="inline-add">Image, Generate Shape, Generate</mark> Pr<mark class="inline-add">ese</mark>nter <mark class="inline-add">Notes, Gene</mark>rate<mark class="inline-add"> P</mark>r<mark class="inline-add">esentation, and Generate Fill requirements</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">27</span><code class="line-text">- An iP<mark class="inline-remove">ad</mark> <mark class="inline-remove">with an A</mark>1<mark class="inline-remove">7</mark> Pro<mark class="inline-remove"> chip,</mark> or an iP<mark class="inline-remove">ad</mark> Pro <mark class="inline-remove">or iP</mark>a<mark class="inline-remove">d Air with an M1 chip</mark> or later<mark class="inline-remove">,</mark> <mark class="inline-remove">runn</mark>i<mark class="inline-remove">ng</mark> i<mark class="inline-remove">Pad</mark>OS 26 or later.</code></div>
+<div class="diff-line current added"><span class="line-number">43</span><code class="line-text">- An iP<mark class="inline-add">hone</mark> 1<mark class="inline-add">5</mark> Pro or an iP<mark class="inline-add">hone 15</mark> Pro <mark class="inline-add">M</mark>a<mark class="inline-add">x</mark> or later <mark class="inline-add">w</mark>i<mark class="inline-add">th</mark> iOS 26 or later<mark class="inline-add">, or an iPhone Duo</mark>.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">45</span><code class="line-text">- These iPad models with iPad OS 26 or later:</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">47</span><code class="line-text">- iPad with an A17 Pro chip.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">49</span><code class="line-text">- iPad Pro or iPad Air with an M1 chip or later.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">29</span><code class="line-text">- A Mac with Apple silicon running macOS 26 or later.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">51</span><code class="line-text">- A Mac with Apple silicon running macOS 26 or later.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">31</span><code class="line-text">- An Apple Account [with iCloud set up and active](https://support.apple.com/guide/icloud/set-up-icloud-on-your-devices-mmfc0f1e2a/icloud) . Managed account configurations may affect the availability of intelligence features.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">53</span><code class="line-text">- An Apple Account [with iCloud set up and active](https://support.apple.com/guide/icloud/set-up-icloud-on-your-devices-mmfc0f1e2a/icloud) . Managed account configurations may affect the availability of intelligence features.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">33</span><code class="line-text"><mark class="inline-remove">To</mark> <mark class="inline-remove">us</mark>e<mark class="inline-remove"> </mark>t<mark class="inline-remove">h</mark>e Image and <mark class="inline-remove">Shape </mark>Generat<mark class="inline-remove">ion</mark> <mark class="inline-remove">featu</mark>res<mark class="inline-remove"> wi</mark>t<mark class="inline-remove">h c</mark>ert<mark class="inline-remove">ain apps and devic</mark>es <mark class="inline-remove">4</mark> , <mark class="inline-remove">y</mark>ou <mark class="inline-remove">need</mark> <mark class="inline-remove">t</mark>o <mark class="inline-remove">[en</mark>a<mark class="inline-remove">ble Apple In</mark>te<mark class="inline-remove">lligence on you</mark>r<mark class="inline-remove"> device](https://support</mark>.<mark class="inline-remove">apple.com/en-us/121115) .</mark></code></div>
+<div class="diff-line current added"><span class="line-number">55</span><code class="line-text"><mark class="inline-add">-</mark> <mark class="inline-add">G</mark>e<mark class="inline-add">nera</mark>te Image and Generat<mark class="inline-add">e</mark> <mark class="inline-add">P</mark>res<mark class="inline-add">en</mark>ter<mark class="inline-add"> No</mark>tes <mark class="inline-add">require</mark> <mark class="inline-add">Keynote</mark>, <mark class="inline-add">Pages, </mark>o<mark class="inline-add">r N</mark>u<mark class="inline-add">mbers</mark> <mark class="inline-add">15.3</mark> o<mark class="inline-add">r</mark> <mark class="inline-add">l</mark>ater.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">35</span><code class="line-text"><mark class="inline-remove">##</mark> <mark class="inline-remove">Us</mark>a<mark class="inline-remove">g</mark>e <mark class="inline-remove">limits of intelligence featu</mark>res</code></div>
+<div class="diff-line current added"><span class="line-number">57</span><code class="line-text"><mark class="inline-add">-</mark> <mark class="inline-add">Gener</mark>a<mark class="inline-add">t</mark>e <mark class="inline-add">P</mark>res<mark class="inline-add">entation requires Keynote 15.4 or later.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">37</span><code class="line-text">The Generate Image<mark class="inline-remove">,</mark> Generate Shape<mark class="inline-remove">, Generate Presenter Notes, and Generate Presentation</mark> features a<mark class="inline-remove">r</mark>e <mark class="inline-remove">s</mark>u<mark class="inline-remove">bj</mark>e<mark class="inline-remove">ct</mark> to li<mark class="inline-remove">mitati</mark>ons:</code></div>
+<div class="diff-line current added"><span class="line-number">59</span><code class="line-text">T<mark class="inline-add">o use t</mark>he Generate Image<mark class="inline-add"> and</mark> Generate Shape features <mark class="inline-add">with cert</mark>a<mark class="inline-add">in apps and d</mark>e<mark class="inline-add">vices</mark> <mark class="inline-add">4 , yo</mark>u<mark class="inline-add"> n</mark>e<mark class="inline-add">ed</mark> to <mark class="inline-add">[enable Apple Intel</mark>li<mark class="inline-add">gence </mark>on<mark class="inline-add"> your device](http</mark>s:<mark class="inline-add">//support.apple.com/en-us/121115) .</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">39</span><code class="line-text"><mark class="inline-remove">-</mark> <mark class="inline-remove">The</mark> <mark class="inline-remove">Generate P</mark>re<mark class="inline-remove">s</mark>ent<mark class="inline-remove">ation feature i</mark>s<mark class="inline-remove"> powered by OpenAI and is available only in regions that [OpenAI supports](https://help.openai.com/articles/5347006-openai-api-supported-countries-and-territories) and in regions where [Apple Creator Studio is available](https://support.apple.com/en-us/118205) . Images generated for slides as part of this feature are also powered by OpenAI.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">61</span><code class="line-text"><mark class="inline-add">###</mark> <mark class="inline-add">Assistants</mark> re<mark class="inline-add">quirem</mark>ents</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">41</span><code class="line-text">- <mark class="inline-remove">The</mark> <mark class="inline-remove">Gener</mark>a<mark class="inline-remove">te Image, Generate Shape, and Generate Presenter Notes features are powered by Google Cloud and are available in </mark>c<mark class="inline-remove">ertain regions 1</mark> wh<mark class="inline-remove">ere</mark> <mark class="inline-remove">[</mark>Apple <mark class="inline-remove">Cre</mark>a<mark class="inline-remove">t</mark>or <mark class="inline-remove">Studio is avai</mark>la<mark class="inline-remove">bl</mark>e<mark class="inline-remove">](https://suppo</mark>r<mark class="inline-remove">t</mark>.<mark class="inline-remove">apple.com/en-us/118205) .</mark></code></div>
+<div class="diff-line current added"><span class="line-number">63</span><code class="line-text">- <mark class="inline-add">A</mark> <mark class="inline-add">M</mark>ac w<mark class="inline-add">it</mark>h Apple <mark class="inline-add">silicon </mark>a<mark class="inline-add">nd macOS 27 </mark>or la<mark class="inline-add">t</mark>er.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">65</span><code class="line-text">- An iPhone 15 Pro or an iPhone 15 Pro Max or later with iOS 27 or later, or an iPhone Duo.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">67</span><code class="line-text">- These iPad models with iPad OS 27 or later:</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">69</span><code class="line-text">- iPad with an A17 Pro chip.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">71</span><code class="line-text">- iPad Pro or iPad Air with an M1 chip or later.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">73</span><code class="line-text">- An Apple Account [with iCloud set up and active](https://support.apple.com/guide/icloud/set-up-icloud-on-your-devices-mmfc0f1e2a/icloud) . Managed account configurations may affect the availability of intelligence features.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">75</span><code class="line-text">The assistant is available in U.S. English only.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">76</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">77</span><code class="line-text">### Model Context Protocol (MCP) requirements</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">78</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">79</span><code class="line-text">Model Context Protocol (MCP) requires a Mac with Apple silicon with macOS 27 or later.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">80</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">81</span><code class="line-text">## Intelligence feature limitations</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">83</span><code class="line-text">The Generate Image, Generate Shape, Generate Presenter Notes, Generate Presentation, Generate Fill, and assistant features are subject to some limitations. These features do not integrate with personal ChatGPT and Google accounts.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">85</span><code class="line-text">### Regional limitations</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">87</span><code class="line-text">- The Generate Presentation in Keynote and assistant features in Keynote, Pages, and Numbers are powered by OpenAI and are available only in regions that [OpenAI supports](https://help.openai.com/articles/5347006-openai-api-supported-countries-and-territories) , where Apple Creator Studio is also available. Images generated for slides as part of the Generate Presentation feature are also powered by OpenAI.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">89</span><code class="line-text">- The Generate Image, Generate Shape, Generate Fill, Generate Presenter Notes features, and the assistant in Logic Pro for Mac are powered by Google Gemini models and are available in certain regions 1 where Apple Creator Studio is available.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">90</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">43</span><code class="line-text">- Availability may be further limited by network restrictions or blocked by local restrictions, network providers, or government regulations.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">91</span><code class="line-text">- Availability may be further limited by network restrictions or blocked by local restrictions, network providers, or government regulations.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">92</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">45</span><code class="line-text"><mark class="inline-remove">-</mark> <mark class="inline-remove">The exact number of im</mark>age<mark class="inline-remove">s,</mark> <mark class="inline-remove">s</mark>li<mark class="inline-remove">des, shapes, and presen</mark>t<mark class="inline-remove">er notes th</mark>at<mark class="inline-remove"> you can generate var</mark>i<mark class="inline-remove">es based </mark>on<mark class="inline-remove"> the complexity of the querie</mark>s<mark class="inline-remove">, server availability, and network availability. At a minimum per month, if used exclusively, you can:</mark></code></div>
+<div class="diff-line current added"><span class="line-number">93</span><code class="line-text"><mark class="inline-add">###</mark> <mark class="inline-add">Us</mark>age li<mark class="inline-add">mi</mark>tations</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">47</span><code class="line-text">- <mark class="inline-remove">G</mark>enerate <mark class="inline-remove">50</mark> <mark class="inline-remove">images</mark></code></div>
+<div class="diff-line current added"><span class="line-number">95</span><code class="line-text">- <mark class="inline-add">If an intelligence feature is used exclusively, you can g</mark>enerate <mark class="inline-add">up</mark> <mark class="inline-add">to:</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">49</span><code class="line-text">- <mark class="inline-remove">Generate 2</mark>50 <mark class="inline-remove">sh</mark>a<mark class="inline-remove">p</mark>es</code></div>
+<div class="diff-line current added"><span class="line-number">97</span><code class="line-text">- 50 <mark class="inline-add">im</mark>a<mark class="inline-add">g</mark>es</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">51</span><code class="line-text">-<mark class="inline-remove"> Generate</mark> 50<mark class="inline-remove"> presentations (with approximately 8–1</mark>0 s<mark class="inline-remove">lid</mark>es<mark class="inline-remove"> each)</mark></code></div>
+<div class="diff-line current added"><span class="line-number">99</span><code class="line-text">- 500 s<mark class="inline-add">hap</mark>es</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">100</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">53</span><code class="line-text">- <mark class="inline-remove">Generate</mark> present<mark class="inline-remove">e</mark>r<mark class="inline-remove"> n</mark>ote<mark class="inline-remove">s</mark> <mark class="inline-remove">for 70</mark>0 slides</code></div>
+<div class="diff-line current added"><span class="line-number">101</span><code class="line-text">- <mark class="inline-add">5</mark> present<mark class="inline-add">ations with app</mark>ro<mark class="inline-add">xima</mark>te<mark class="inline-add">ly</mark> <mark class="inline-add">8–1</mark>0 slides<mark class="inline-add"> each, including images</mark></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">102</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">103</span><code class="line-text">- Presenter notes for 700 slides</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">104</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">105</span><code class="line-text">- 50 fills</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">106</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">107</span><code class="line-text">- For a limited time, you’ll have increased monthly usage from the limits shown above.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">108</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">109</span><code class="line-text">- These quantities are not guaranteed and are subject to change. Actual amounts can vary based on the complexity of the queries, server availability, and network availability.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">110</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">111</span><code class="line-text">- Your usage limit is also impacted by the complexity of the interactions you have with the assistants in Keynote, Numbers, Pages, and Logic Pro for Mac. Image generation suggestions and follow-up suggestions from the assistant also count toward your usage limit.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">112</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">55</span><code class="line-text">- Usage limits reset each month.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">113</span><code class="line-text">- Usage limits reset each month.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">114</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">57</span><code class="line-text"><mark class="inline-remove">-</mark> <mark class="inline-remove">To v</mark>ie<mark class="inline-remove">w your</mark> usage s<mark class="inline-remove">tatus:</mark></code></div>
+<div class="diff-line current added"><span class="line-number">115</span><code class="line-text"><mark class="inline-add">##</mark> <mark class="inline-add">Intell</mark>i<mark class="inline-add">g</mark>e<mark class="inline-add">nce</mark> usage <mark class="inline-add">pack</mark>s</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">116</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">59</span><code class="line-text">- <mark class="inline-remove">On Mac, depending on the app you&#x27;re </mark>us<mark class="inline-remove">ing, ch</mark>o<mark class="inline-remove">ose Keynote, Pages, Nu</mark>m<mark class="inline-remove">b</mark>ers<mark class="inline-remove">,</mark> <mark class="inline-remove">F</mark>re<mark class="inline-remove">eform, or Pixelm</mark>ator <mark class="inline-remove">Pr</mark>o fro<mark class="inline-remove">m</mark> the menu <mark class="inline-remove">b</mark>a<mark class="inline-remove">r, </mark>c<mark class="inline-remove">hoo</mark>s<mark class="inline-remove">e</mark> Intelligence <mark class="inline-remove">Feat</mark>u<mark class="inline-remove">res, then choose Show U</mark>sage <mark class="inline-remove">S</mark>t<mark class="inline-remove">a</mark>t<mark class="inline-remove">u</mark>s<mark class="inline-remove">.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">117</span><code class="line-text">- <mark class="inline-add">C</mark>us<mark class="inline-add">t</mark>omers <mark class="inline-add">with active Apple C</mark>reator <mark class="inline-add">Studi</mark>o <mark class="inline-add">subscriptions can continue to use intelligence </mark>f<mark class="inline-add">eatu</mark>r<mark class="inline-add">es bey</mark>o<mark class="inline-add">nd</mark> the<mark class="inline-add">ir</mark> m<mark class="inline-add">onthly limit by purchasing intellig</mark>en<mark class="inline-add">ce </mark>u<mark class="inline-add">sage</mark> <mark class="inline-add">p</mark>ac<mark class="inline-add">k</mark>s<mark class="inline-add">.</mark> Intelligence usage <mark class="inline-add">packs are available in </mark>t<mark class="inline-add">hese coun</mark>t<mark class="inline-add">rie</mark>s<mark class="inline-add">:</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">118</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">61</span><code class="line-text">- <mark class="inline-remove">On </mark>i<mark class="inline-remove">Phone or iPad, open Keynote, Pages, Numbers, Freeform, or Pixe</mark>l<mark class="inline-remove">mator Pro, tap the More button , tap Intelligence Features, then tap Show Usage Status.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">119</span><code class="line-text">- <mark class="inline-add">Braz</mark>il</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">120</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">63</span><code class="line-text">- <mark class="inline-remove">These fe</mark>a<mark class="inline-remove">tures may le</mark>ad<mark class="inline-remove"> to unexpected results. To report </mark>a<mark class="inline-remove"> concern with the results:</mark></code></div>
+<div class="diff-line current added"><span class="line-number">121</span><code class="line-text">- <mark class="inline-add">C</mark>a<mark class="inline-add">n</mark>ada</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">122</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">123</span><code class="line-text">- France</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">124</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">125</span><code class="line-text">- Germany</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">126</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">127</span><code class="line-text">- India</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">128</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">129</span><code class="line-text">- Mexico</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">130</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">131</span><code class="line-text">- United Kingdom</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">132</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">133</span><code class="line-text">- United States</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">134</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">135</span><code class="line-text">- Intelligence usage packs are available as one-time purchases for customers who already have an active Apple Creator Studio subscription.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">136</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">137</span><code class="line-text">- Intelligence usage packs don&#x27;t support Family Sharing.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">138</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">139</span><code class="line-text">- Intelligence usage packs can be used only by the Apple Account you were using for iCloud when the purchase was made.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">140</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">141</span><code class="line-text">- Unused additional usage purchased with intelligence usage packs roll over from month to month and expire 12 months after purchase.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">142</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">143</span><code class="line-text">- Additional usage gets consumed for relevant features only after you’ve reached your monthly limit in any given month.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">144</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">145</span><code class="line-text">- All sales of intelligence usage packs are final. Usage Packs are not refundable except where required by law.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">146</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">147</span><code class="line-text">### Purchase additional usage</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">148</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">149</span><code class="line-text">- On Mac, choose Keynote, Pages, Numbers, Pixelmator Pro, Final Cut Pro, Motion, or Logic Pro from the menu bar, choose Intelligence Features, choose Show Usage, then choose Buy More Usage.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">150</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">151</span><code class="line-text">- On iPad, open Keynote, Pages, Numbers, Pixelmator Pro, or Final Cut Pro, tap the More button, tap Intelligence Features, tap Show Usage, then tap Buy More Usage.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">152</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">153</span><code class="line-text">- On iPhone, open Keynote, Pages, or Numbers, tap the More button , tap Intelligence Features, tap Show Usage, then tap Buy More Usage.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">154</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">155</span><code class="line-text">### View your usage status</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">156</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">157</span><code class="line-text">- On Mac, choose the name of the Apple Creator Studio app that you&#x27;re using from the menu bar, choose Intelligence Features, then choose Show Usage (or choose Show Usage Status in Freeform).</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">158</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">159</span><code class="line-text">- On iPhone or iPad, open an Apple Creator Studio app, tap the More button , tap Intelligence Features, then tap Show Usage Status (or choose Show Usage Status in Freeform).</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">160</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">161</span><code class="line-text">### View your usage history</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">162</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">163</span><code class="line-text">- On Mac, choose Keynote, Pages, Numbers, Pixelmator Pro, Final Cut Pro, Motion, or Logic Pro from the menu bar, choose Intelligence Features, choose Show Usage, then choose History.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">164</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">165</span><code class="line-text">- On iPhone or iPad, open Keynote, Pages, Numbers, Pixelmator Pro, or Final Cut Pro, tap the More button , tap Intelligence Features, tap Show Usage, then tap History.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">166</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">167</span><code class="line-text">### If you get unexpected results from intelligence features</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">168</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">169</span><code class="line-text">Intelligence features may lead to unexpected results. To report a concern with the results:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">170</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">65</span><code class="line-text">- For a generated presentation, click or tap &quot;Report a concern&quot; in the alert that appears when slides have finished generating.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">171</span><code class="line-text">- For a generated presentation, click or tap &quot;Report a concern&quot; in the alert that appears when slides have finished generating.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">172</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">174</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">69</span><code class="line-text">- For a generated image or a shape, click or tap the More button on the image, then click or tap &quot;Report a concern&quot; in the menu.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">175</span><code class="line-text">- For a generated image or a shape, click or tap the More button on the image, then click or tap &quot;Report a concern&quot; in the menu.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">176</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">71</span><code class="line-text">- <mark class="inline-remove">T</mark>hese <mark class="inline-remove">f</mark>e<mark class="inline-remove">atu</mark>r<mark class="inline-remove">es do no</mark>t <mark class="inline-remove">i</mark>n<mark class="inline-remove">tegrate with p</mark>er<mark class="inline-remove">so</mark>n<mark class="inline-remove">al ChatGPT and Google accounts</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">177</span><code class="line-text">- <mark class="inline-add">For assistant results, click or tap t</mark>he<mark class="inline-add"> More button in any of the assistants, then choo</mark>se <mark class="inline-add">R</mark>e<mark class="inline-add">po</mark>rt <mark class="inline-add">a Co</mark>n<mark class="inline-add">c</mark>ern.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">178</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">73</span><code class="line-text">## Intelligence features and privacy</code></div>
+<div class="diff-line current unchanged"><span class="line-number">179</span><code class="line-text">## Intelligence features and privacy</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">180</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">75</span><code class="line-text">Some intelligence features in Apple Creator Studio are powered by third-party providers, such as OpenAI and Google <mark class="inline-remove">C</mark>l<mark class="inline-remove">oud</mark>. These features are designed to protect your privacy. They&#x27;re clearly labeled, you choose when to use them, and you don&#x27;t need an account with the provider.</code></div>
+<div class="diff-line current added"><span class="line-number">181</span><code class="line-text">Some intelligence features in Apple Creator Studio are powered by third-party providers, such as OpenAI and Google <mark class="inline-add">Gemini mode</mark>l<mark class="inline-add">s</mark>. These features are designed to protect your privacy. They&#x27;re clearly labeled, you choose when to use them, and you don&#x27;t need an account with the provider.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">76</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">182</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">77</span><code class="line-text">When you use one of these features:</code></div>
+<div class="diff-line current unchanged"><span class="line-number">183</span><code class="line-text">When you use one of these features:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">78</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">184</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">190</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">85</span><code class="line-text">Providers aren&#x27;t allowed to use your information to train their models.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">191</span><code class="line-text">Providers aren&#x27;t allowed to use your information to train their models.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">192</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">87</span><code class="line-text">1 Powered by Google <mark class="inline-remove">C</mark>l<mark class="inline-remove">oud</mark>, available where Google <mark class="inline-remove">C</mark>l<mark class="inline-remove">oud</mark> <mark class="inline-remove">is</mark> available except for Belarus, <mark class="inline-remove">Bermuda, Cayman Islands, </mark>China mainland, Hong Kong, Kosovo<mark class="inline-remove">, Macau</mark>, Montserrat, Russia, Turks and Caicos Islands, and Venezuela. Regions are subject to change.</code></div>
+<div class="diff-line current added"><span class="line-number">193</span><code class="line-text">1 Powered by Google <mark class="inline-add">Gemini mode</mark>l<mark class="inline-add">s</mark>, available where Google <mark class="inline-add">Gemini mode</mark>l<mark class="inline-add">s</mark> <mark class="inline-add">are</mark> available except for Belarus, China mainland, Hong Kong, <mark class="inline-add">Macau, Bermuda, Cayman Islands, </mark>Kosovo, Montserrat, Russia, Turks and Caicos Islands, and Venezuela. Regions are subject to change.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">194</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">89</span><code class="line-text">2 Powered by OpenAI.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">195</span><code class="line-text">2 Powered by OpenAI.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">90</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">196</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
