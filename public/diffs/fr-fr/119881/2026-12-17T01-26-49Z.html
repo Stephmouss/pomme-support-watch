@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Si Logic Pro pour Mac ne fonctionne pas - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Si Logic Pro pour Mac ne fonctionne pas - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/119881">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+50 ajouts</span>
+      <span class="badge removed">−44 suppressions</span>
+      <span class="badge">9 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">5</span><code class="line-text">## Avant de commencer</code></div>
+<div class="diff-line current unchanged"><span class="line-number">5</span><code class="line-text">## Avant de commencer</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">7</span><code class="line-text">- Si<mark class="inline-remove"> vous venez de mettre à jour Logic Pro ou macOS et que</mark> Logic Pro ne fonctionne pas<mark class="inline-remove">,</mark> i<mark class="inline-remove">l e</mark>s<mark class="inline-remove">t possibl</mark>e <mark class="inline-remove">q</mark>ue les logiciels ou<mark class="inline-remove"> le</mark> matériel tiers que vous utilisez<mark class="inline-remove"> ne soient pas compatibles</mark>. [Consultez ces recommandations](https://support.apple.com/fr-fr/125075) avant de suivre les étapes de cet article.</code></div>
+<div class="diff-line current added"><span class="line-number">7</span><code class="line-text">- Si Logic Pro ne fonctionne pas <mark class="inline-add">après la m</mark>ise <mark class="inline-add">à jo</mark>u<mark class="inline-add">r d</mark>e l<mark class="inline-add">’app ou de macOS, vérifiez la compatibilité d</mark>es logiciels<mark class="inline-add">, modules</mark> ou matériel<mark class="inline-add">s externes</mark> tiers que vous utilisez. [Consultez ces recommandations](https://support.apple.com/fr-fr/125075) avant de suivre les étapes de cet article.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">9</span><code class="line-text">- [Sauvegardez la version actuellement installée de Logic Pro et vos projets Logic Pro](https://support.apple.com/fr-fr/102029) .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">9</span><code class="line-text">- [Sauvegardez la version actuellement installée de Logic Pro et vos projets Logic Pro](https://support.apple.com/fr-fr/102029) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">11</span><code class="line-text">- Si vous utilisez un périphérique de stockage externe pour stocker vos projets ou votre bibliothèque audio Logic Pro, [assurez-vous qu’il utilise le format APFS](https://support.apple.com/guide/disk-utility/erase-and-reformat-a-storage-device-dskutl14079/mac) . Si vous devez reformater votre périphérique de stockage, vous devrez copier le contenu du lecteur que vous ne voulez pas perdre au préalable. Si votre bibliothèque de sons se trouve sur le périphérique de stockage, vous pouvez [la réinstaller après avoir reformaté votre lecteur](https://support.apple.com/guide/logicpro/manage-logic-pro-content-lgcpf77e757d/mac) .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">11</span><code class="line-text">- Si vous utilisez un périphérique de stockage externe pour stocker vos projets ou votre bibliothèque audio Logic Pro, [assurez-vous qu’il utilise le format APFS](https://support.apple.com/guide/disk-utility/erase-and-reformat-a-storage-device-dskutl14079/mac) . Si vous devez reformater votre périphérique de stockage, vous devrez copier le contenu du lecteur que vous ne voulez pas perdre au préalable. Si votre bibliothèque de sons se trouve sur le périphérique de stockage, vous pouvez [la réinstaller après avoir reformaté votre lecteur](https://support.apple.com/guide/logicpro/manage-logic-pro-content-lgcpf77e757d/mac) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">13</span><code class="line-text">- Si vous avez installé à la fois la version de Logic Pro <mark class="inline-remove">disponible </mark>en achat unique et c<mark class="inline-remove">elle</mark> incluse dans Apple Creator Studio, [vérifiez l’icône de l’app Logic Pro](https://support.apple.com/fr-fr/127131) pour vous assurer que vous dépannez la bonne version.</code></div>
+<div class="diff-line current added"><span class="line-number">13</span><code class="line-text">- Si vous avez installé à la fois la version de Logic Pro en achat unique et <mark class="inline-add">la version de Logi</mark>c<mark class="inline-add"> Pro</mark> incluse dans Apple Creator Studio, [vérifiez l’icône de l’app Logic Pro](https://support.apple.com/fr-fr/127131) pour vous assurer que vous dépannez la bonne version.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">15</span><code class="line-text">- Si le son de votre audio enregistré est différent de ce que vous attendez, [vérifiez que le mode du micro sur votre Mac est défini sur Standard](https://support.apple.com/fr-fr/121587) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">15</span><code class="line-text">## Résoudre les problèmes de Logic Pro pour Mac</code></div>
+<div class="diff-line current unchanged"><span class="line-number">17</span><code class="line-text">## Résoudre les problèmes de Logic Pro pour Mac</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 43 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">61</span><code class="line-text">- Sur le message qui s’affiche, cliquez sur Ne pas lancer.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">63</span><code class="line-text">- Sur le message qui s’affiche, cliquez sur Ne pas lancer.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">63</span><code class="line-text">Si Logic Pro s’ouvre, vous devrez peut-être mettre à jour ou réparer votre interface audio externe. Contactez le fabricant pour obtenir de l’aide. Cela signifie qu’un module Audio Units tiers est peut-être endommagé ou n’est peut-être pas compatible avec votre version de Logic Pro. Vous pouvez essayer de [<mark class="inline-remove">désa</mark>ct<mark class="inline-remove">iv</mark>er les modules](https://support.apple.com/fr-fr/109315) pour résoudre votre problème.</code></div>
+<div class="diff-line current added"><span class="line-number">65</span><code class="line-text">Si Logic Pro s’ouvre, vous devrez peut-être mettre à jour ou réparer votre interface audio externe. Contactez le fabricant pour obtenir de l’aide. Cela signifie qu’un module Audio Units tiers est peut-être endommagé ou n’est peut-être pas compatible avec votre version de Logic Pro. Vous pouvez essayer de [c<mark class="inline-add">on</mark>t<mark class="inline-add">ourn</mark>er les modules](https://support.apple.com/fr-fr/109315) pour résoudre votre problème.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">65</span><code class="line-text">### 7. <mark class="inline-remove">Vé</mark>r<mark class="inline-remove">ifi</mark>er le mode <mark class="inline-remove">m</mark>i<mark class="inline-remove">cr</mark>o s<mark class="inline-remove">u</mark>r<mark class="inline-remove"> votre Mac</mark></code></div>
+<div class="diff-line current added"><span class="line-number">67</span><code class="line-text">### 7. <mark class="inline-add">Contou</mark>r<mark class="inline-add">n</mark>er <mark class="inline-add">tous </mark>le<mark class="inline-add">s</mark> mod<mark class="inline-add">ul</mark>e<mark class="inline-add">s</mark> <mark class="inline-add">Aud</mark>io <mark class="inline-add">Unit</mark>s<mark class="inline-add"> tie</mark>r<mark class="inline-add">s</mark></code></div>
+<div class="diff-line previous removed"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">67</span><code class="line-text">Si le son est différent de ce à quoi vous vous attendez lorsque du contenu audio est enregistré sur votre Mac, [vérifiez que le mode du micro est réglé sur Standard](https://support.apple.com/fr-fr/121587) .</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">69</span><code class="line-text">### 8. Contourner tous les modules Audio Units tiers</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">71</span><code class="line-text">Pour contourner tous les modules Audio Units tiers :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">69</span><code class="line-text">Pour contourner tous les modules Audio Units tiers :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">76</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">77</span><code class="line-text">- Dans le message qui s’affiche, cliquez sur Lancer sans Audio Units.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">75</span><code class="line-text">- Dans le message qui s’affiche, cliquez sur Lancer sans Audio Units.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">78</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">76</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">79</span><code class="line-text">Si le problème ne se produit pas après avoir <mark class="inline-remove">désa</mark>ct<mark class="inline-remove">iv</mark>é tous les modules Audio Units tiers, vous pouvez [<mark class="inline-remove">désa</mark>ct<mark class="inline-remove">iv</mark>er les modules individuellement et poursuivre le dépannage des modules Audio Units](https://support.apple.com/fr-fr/109315) .</code></div>
+<div class="diff-line current added"><span class="line-number">77</span><code class="line-text">Si le problème ne se produit pas après avoir c<mark class="inline-add">on</mark>t<mark class="inline-add">ourn</mark>é tous les modules Audio Units tiers, vous pouvez [c<mark class="inline-add">on</mark>t<mark class="inline-add">ourn</mark>er les modules individuellement et poursuivre le dépannage des modules Audio Units](https://support.apple.com/fr-fr/109315) .</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">78</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">79</span><code class="line-text">### 8. Vérifier la compatibilité des logiciels tiers</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">80</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">81</span><code class="line-text">Avant de mettre à jour macOS ou Logic Pro, vérifiez que vos modules et autres logiciels tiers sont compatibles avec la nouvelle version.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">83</span><code class="line-text">- Prenez note de tous les logiciels tiers que vous utilisez avec votre Mac, ce qui peut inclure des modules vidéo et audio, d’autres apps audio, des utilitaires, ainsi que des logiciels de sécurité, des antivirus et des logiciels anti-malware.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">85</span><code class="line-text">- Contactez les développeurs pour vous assurer que leurs produits sont compatibles avec les versions de Logic Pro et de macOS que vous avez installées. Les développeurs pourront vous indiquer si une mise à jour de leur logiciel est disponible.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">87</span><code class="line-text">- Si des mises à jour sont disponibles, suivez leurs instructions pour les installer.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">89</span><code class="line-text">- Si le fabricant ne propose pas de mise à jour, suivez les instructions des développeurs pour supprimer les logiciels incompatibles.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">90</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">91</span><code class="line-text">- Installez rapidement toutes les mises à jour de sécurité de macOS disponibles une fois que vous avez confirmé la compatibilité des logiciels tiers.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">92</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">93</span><code class="line-text">La prochaine fois que des mises à jour de macOS ou de Logic Pro seront disponibles, [sauvegardez l’app Logic Pro et votre projet, vérifiez la compatibilité des logiciels tiers et désactivez les mises à jour automatiques sur votre Mac](https://support.apple.com/fr-fr/125075#before_you_update) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">80</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">81</span><code class="line-text">### 9. Faire un test avec un nouveau projet</code></div>
+<div class="diff-line current unchanged"><span class="line-number">95</span><code class="line-text">### 9. Faire un test avec un nouveau projet</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 13 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">110</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">97</span><code class="line-text">### 11. Réinitialiser le fichier de préférences des surfaces de contrôle</code></div>
+<div class="diff-line current unchanged"><span class="line-number">111</span><code class="line-text">### 11. Réinitialiser le fichier de préférences des surfaces de contrôle</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">112</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">99</span><code class="line-text">Si vous utilisez une surface de contrôle avec Logic Pro, essayez de réinitialiser le fichier de préférences des surfaces de contrôle.</code></div>
+<div class="diff-line current added"><span class="line-number">113</span><code class="line-text">Si vous utilisez une surface de contrôle avec Logic Pro, essayez de réinitialiser le fichier de préférences des surfaces de contrôle.<mark class="inline-add"> La méthode suivante force Logic Pro à créer un nouveau fichier de préférences des surfaces de contrôle.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">100</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">114</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">101</span><code class="line-text">- Quittez Logic Pro.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">115</span><code class="line-text">- Quittez Logic Pro.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">102</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">116</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">104</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">118</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">105</span><code class="line-text">- Saisissez ~/Bibliothèque/Préférences.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">119</span><code class="line-text">- Saisissez ~/Bibliothèque/Préférences.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">106</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">120</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">107</span><code class="line-text">- Sélectionnez le fichier « com.apple.logic.pro.cs » dans le dossier Préférences<mark class="inline-remove">, puis choisissez Fichier &gt; Nouveau dossier avec « com</mark>.<mark class="inline-remove">apple.logic.pro.cs ».</mark></code></div>
+<div class="diff-line current added"><span class="line-number">121</span><code class="line-text">- Sélectionnez le fichier « com.apple.logic.pro.cs » dans le dossier Préférences.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">122</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">123</span><code class="line-text">- Choisissez Fichier dans la barre des menus, puis choisissez Nouveau dossier avec « com.apple.logic.pro.cs ». Cela déplace le fichier dans un nouveau dossier, que vous pouvez conserver comme sauvegarde ou supprimer plus tard.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">108</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">124</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">109</span><code class="line-text">- Redémarrer votre Mac.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">125</span><code class="line-text">- Redémarrer votre Mac.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">110</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">126</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">112</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">128</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">113</span><code class="line-text">- En fonction de la surface de contrôle, vous devrez peut-être [l’ajouter à nouveau afin de pouvoir l’utiliser avec Logic Pro](https://support.apple.com/guide/logicpro/add-a-control-surface-to-logic-pro-ctls718ddc0e/mac) .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">129</span><code class="line-text">- En fonction de la surface de contrôle, vous devrez peut-être [l’ajouter à nouveau afin de pouvoir l’utiliser avec Logic Pro](https://support.apple.com/guide/logicpro/add-a-control-surface-to-logic-pro-ctls718ddc0e/mac) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">114</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">130</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">115</span><code class="line-text">- Si vous utilisez Logic Remote, <mark class="inline-remove">un message </mark>vous invit<mark class="inline-remove">era</mark> à [reconnecter Logic Remote](https://support.apple.com/guide/logicremote-mainstage-ipad/connect-logic-remote-chsa0054e974/ipados) lors<mark class="inline-remove"> d</mark>e <mark class="inline-remove">la première</mark> ouv<mark class="inline-remove">ertu</mark>re<mark class="inline-remove"> de</mark> l’app Logic Remote <mark class="inline-remove">s</mark>u<mark class="inline-remove">ivant</mark> la suppre<mark class="inline-remove">ssion du</mark> fichier <mark class="inline-remove">PLIST</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">131</span><code class="line-text">- Si vous utilisez Logic Remote, vou<mark class="inline-add">s ête</mark>s invit<mark class="inline-add">é</mark> à [reconnecter Logic Remote](https://support.apple.com/guide/logicremote-mainstage-ipad/connect-logic-remote-chsa0054e974/ipados) lors<mark class="inline-add">qu</mark>e <mark class="inline-add">vous</mark> ouvre<mark class="inline-add">z</mark> l’app Logic Remote <mark class="inline-add">po</mark>u<mark class="inline-add">r</mark> la<mark class="inline-add"> première fois après avoir</mark> suppr<mark class="inline-add">imé l</mark>e fichier <mark class="inline-add">« com</mark>.<mark class="inline-add">apple.logic.pro.cs ».</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">116</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">132</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">117</span><code class="line-text">- Si vous utilisez un appareil compatible avec le protocole EuCon, il n’est pas nécessaire de l’ajouter dans Logic Pro.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">133</span><code class="line-text">- Si vous utilisez un appareil compatible avec le protocole EuCon, il n’est pas nécessaire de l’ajouter dans Logic Pro.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">118</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">134</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">120</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">136</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">121</span><code class="line-text">La réinitialisation des réglages de Logic Pro n’a pas d’impact sur les fichiers, les préréglages ou les patchs du projet. Toutefois, tous les réglages personnalisés que vous aurez créés seront supprimés.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">137</span><code class="line-text">La réinitialisation des réglages de Logic Pro n’a pas d’impact sur les fichiers, les préréglages ou les patchs du projet. Toutefois, tous les réglages personnalisés que vous aurez créés seront supprimés.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">122</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">138</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">123</span><code class="line-text">- Choisissez Logic Pro &gt;<mark class="inline-remove">&gt;</mark> Réglages.</code></div>
+<div class="diff-line current added"><span class="line-number">139</span><code class="line-text">- Choisissez Logic Pro &gt; Réglages.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">124</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">140</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">125</span><code class="line-text">- Notez tous les réglages spécifiques que vous avez définis.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">141</span><code class="line-text">- Notez tous les réglages spécifiques que vous avez définis.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">126</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">142</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">127</span><code class="line-text">- Dans le menu Réglages (ou Préférences) de Logic Pro, sélectionnez Réinitialiser tous les réglages (ou toutes les préférences) sauf les raccourcis clavier. Cela affecte les réglages comme suit :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">143</span><code class="line-text">- Dans le menu Réglages (ou Préférences) de Logic Pro, sélectionnez Réinitialiser tous les réglages (ou toutes les préférences) sauf les raccourcis clavier. Cela affecte les réglages comme suit :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">128</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">144</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">129</span><code class="line-text">- Réinitialise les réglages g<mark class="inline-remove">énér</mark>aux définis par l’utilisateur</code></div>
+<div class="diff-line current added"><span class="line-number">145</span><code class="line-text">- Réinitialise les réglages g<mark class="inline-add">lob</mark>aux définis par l’utilisateur</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">130</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">146</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">131</span><code class="line-text">- Les valeurs par défaut des réglages de la barre des commandes sont réinitialisées.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">147</span><code class="line-text">- Les valeurs par défaut des réglages de la barre des commandes sont réinitialisées.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">132</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">148</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">138</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">154</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">139</span><code class="line-text">Après la réinitialisation, ouvrez votre projet et essayez de reproduire le problème. Vous devrez peut-être [réactiver les réglages avancés](https://support.apple.com/guide/logicpro/advanced-settings-lgcpb6dcc6fa/mac) . Si le problème ne se produit plus, ouvrez les réglages de Logic Pro et appliquez à nouveau vos réglages personnalisés.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">155</span><code class="line-text">Après la réinitialisation, ouvrez votre projet et essayez de reproduire le problème. Vous devrez peut-être [réactiver les réglages avancés](https://support.apple.com/guide/logicpro/advanced-settings-lgcpb6dcc6fa/mac) . Si le problème ne se produit plus, ouvrez les réglages de Logic Pro et appliquez à nouveau vos réglages personnalisés.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">140</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">156</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">141</span><code class="line-text">### 13. Réin<mark class="inline-remove">i</mark>t<mark class="inline-remove">i</mark>al<mark class="inline-remove">is</mark>er<mark class="inline-remove"> le fichier PLIST de</mark> Logic Pro</code></div>
+<div class="diff-line current added"><span class="line-number">157</span><code class="line-text">### 13. Réin<mark class="inline-add">s</mark>tal<mark class="inline-add">l</mark>er Logic Pro<mark class="inline-add"> pour Mac</mark></code></div>
+<div class="diff-line previous removed"><span class="line-number">142</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">143</span><code class="line-text">Les réglages généraux à l’échelle de l’app pour Logic Pro sont stockés dans un fichier PLIST. Si vous possédez la version par achat unique de Logic Pro et que vous avez également souscrit un abonnement à la version Apple Creator Studio et l’avez téléchargée, vos réglages personnalisés existants sont copiés dans un nouveau fichier PLIST lorsque vous ouvrez la version par abonnement pour la première fois.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">144</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">145</span><code class="line-text">Vous aurez donc deux fichiers PLIST, un pour chaque version de l’app. Lors du dépannage, veillez à choisir le fichier PLIST correspondant à la version de Logic Pro concernée.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">146</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">147</span><code class="line-text">- Dans Logic Pro, notez tous les réglages personnalisés que vous avez pu définir et [enregistrez les raccourcis clavier personnalisés que vous avez créés](https://support.apple.com/guide/logicpro/browse-import-and-save-key-commands-lgcp68d9ced1/mac) .</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">148</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">149</span><code class="line-text">- Quittez Logic Pro.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">150</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">151</span><code class="line-text">- Dans la barre de menus du Finder, choisissez Aller &gt; Aller au dossier.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">152</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">153</span><code class="line-text">- Saisissez ~/Bibliothèque/Préférences, puis cliquez sur Aller.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">154</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">155</span><code class="line-text">- Choisissez l’un des fichiers suivants en fonction de la version de Logic Pro que vous dépannez :</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">156</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">157</span><code class="line-text">- Pour la version par achat unique de Logic Pro, sélectionnez le fichier « com.apple.logic10.plist » dans le dossier Préférences.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">158</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">159</span><code class="line-text">- Pour la version Apple Creator Studio, sélectionnez « com.apple.mobilelogic ».</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">160</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">161</span><code class="line-text">- Une fois le fichier sélectionné, choisissez Fichier &gt; Nouveau dossier avec « com.apple.logic10.plist » ou « com.apple.mobilelogic ».</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">162</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">163</span><code class="line-text">- Si vous avez effectué une mise à niveau depuis Logic 9 ou une version antérieure vers Logic Pro, déplacez le fichier « com.apple.logic.pro » dans le nouveau dossier créé à l’étape précédente.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">164</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">165</span><code class="line-text">- Redémarrer votre Mac.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">166</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">167</span><code class="line-text">Après avoir déplacé les fichiers PLIST d’origine vers un nouveau dossier, ouvrez votre projet et essayez de reproduire le problème. Si le problème ne se produit plus, il est probablement dû à un réglage Logic Pro que vous avez appliqué, ou le fichier PLIST est endommagé. Réappliquez les réglages personnalisés un par un pour essayer d’isoler le réglage à l’origine du problème.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">168</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">169</span><code class="line-text">### 14. Réinstaller Logic Pro pour Mac</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">170</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">158</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">171</span><code class="line-text">Pour supprimer et réinstaller Logic Pro :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">159</span><code class="line-text">Pour supprimer et réinstaller Logic Pro :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">172</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">160</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">174</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">162</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">175</span><code class="line-text">- Recherchez l’app Logic Pro et faites-la glisser dans la corbeille.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">163</span><code class="line-text">- Recherchez l’app Logic Pro et faites-la glisser dans la corbeille.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">176</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">164</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">177</span><code class="line-text">- Réinstallez Logic Pro depuis l’App Store pour Mac ou restaurez-le à partir d’une sauvegarde. Lorsque vous restaurez une copie de l’app Logic Pro à partir d’une sauvegarde, vous pouvez la faire glisser depuis son emplacement de stockage vers le dossier Applications, ou [restaurer Logic Pro à partir d’une sauvegarde Time Machine](https://support.apple.com/fr-fr/104984) .</code></div>
+<div class="diff-line current added"><span class="line-number">165</span><code class="line-text">- Réinstallez Logic Pro depuis l’App Store pour Mac<mark class="inline-add">,</mark> ou restaurez-le à partir d’une sauvegarde. Lorsque vous restaurez une copie de l’app Logic Pro à partir d’une sauvegarde, vous pouvez la faire glisser depuis son emplacement de stockage vers le dossier Applications, ou [restaurer Logic Pro à partir d’une sauvegarde Time Machine](https://support.apple.com/fr-fr/104984) .</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">166</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">167</span><code class="line-text">### 14. Faire un test avec un nouveau volume</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">168</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">169</span><code class="line-text">En guise de dernière vérification pour vous assurer que Logic Pro, macOS et votre Mac fonctionnent comme prévu, testez l’app avec un nouveau volume à l’aide de données de test.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">170</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">171</span><code class="line-text">- [Installez macOS sur un nouveau volume de votre disque de démarrage intégré](https://support.apple.com/en-us/118282) . Assurez-vous qu’il s’agit de la même version de macOS que celle que vous utilisez actuellement.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">172</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">173</span><code class="line-text">- Une fois l’installation de macOS terminée, configurez le Mac, puis définissez le [disque de démarrage par défaut](https://support.apple.com/guide/mac-help/mchlp1034/mac) sur le nouveau volume de test.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">174</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">175</span><code class="line-text">- Éteignez votre Mac et déconnectez tous les appareils, à l’exception d’un clavier et d’une souris ou d’un trackpad.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">176</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">177</span><code class="line-text">- Allumez votre Mac.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">178</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">179</span><code class="line-text">- Sélectionnez le volume principal dans le Finder, puis appuyez sur Commande + E pour le démonter. Seul le volume de test restera monté.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">180</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">181</span><code class="line-text">- Téléchargez et installez la dernière version de Logic Pro depuis le Mac App Store. Assurez-vous de télécharger la version que vous dépannez (achat unique ou version Apple Creator Studio).</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">182</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">183</span><code class="line-text">- [Faire un test avec un nouveau projet](https://support.apple.com/fr-fr/119881#test_project) . Si le problème ne se produit pas dans le nouveau projet, cela signifie que Logic Pro, macOS et votre Mac fonctionnent comme prévu. Le problème est lié à vos données, à vos périphériques externes ou à d’autres produits tiers tels que des modules.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">178</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">184</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">179</span><code class="line-text">## Informations supplémentaires</code></div>
+<div class="diff-line current unchanged"><span class="line-number">185</span><code class="line-text">## Informations supplémentaires</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">180</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">186</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
