@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Modifier l’apparence du texte dans Pages sur Mac, iPhone ou iPad - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Modifier l’apparence du texte dans Pages sur Mac, iPhone ou iPad - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/118123">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+10 ajouts</span>
+      <span class="badge removed">−10 suppressions</span>
+      <span class="badge">6 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="fold"><span>••• 21 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">23</span><code class="line-text">- Pour sélectionner n’importe quelle couleur, cliquez sur la roue des couleurs et choisissez une couleur parmi les palettes.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">23</span><code class="line-text">- Pour sélectionner n’importe quelle couleur, cliquez sur la roue des couleurs et choisissez une couleur parmi les palettes.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">25</span><code class="line-text">Vous pouvez également [remplir le texte avec un dégradé ou une image](https://support.apple.com/guide/pages/tan2484da646/mac) et [modifier la couleur du texte pour vos commentaires et <mark class="inline-remove">les </mark>modifications <mark class="inline-remove">que vous apportez en </mark>suivi<mark class="inline-remove"> d</mark>e<mark class="inline-remove">s modification</mark>s](https://support.apple.com/guide/pages/<mark class="inline-remove">set-author-name-and-comment-color-</mark>tan6704f1b0f/mac) .</code></div>
+<div class="diff-line current added"><span class="line-number">25</span><code class="line-text">Vous pouvez également [remplir le texte avec un dégradé ou une image<mark class="inline-add">,</mark>](https://support.apple.com/guide/pages/tan2484da646/mac) et [modifier la couleur du texte pour vos commentaires et modifications suivies](https://support.apple.com/guide/pages/tan6704f1b0f/mac) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">27</span><code class="line-text">### Aligner le texte</code></div>
+<div class="diff-line current unchanged"><span class="line-number">27</span><code class="line-text">### Aligner le texte</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 33 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">63</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">63</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">65</span><code class="line-text">- Pour <mark class="inline-remove">augm</mark>enter le<mark class="inline-remove"> retrait du</mark> texte, cliquez sur le bouton <mark class="inline-remove">d’a</mark>ugment<mark class="inline-remove">ation</mark> <mark class="inline-remove">du</mark> retrait <mark class="inline-remove">du texte</mark> .</code></div>
+<div class="diff-line current added"><span class="line-number">65</span><code class="line-text">- Pour <mark class="inline-add">ind</mark>enter le texte, cliquez sur le bouton <mark class="inline-add">« A</mark>ugment<mark class="inline-add">er</mark> <mark class="inline-add">le</mark> retrait <mark class="inline-add">»</mark> .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">67</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">67</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 23 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">92</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">92</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">93</span><code class="line-text">### Options de style de texte avancées</code></div>
+<div class="diff-line current unchanged"><span class="line-number">93</span><code class="line-text">### Options de style de texte avancées</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">95</span><code class="line-text">Vous pouvez également [régler l’espacement entre les caractères](https://support.apple.com/guide/pages/ligatures-tanc87eaca89/mac) et [élever et abaisser le texte par rapport au texte adjacent](https://support.apple.com/guide/pages/raise-and-lower-characters-and-text-tan4745152e4/mac) . Lorsque vous avez terminé de <mark class="inline-remove">m</mark>e<mark class="inline-remove">tt</mark>r<mark class="inline-remove">e en forme</mark> votre texte, vous pouvez [enregistrer cette apparence en tant que style de caractère personnalisé](https://support.apple.com/guide/pages/<mark class="inline-remove">create-and-use-character-styles-</mark>tan7aaef6765/mac) <mark class="inline-remove">pour</mark> pouvoir l’appliquer facilement à d’autres texte<mark class="inline-remove">s</mark> de votre document.</code></div>
+<div class="diff-line current added"><span class="line-number">95</span><code class="line-text">Vous pouvez également [régler l’espacement entre les caractères](https://support.apple.com/guide/pages/ligatures-tanc87eaca89/mac) et [élever et abaisser le texte par rapport au texte adjacent](https://support.apple.com/guide/pages/raise-and-lower-characters-and-text-tan4745152e4/mac) . Lorsque vous avez terminé de <mark class="inline-add">stylis</mark>er votre texte, vous pouvez [enregistrer cette apparence en tant que style de caractère personnalisé](https://support.apple.com/guide/pages/tan7aaef6765/mac) <mark class="inline-add">afin de</mark> pouvoir l’appliquer facilement à d’autres <mark class="inline-add">parties du </mark>texte de votre document.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">97</span><code class="line-text">## Modifier l’apparence du texte dans Pages sur iPhone ou iPad</code></div>
+<div class="diff-line current unchanged"><span class="line-number">97</span><code class="line-text">## Modifier l’apparence du texte dans Pages sur iPhone ou iPad</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">99</span><code class="line-text">Sélectionnez le texte et modifiez sa couleur, son alignement et son espacement. Si <mark class="inline-remove">vous avez connecté </mark>un clavier et une souris ou un trackpad externes à votre iPad, vous pouvez sélectionner et mettre en forme des plages de texte non adjacentes <mark class="inline-remove">en</mark> mainten<mark class="inline-remove">ant</mark> la touche Commande de votre clavier enfoncée <mark class="inline-remove">et en</mark> sélectionn<mark class="inline-remove">ant</mark> le texte a<mark class="inline-remove">v</mark>e<mark class="inline-remove">c</mark> la souris ou <mark class="inline-remove">le</mark> trackpad.</code></div>
+<div class="diff-line current added"><span class="line-number">99</span><code class="line-text">Sélectionnez le texte et modifiez sa couleur, son alignement et son espacement. Si un clavier et une souris ou un trackpad externe<mark class="inline-add">s sont connecté</mark>s à votre iPad, vous pouvez sélectionner et mettre en forme des plages de texte non adjacentes <mark class="inline-add">:</mark> mainten<mark class="inline-add">ez</mark> la touche Commande de votre clavier enfoncée<mark class="inline-add">,</mark> <mark class="inline-add">puis</mark> sélectionn<mark class="inline-add">ez</mark> le texte <mark class="inline-add">à l’</mark>a<mark class="inline-add">id</mark>e<mark class="inline-add"> de</mark> la souris ou <mark class="inline-add">du</mark> trackpad.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">100</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">100</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">101</span><code class="line-text">Si le bouton Édition s’affiche dans la barre d’outils lorsque vous ouvrez le document, touchez-le afin de pouvoir modifier le document.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">101</span><code class="line-text">Si le bouton Édition s’affiche dans la barre d’outils lorsque vous ouvrez le document, touchez-le afin de pouvoir modifier le document.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">102</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">102</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 33 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">136</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">136</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">137</span><code class="line-text">- Si le texte se trouve dans une zone de texte, un tableau ou une forme, touchez Texte.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">137</span><code class="line-text">- Si le texte se trouve dans une zone de texte, un tableau ou une forme, touchez Texte.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">138</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">138</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">139</span><code class="line-text">- <mark class="inline-remove">Cliq</mark>uez<mark class="inline-remove"> sur</mark> les boutons d’alignement pour aligner horizontalement votre texte :</code></div>
+<div class="diff-line current added"><span class="line-number">139</span><code class="line-text">- <mark class="inline-add">To</mark>u<mark class="inline-add">ch</mark>ez les boutons d’alignement pour aligner horizontalement votre texte :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">140</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">140</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">141</span><code class="line-text">- Pour aligner le texte à gauche, touchez le bouton d’alignement à gauche .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">141</span><code class="line-text">- Pour aligner le texte à gauche, touchez le bouton d’alignement à gauche .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">142</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">142</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 11 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">154</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">154</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">155</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">155</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">156</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">156</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">157</span><code class="line-text">- Pour <mark class="inline-remove">augm</mark>enter le<mark class="inline-remove"> retrait du</mark> texte, touchez le bouton <mark class="inline-remove">d’a</mark>ugment<mark class="inline-remove">ation</mark> <mark class="inline-remove">du</mark> retrait <mark class="inline-remove">du texte</mark> .</code></div>
+<div class="diff-line current added"><span class="line-number">157</span><code class="line-text">- Pour <mark class="inline-add">ind</mark>enter le texte, touchez le bouton <mark class="inline-add">« A</mark>ugment<mark class="inline-add">er</mark> <mark class="inline-add">le</mark> retrait <mark class="inline-add">»</mark> .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">158</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">158</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">159</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">159</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">160</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">160</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 25 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">186</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">186</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">187</span><code class="line-text">### Options de style de texte avancées</code></div>
+<div class="diff-line current unchanged"><span class="line-number">187</span><code class="line-text">### Options de style de texte avancées</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">188</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">188</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">189</span><code class="line-text">Vous pouvez également [régler l’espacement entre les caractères](https://support.apple.com/guide/pages-ipad/ligatures-tan2dabc524b) et [élever et abaisser le texte par rapport au texte adjacent](https://support.apple.com/guide/pages-ipad/<mark class="inline-remove">make-characters-superscript-or-subscript-</mark>tan45cc97092/) . Lorsque vous avez terminé de <mark class="inline-remove">m</mark>e<mark class="inline-remove">tt</mark>r<mark class="inline-remove">e en forme</mark> votre texte, vous pouvez [enregistrer cette apparence en tant que style de caractère personnalisé](https://support.apple.com/guide/pages-ipad/<mark class="inline-remove">use-text-styles-</mark>tana9e5281c1/ipados) <mark class="inline-remove">pour</mark> pouvoir l’appliquer facilement à d’autres texte<mark class="inline-remove">s</mark> de votre document.</code></div>
+<div class="diff-line current added"><span class="line-number">189</span><code class="line-text">Vous pouvez également [régler l’espacement entre les caractères](https://support.apple.com/guide/pages-ipad/ligatures-tan2dabc524b) et [élever et abaisser le texte par rapport au texte adjacent](https://support.apple.com/guide/pages-ipad/tan45cc97092/) . Lorsque vous avez terminé de <mark class="inline-add">stylis</mark>er votre texte, vous pouvez [enregistrer cette apparence en tant que style de caractère personnalisé](https://support.apple.com/guide/pages-ipad/tana9e5281c1/ipados) <mark class="inline-add">afin de</mark> pouvoir l’appliquer facilement à d’autres <mark class="inline-add">parties du </mark>texte de votre document.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">190</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">190</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">191</span><code class="line-text">## Informations supplémentaires</code></div>
+<div class="diff-line current unchanged"><span class="line-number">191</span><code class="line-text">## Informations supplémentaires</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">192</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">192</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">193</span><code class="line-text">- [Définir l<mark class="inline-remove">a taill</mark>e d<mark class="inline-remove">u</mark> papier, l’orientation de<mark class="inline-remove">s</mark> page<mark class="inline-remove">s</mark> et les marges dans Pages](https://support.apple.com/<mark class="inline-remove">HT2</mark>12<mark class="inline-remove">943</mark>)</code></div>
+<div class="diff-line current added"><span class="line-number">193</span><code class="line-text">- [Définir le <mark class="inline-add">format </mark>d<mark class="inline-add">e</mark> papier, l’orientation de<mark class="inline-add"> la</mark> page et les marges dans Pages](https://support.apple.com/<mark class="inline-add">fr-fr/1196</mark>12)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">194</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">194</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">195</span><code class="line-text">- [Ajouter des numéros de page et du texte aux en-têtes et <mark class="inline-remove">aux </mark>pieds de page dans Pages](https://support.apple.com/<mark class="inline-remove">HT2</mark>1<mark class="inline-remove">2</mark>94<mark class="inline-remove">9</mark>)</code></div>
+<div class="diff-line current added"><span class="line-number">195</span><code class="line-text">- [Ajouter des numéros de page et du texte aux en-têtes et pieds de page dans Pages](https://support.apple.com/<mark class="inline-add">fr-fr/</mark>1<mark class="inline-add">1</mark>9<mark class="inline-add">83</mark>4)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">196</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">196</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">197</span><code class="line-text">- [Modifier la police, la taille, le style ou la couleur du texte dans Pages pour iCloud](https://support.apple.com/guide/pages-icloud/<mark class="inline-remove">change-the-font-size-style-or-color-of-text-</mark>gil381abafa5/icloud)</code></div>
+<div class="diff-line current added"><span class="line-number">197</span><code class="line-text">- [Modifier la police, la taille, le style ou la couleur du texte dans Pages pour iCloud](https://support.apple.com/guide/pages-icloud/gil381abafa5/icloud)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">198</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">198</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">199</span><code class="line-text">- [Modifier l’alignement et l’espacement dans Pages pour iCloud](https://support.apple.com/guide/pages-icloud/gil56d107ce4/icloud)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">199</span><code class="line-text">- [Modifier l’alignement et l’espacement dans Pages pour iCloud](https://support.apple.com/guide/pages-icloud/gil56d107ce4/icloud)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">200</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">200</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 7 lignes inchangées masquées</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
