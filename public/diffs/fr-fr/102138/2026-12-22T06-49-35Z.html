@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>À propos de la prise en charge de LaTeX et MathML dans Pages, Numbers et Keynote - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>À propos de la prise en charge de LaTeX et MathML dans Pages, Numbers et Keynote - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/102138">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+18 ajouts</span>
+      <span class="badge removed">−30 suppressions</span>
+      <span class="badge">13 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="fold"><span>••• 13 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">15</span><code class="line-text">Pages, Numbers et Keynote prennent en charge les langages LaTeX et MathML, ainsi que toutes les commandes LaTeX pouvant être converties en MathML avec [blahtex](http://gva.noekeon.org/blahtexml/blahtexml-0.9-doc.pdf) . D’autres extensions LaTeX prises en charge sont répertoriées ci-dessous.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">15</span><code class="line-text">Pages, Numbers et Keynote prennent en charge les langages LaTeX et MathML, ainsi que toutes les commandes LaTeX pouvant être converties en MathML avec [blahtex](http://gva.noekeon.org/blahtexml/blahtexml-0.9-doc.pdf) . D’autres extensions LaTeX prises en charge sont répertoriées ci-dessous.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">17</span><code class="line-text"><mark class="inline-remove">L’app </mark>iBooks Author prend également en charge LaTeX et MathML, mais <mark class="inline-remove">elle</mark> n’est plus mis<mark class="inline-remove">e</mark> à jour<mark class="inline-remove">,</mark> ni disponible.</code></div>
+<div class="diff-line current added"><span class="line-number">17</span><code class="line-text">iBooks Author prend également en charge LaTeX et MathML, mais <mark class="inline-add">iBooks Author</mark> n’est plus mis à jour ni disponible.<mark class="inline-add"> [En savoir plus sur la transition d’iBooks Author vers Pages](https://support.apple.com/kb/HT211136) .</mark></code></div>
+<div class="diff-line previous removed"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">19</span><code class="line-text">[En savoir plus sur la transition entre iBooks Author et Pages](https://support.apple.com/HT211136)</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">21</span><code class="line-text">Pages, Numbers et Keynote sur iCloud.com ne prennent pas en charge LaTeX et MathML.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">19</span><code class="line-text">Pages, Numbers et Keynote sur iCloud.com ne prennent pas en charge LaTeX et MathML.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 17 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">41</span><code class="line-text">Pour ajouter à une équation du texte qui hérite du style de paragraphe, saisissez \text{…}. L’imbrication d’équations dans \text{...} n’est pas possible.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">39</span><code class="line-text">Pour ajouter à une équation du texte qui hérite du style de paragraphe, saisissez \text{…}. L’imbrication d’équations dans \text{...} n’est pas possible.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">43</span><code class="line-text">En mode mathématique, le programme blahtex ne prend pas entièrement en charge les caractères Unicode non-ASCII, mais il prend en charge les caractères Unicode en mode texte. Pour <mark class="inline-remove">obtenir </mark>plus d’informations sur des caractères spécifiques, <mark class="inline-remove">par</mark> e<mark class="inline-remove">xemple,</mark> le symbole <mark class="inline-remove">©</mark> et les caractères a<mark class="inline-remove">vec a</mark>ccent, consultez la <mark class="inline-remove">v</mark>e<mark class="inline-remove">rs</mark>ion 2.22 du [blahtex<mark class="inline-remove"> Manual</mark>](http://gva.noekeon.org/blahtexml/blahtexml-0.9-doc.pdf) <mark class="inline-remove">, 2</mark>.<mark class="inline-remove">22.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">41</span><code class="line-text">En mode mathématique, le programme blahtex ne prend pas entièrement en charge les caractères Unicode non-ASCII, mais il prend en charge les caractères Unicode en mode texte. Pour plus d’informations sur des caractères spécifiques, <mark class="inline-add">tels</mark> <mark class="inline-add">qu</mark>e le symbole <mark class="inline-add">de copyright</mark> et les caractères accent<mark class="inline-add">ués</mark>, consultez la <mark class="inline-add">s</mark>e<mark class="inline-add">ct</mark>ion 2.22 du [<mark class="inline-add">manuel </mark>blahtex](http://gva.noekeon.org/blahtexml/blahtexml-0.9-doc.pdf) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">45</span><code class="line-text">Les commandes LaTeX (extensions de blahtex) et les éléments et attributs MathML pris en charge sont indiqués ci-dessous.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">43</span><code class="line-text">Les commandes LaTeX (extensions de blahtex) et les éléments et attributs MathML pris en charge sont indiqués ci-dessous.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 267 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">314</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">312</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">315</span><code class="line-text">Élément | Notes</code></div>
+<div class="diff-line current unchanged"><span class="line-number">313</span><code class="line-text">Élément | Notes</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">316</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">314</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">317</span><code class="line-text">mlabeledtr | Traité <mark class="inline-remove">co</mark>mme</code></div>
+<div class="diff-line current added"><span class="line-number">315</span><code class="line-text">mlabeledtr | Traité <mark class="inline-add">de la </mark>m<mark class="inline-add">ê</mark>me<mark class="inline-add"> façon que &lt;mtr&gt;, premier enfant ignoré</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">318</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">316</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">319</span><code class="line-text">semantics | Traité comme row</code></div>
+<div class="diff-line current unchanged"><span class="line-number">317</span><code class="line-text">semantics | Traité comme row</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">320</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">318</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 21 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">342</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">340</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">343</span><code class="line-text">Les attributs MathML suivants sont pris en charge par Pages, Numbers, Keynote et iBooks Author :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">341</span><code class="line-text">Les attributs MathML suivants sont pris en charge par Pages, Numbers, Keynote et iBooks Author :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">344</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">342</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">345</span><code class="line-text">Élément | Attribut | Valeur par défaut héritable de | Valeurs(syntaxe de la valeur si sous-ensemble de caractères spécifiques)</code></div>
+<div class="diff-line current added"><span class="line-number">343</span><code class="line-text">Élément | Attribut | Valeur par défaut héritable de<mark class="inline-add"> &lt;mstyle&gt;</mark> | Valeurs(syntaxe de la valeur si sous-ensemble de caractères spécifiques)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">346</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">344</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">347</span><code class="line-text">* | mathcolor | oui |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">345</span><code class="line-text">* | mathcolor | oui |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">348</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">346</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">354</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">352</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">355</span><code class="line-text">mstyle | scriptsizemultiplier | non |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">353</span><code class="line-text">mstyle | scriptsizemultiplier | non |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">356</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">354</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">357</span><code class="line-text">mstyle | n/a |</code></div>
+<div class="diff-line current added"><span class="line-number">355</span><code class="line-text">mstyle | <mark class="inline-add">&lt;attributs spécifiés avec valeur par défaut héritable&gt; | </mark>n/a |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">358</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">356</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">359</span><code class="line-text">mo | lspace | oui |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">357</span><code class="line-text">mo | lspace | oui |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">360</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">358</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 21 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">382</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">380</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">383</span><code class="line-text">mspace | depth | oui |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">381</span><code class="line-text">mspace | depth | oui |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">384</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">382</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">385</span><code class="line-text">ms | lqo<mark class="inline-remove">u</mark>te | oui |</code></div>
+<div class="diff-line current added"><span class="line-number">383</span><code class="line-text">ms | lq<mark class="inline-add">u</mark>ote | oui |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">386</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">384</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">387</span><code class="line-text">ms | rqo<mark class="inline-remove">u</mark>te | oui |</code></div>
+<div class="diff-line current added"><span class="line-number">385</span><code class="line-text">ms | rq<mark class="inline-add">u</mark>ote | oui |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">388</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">386</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">389</span><code class="line-text">mfrac | linethickness | oui |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">387</span><code class="line-text">mfrac | linethickness | oui |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">390</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">388</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 71 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">462</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">460</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">463</span><code class="line-text">Les attributs MathML suivants sont partiellement pris en charge par Pages, Numbers, Keynote et iBooks Author :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">461</span><code class="line-text">Les attributs MathML suivants sont partiellement pris en charge par Pages, Numbers, Keynote et iBooks Author :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">464</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">462</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">465</span><code class="line-text">Élément | Attribut | Valeur par défaut héritable de | Valeurs(syntaxe de la valeur si sous-ensemble de caractères spécifiques) | Notes</code></div>
+<div class="diff-line current added"><span class="line-number">463</span><code class="line-text">Élément | Attribut | Valeur par défaut héritable de<mark class="inline-add"> &lt;mstyle&gt;</mark> | Valeurs(syntaxe de la valeur si sous-ensemble de caractères spécifiques) | Notes</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">466</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">464</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">467</span><code class="line-text">mo, mn, mi | mathvariant | oui | initial, stretched, looped, tailed non prises en charge |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">465</span><code class="line-text">mo, mn, mi | mathvariant | oui | initial, stretched, looped, tailed non prises en charge |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">468</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">466</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 93 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">562</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">560</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">563</span><code class="line-text">mlongdiv | shift |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">561</span><code class="line-text">mlongdiv | shift |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">564</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">562</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">565</span><code class="line-text">mscarries | <mark class="inline-remove">la</mark> <mark class="inline-remove">po</mark>si<mark class="inline-remove">tion</mark> |</code></div>
+<div class="diff-line current added"><span class="line-number">563</span><code class="line-text">mscarries | <mark class="inline-add">de</mark> s<mark class="inline-add">ér</mark>i<mark class="inline-add">e</mark> |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">566</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">564</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">567</span><code class="line-text">mscarries | scriptsizemultiplier |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">565</span><code class="line-text">mscarries | scriptsizemultiplier |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">568</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">566</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">569</span><code class="line-text">mscarry | <mark class="inline-remove">la</mark> <mark class="inline-remove">po</mark>si<mark class="inline-remove">tion</mark> |</code></div>
+<div class="diff-line current added"><span class="line-number">567</span><code class="line-text">mscarry | <mark class="inline-add">de</mark> s<mark class="inline-add">ér</mark>i<mark class="inline-add">e</mark> |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">570</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">568</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">571</span><code class="line-text">msline | leftoverhang |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">569</span><code class="line-text">msline | leftoverhang |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">572</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">570</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 19 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">592</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">590</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">593</span><code class="line-text">### Équations mathématiques de base</code></div>
+<div class="diff-line current unchanged"><span class="line-number">591</span><code class="line-text">### Équations mathématiques de base</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">594</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">592</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">595</span><code class="line-text"><mark class="inline-remove">LaTeX | Se pré</mark>se<mark class="inline-remove">nt</mark>e sous <mark class="inline-remove">la f</mark>o<mark class="inline-remove">r</mark>me</code></div>
+<div class="diff-line current added"><span class="line-number">593</span><code class="line-text"><mark class="inline-add">Utili</mark>se<mark class="inline-add">z l</mark>e<mark class="inline-add">s</mark> <mark class="inline-add">exemples ci-des</mark>sous <mark class="inline-add">c</mark>o<mark class="inline-add">m</mark>me<mark class="inline-add"> point de départ pour les notations mathématiques de base.</mark></code></div>
+<div class="diff-line previous removed"><span class="line-number">596</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">597</span><code class="line-text">0.15 \cdot \frac{1}{8} |</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">598</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">599</span><code class="line-text">-22 \div 11 |</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">600</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">601</span><code class="line-text">2x + 3y \ge -21 |</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">602</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">603</span><code class="line-text">3(b-5) &lt; -6(b+5) |</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">604</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">605</span><code class="line-text">\left \{ 6 \tfrac{4}{5}, \, \sqrt{49}, \, 6.\overline{3}, \, 7\sqrt{5} \right \} |</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">606</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">594</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">607</span><code class="line-text">### Alignement</code></div>
+<div class="diff-line current unchanged"><span class="line-number">595</span><code class="line-text">### Alignement</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">608</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">596</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">610</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">598</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">611</span><code class="line-text">\begin{aligned} 9 &amp;&amp; &lt; &amp;&amp; 15 &amp;&amp; &lt; &amp;&amp; 16 \\ \sqrt{9} &amp;&amp; &lt; &amp;&amp; \sqrt{15} &amp;&amp; &lt; &amp;&amp; \sqrt16 \\ 3 &amp;&amp; &lt; &amp;&amp; \sqrt{15} &amp;&amp; &lt; &amp;&amp; 4 \end{aligned} |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">599</span><code class="line-text">\begin{aligned} 9 &amp;&amp; &lt; &amp;&amp; 15 &amp;&amp; &lt; &amp;&amp; 16 \\ \sqrt{9} &amp;&amp; &lt; &amp;&amp; \sqrt{15} &amp;&amp; &lt; &amp;&amp; \sqrt16 \\ 3 &amp;&amp; &lt; &amp;&amp; \sqrt{15} &amp;&amp; &lt; &amp;&amp; 4 \end{aligned} |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">612</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">600</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">613</span><code class="line-text">\begin{aligned} \text{first number} &amp; &amp; \text{second number} \\ 10 \mbox{\phantom{=digit}} &amp; \cdot &amp; 9 \mbox{\phantom{=digit}} \end{aligned} <mark class="inline-remove">P</mark>our aligner <mark class="inline-remove">d</mark>es éléments d’équation<mark class="inline-remove">,</mark> <mark class="inline-remove">v</mark>o<mark class="inline-remove">u</mark>s <mark class="inline-remove">pouvez</mark> utiliser <mark class="inline-remove">la commande </mark>\mbox { \phantom { space }} . Les éléments inclus entre les accolades ( space ) correspondent au nombre d’espaces créés. Dans l’exemple ci-dessus, l’ajout de caractères supplémentaires à =digit permet d’obtenir plusieurs espaces entre les chiffres 10 et 9. |</code></div>
+<div class="diff-line current added"><span class="line-number">601</span><code class="line-text">\begin{aligned} \text{first number} &amp; &amp; \text{second number} \\ 10 \mbox{\phantom{=digit}} &amp; \cdot &amp; 9 \mbox{\phantom{=digit}} \end{aligned} <mark class="inline-add">Une astuce utile p</mark>our aligner <mark class="inline-add">l</mark>es éléments d’<mark class="inline-add">une </mark>équation <mark class="inline-add">c</mark>o<mark class="inline-add">n</mark>s<mark class="inline-add">iste</mark> <mark class="inline-add">à</mark> utiliser \mbox<mark class="inline-add">{</mark> { \phantom { <mark class="inline-add">e</mark>space }} . Les éléments inclus entre les accolades ( space ) correspondent au nombre d’espaces créés. Dans l’exemple ci-dessus, l’ajout de caractères supplémentaires à =digit permet d’obtenir plusieurs espaces entre les chiffres 10 et 9. |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">614</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">602</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">615</span><code class="line-text">\begin{aligned} N &amp;= 0.555\ldots \\ {\color{red}10}N &amp;= {\color{red} 10}(0.555\ldots) \\ 10N &amp;= 5.555\ldots \end{aligned} |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">603</span><code class="line-text">\begin{aligned} N &amp;= 0.555\ldots \\ {\color{red}10}N &amp;= {\color{red} 10}(0.555\ldots) \\ 10N &amp;= 5.555\ldots \end{aligned} |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">616</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">604</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">617</span><code class="line-text">### Color<mark class="inline-remove">is</mark></code></div>
+<div class="diff-line current added"><span class="line-number">605</span><code class="line-text">### Color</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">618</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">606</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">619</span><code class="line-text">LaTeX | Se présente sous la forme</code></div>
+<div class="diff-line current unchanged"><span class="line-number">607</span><code class="line-text">LaTeX | Se présente sous la forme</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">620</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">608</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 19 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">640</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">628</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">641</span><code class="line-text">\begin{matrix} c(1)^{n-1} &amp; \dots &amp; c(1)^2 &amp; c(1) &amp; 1 \\ c(2)^{n-1} &amp; \dots &amp; c(2)^2 &amp; c(2) &amp; 1 \\ \vdots &amp; \ddots &amp; \vdots &amp; \vdots &amp; \vdots \\ c(n)^{n-1} &amp; \dots &amp; 1 &amp; 0 &amp; 0 \end{matrix} |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">629</span><code class="line-text">\begin{matrix} c(1)^{n-1} &amp; \dots &amp; c(1)^2 &amp; c(1) &amp; 1 \\ c(2)^{n-1} &amp; \dots &amp; c(2)^2 &amp; c(2) &amp; 1 \\ \vdots &amp; \ddots &amp; \vdots &amp; \vdots &amp; \vdots \\ c(n)^{n-1} &amp; \dots &amp; 1 &amp; 0 &amp; 0 \end{matrix} |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">642</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">630</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">643</span><code class="line-text">|x| = \begin{cases} \phantom{-} x&amp; \text{i<mark class="inline-remove">f</mark> } x \geq 0 \\ -x &amp; \text{i<mark class="inline-remove">f</mark> } x&lt;0 \end{cases} |</code></div>
+<div class="diff-line current added"><span class="line-number">631</span><code class="line-text">|x| = \begin{cases} \phantom{-} x&amp; \text{<mark class="inline-add">s</mark>i } x \geq 0 \\ -x &amp; \text{<mark class="inline-add">s</mark>i } x&lt;0 \end{cases} |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">644</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">632</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">645</span><code class="line-text">R_\theta = \begin{bmatrix} \cos \theta &amp; -\sin \theta \\ \sin \theta &amp; \phantom{-} \cos \theta \end{bmatrix} |</code></div>
+<div class="diff-line current unchanged"><span class="line-number">633</span><code class="line-text">R_\theta = \begin{bmatrix} \cos \theta &amp; -\sin \theta \\ \sin \theta &amp; \phantom{-} \cos \theta \end{bmatrix} |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">646</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">634</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 13 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">660</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">648</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">661</span><code class="line-text">MathML | Se présente sous la forme</code></div>
+<div class="diff-line current unchanged"><span class="line-number">649</span><code class="line-text">MathML | Se présente sous la forme</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">662</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">650</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">663</span><code class="line-text">2 1 2,327 - 1,156 1,171 |</code></div>
+<div class="diff-line current added"><span class="line-number">651</span><code class="line-text"><mark class="inline-add">&lt;?xml version=&quot;1.0&quot;?&gt; &lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt; &lt;mstack&gt; &lt;mscarries location=&#x27;nw&#x27;&gt; &lt;none/&gt; &lt;mscarry crossout=&#x27;updiagonalstrike&#x27; location=&#x27;n&#x27;&gt; &lt;mn&gt;</mark>2<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;/mscarry&gt; &lt;mn&gt;</mark>1<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;none/&gt; &lt;/mscarries&gt; &lt;mn&gt;</mark>2,327<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;msrow&gt; &lt;mo&gt;</mark>-<mark class="inline-add">&lt;/mo&gt; &lt;mn&gt;</mark> 1,156<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;/msrow&gt; &lt;msline/&gt; &lt;mn&gt;</mark>1,171<mark class="inline-add">&lt;/mn&gt; &lt;/mstack&gt; &lt;/math&gt;</mark> |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">664</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">652</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">665</span><code class="line-text">12 16.5 198 12 78 72 6.0 6.0 0 |</code></div>
+<div class="diff-line current added"><span class="line-number">653</span><code class="line-text"><mark class="inline-add">&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt; &lt;mlongdiv&gt; &lt;mn&gt; </mark>12<mark class="inline-add"> &lt;/mn&gt; &lt;mn&gt;</mark> 16.5 <mark class="inline-add">&lt;/mn&gt; &lt;mn&gt; </mark>198 <mark class="inline-add">&lt;/mn&gt; &lt;msgroup position=&#x27;1&#x27; shift=&#x27;-1&#x27;&gt; &lt;msgroup&gt; &lt;mn&gt; </mark>12<mark class="inline-add">&lt;/mn&gt; &lt;msline length=&#x27;2&#x27;/&gt; &lt;/msgroup&gt; &lt;msgroup&gt; &lt;mn&gt;</mark> 78<mark class="inline-add">&lt;/mn&gt; &lt;mn&gt;</mark> 72<mark class="inline-add">&lt;/mn&gt; &lt;msline length=&#x27;2&#x27;/&gt; &lt;mn&gt;</mark> 6.0<mark class="inline-add">&lt;/mn&gt; &lt;mn&gt;</mark> 6.0<mark class="inline-add">&lt;/mn&gt; &lt;/msgroup&gt; &lt;msgroup position=&#x27;-1&#x27;&gt; &lt;!— décalage supplémentaire pour se déplacer à droite du « . » —&gt; &lt;msline length=&#x27;3&#x27;/&gt; &lt;mn&gt;</mark> 0<mark class="inline-add">&lt;/mn&gt; &lt;/msgroup&gt; &lt;/msgroup&gt; &lt;/mlongdiv&gt; &lt;/math&gt;</mark> |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">666</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">654</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">667</span><code class="line-text">1 1 2 435 × 25 1 2175 870 10875 |</code></div>
+<div class="diff-line current added"><span class="line-number">655</span><code class="line-text"><mark class="inline-add">&lt;math xmlns=&quot;http://www.w3.org/</mark>1<mark class="inline-add">998/Math/MathML&quot;&gt;</mark> <mark class="inline-add">&lt;mstack charspacing=&quot;loose&quot;&gt; &lt;mscarries position=&quot;</mark>1<mark class="inline-add">&quot;&gt;</mark> <mark class="inline-add">&lt;mn&gt;1&lt;/mn&gt; &lt;/mscarries&gt; &lt;mscarries position=&quot;1&quot;&gt; &lt;mn&gt;1&lt;/mn&gt; &lt;mn&gt;</mark>2<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;/mscarries&gt; &lt;mn&gt;</mark>435<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;msrow&gt; &lt;mo&gt;</mark>×<mark class="inline-add">&lt;/mo&gt;</mark> <mark class="inline-add">&lt;none/&gt; &lt;mn&gt;</mark>25<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;/msrow&gt; &lt;msline/&gt; &lt;mscarries position=&quot;2&quot;&gt; &lt;mn&gt;</mark>1<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;/mscarries&gt; &lt;mn&gt;</mark>2175<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;msrow position=&quot;1&quot;&gt; &lt;mn&gt;</mark>870<mark class="inline-add">&lt;/mn&gt;</mark> <mark class="inline-add">&lt;/msrow&gt; &lt;msline/&gt; &lt;mn&gt;</mark>10875<mark class="inline-add">&lt;/mn&gt; &lt;/mstack&gt; &lt;/math&gt;</mark> |</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">668</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">656</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">669</span><code class="line-text">Pages, Numbers, Keynote et iBooks Author ne prennent pas en charge le langage LaTeX pour les longues divisions et les longs restes. Pour pouvoir exploiter de longues divisions et de longs restes, vous devez utiliser le langage MathML.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">657</span><code class="line-text">Pages, Numbers, Keynote et iBooks Author ne prennent pas en charge le langage LaTeX pour les longues divisions et les longs restes. Pour pouvoir exploiter de longues divisions et de longs restes, vous devez utiliser le langage MathML.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">670</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">658</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">674</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">662</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">675</span><code class="line-text">- [Sur Mac](https://support.apple.com/guide/pages/tanca5a4fbd9/mac)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">663</span><code class="line-text">- [Sur Mac](https://support.apple.com/guide/pages/tanca5a4fbd9/mac)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">676</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">664</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">677</span><code class="line-text">- [Sur iPad](https://support.apple.com/guide/pages-ipad/<mark class="inline-remove">add-mathematical-equations-</mark>tanca5a4fbd9/ipados)</code></div>
+<div class="diff-line current added"><span class="line-number">665</span><code class="line-text">- [Sur iPad](https://support.apple.com/guide/pages-ipad/tanca5a4fbd9/ipados)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">678</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">666</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">679</span><code class="line-text">- [Sur iPhone](https://support.apple.com/guide/pages-iphone/tanca5a4fbd9/ios)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">667</span><code class="line-text">- [Sur iPhone](https://support.apple.com/guide/pages-iphone/tanca5a4fbd9/ios)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">680</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">668</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 17 lignes inchangées masquées</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
