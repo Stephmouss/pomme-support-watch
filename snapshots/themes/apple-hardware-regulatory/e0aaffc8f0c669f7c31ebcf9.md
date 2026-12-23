@@ -1,4 +1,4 @@
-# EU Data Act Regulatory Page Text_P&C (English)_2026_V3.pdf
+# EU Data Act Regulatory Page Text_P&C (English)_2026_V4.pdf
 
 Category: EU Data Act
 
@@ -6,11 +6,11 @@ Category: EU Data Act
 {
   "archived": false,
   "extractedFiles": [],
-  "fileId": "euDataAct/EU Data Act Regulatory Page Text_P&C (English)_2026_V3_1789148802599.pdf",
+  "fileId": "euDataAct/EU Data Act Regulatory Page Text_P&C (English)_2026_V4_1798021066991.pdf",
   "id": "6a993e981ea77e5558e082be",
   "language": "English",
   "languageName": "English",
-  "originalFileName": "EU Data Act Regulatory Page Text_P&C (English)_2026_V3.pdf",
-  "version": 5
+  "originalFileName": "EU Data Act Regulatory Page Text_P&C (English)_2026_V4.pdf",
+  "version": 6
 }
 ```
