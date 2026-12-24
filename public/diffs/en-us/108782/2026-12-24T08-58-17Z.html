@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Set up and use iCloud Photos — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Set up and use iCloud Photos</h1></div>
+      <a class="source" href="https://support.apple.com/en-us/108782">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+7 ajouts</span>
+      <span class="badge removed">−5 suppressions</span>
+      <span class="badge">4 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="fold"><span>••• 17 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">19</span><code class="line-text">## How iCloud Photos works</code></div>
+<div class="diff-line current unchanged"><span class="line-number">19</span><code class="line-text">## How iCloud Photos works</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">21</span><code class="line-text">iCloud Photos keeps every photo and video you take in iCloud, so you can access your library from any device, anytime — just open the Photos app. <mark class="inline-remove">C</mark>hanges you make <mark class="inline-remove">on one device</mark> change o<mark class="inline-remove">n your othe</mark>r de<mark class="inline-remove">v</mark>i<mark class="inline-remove">ces</mark> too.</code></div>
+<div class="diff-line current added"><span class="line-number">21</span><code class="line-text">iCloud Photos keeps every photo and video you take in iCloud, so you can access your library from any device, anytime — just open the Photos app. <mark class="inline-add">As long as you </mark>ha<mark class="inline-add">ve e</mark>n<mark class="inline-add">ough iCloud stora</mark>ge<mark class="inline-add">, your photo</mark>s<mark class="inline-add"> and videos automatically sync to the cloud and are kept up-to-date across all of your devices whenever</mark> you make <mark class="inline-add">a</mark> change<mark class="inline-add">, like [editing</mark> or de<mark class="inline-add">let</mark>i<mark class="inline-add">ng</mark> <mark class="inline-add">a pho</mark>to<mark class="inline-add">](https://supp</mark>o<mark class="inline-add">rt</mark>.<mark class="inline-add">apple.com/en-us/108782#use) .</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text">Photos and <mark class="inline-remove">videos are stored in </mark>iCloud i<mark class="inline-remove">n their original format</mark>s <mark class="inline-remove">at full resolution (HEIF, JPEG, RAW, PNG, GIF, TIFF, HEVC, and MP4), as well as special formats you cap</mark>tur<mark class="inline-remove">e with your iPho</mark>ne<mark class="inline-remove"> or iPa</mark>d<mark class="inline-remove">, like slo-mo, time-lapse, 4K videos, and Live Photos. Depending</mark> on<mark class="inline-remove"> your internet speed</mark>,<mark class="inline-remove"> the time it takes to see</mark> your photos and videos across your devices and <mark class="inline-remove">[</mark>iCloud<mark class="inline-remove">.</mark>c<mark class="inline-remove">om](h</mark>t<mark class="inline-remove">tps://www.iclou</mark>d.<mark class="inline-remove">com) can vary.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">23</span><code class="line-text"><mark class="inline-add">If you turn off iCloud </mark>Photos and iCloud <mark class="inline-add">Backup </mark>is turned on, your photos and videos <mark class="inline-add">no longer sync </mark>across your devices<mark class="inline-add">. Your photos</mark> and <mark class="inline-add">videos are backed up in your </mark>iCloud<mark class="inline-add"> Ba</mark>c<mark class="inline-add">kup ins</mark>t<mark class="inline-add">ea</mark>d.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">25</span><code class="line-text">## Turn on iCloud Photos</code></div>
+<div class="diff-line current unchanged"><span class="line-number">25</span><code class="line-text">## Turn on iCloud Photos</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 39 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">67</span><code class="line-text">### Photos delete from all of your devices</code></div>
+<div class="diff-line current unchanged"><span class="line-number">67</span><code class="line-text">### Photos delete from all of your devices</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">69</span><code class="line-text">When you [delete photos and videos](https://support.apple.com/en-us/104967) on one device, they&#x27;re deleted everywhere that you use iCloud Photos. If you delete something accidentally, you can recover it in the Recently Deleted folder for 30 days. After that, it&#x27;s deleted permanently and you can&#x27;t get it back.</code></div>
+<div class="diff-line current added"><span class="line-number">69</span><code class="line-text">When you [delete photos and videos](https://support.apple.com/en-us/104967) on one device, they&#x27;re deleted everywhere that you use iCloud Photos<mark class="inline-add"> and from iCloud</mark>. If you delete something accidentally, you can recover it in the Recently Deleted folder for 30 days. After that, it&#x27;s deleted permanently and you can&#x27;t get it back.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">71</span><code class="line-text">## Download copies of your photos and videos</code></div>
+<div class="diff-line current unchanged"><span class="line-number">71</span><code class="line-text">## Download copies of your photos and videos</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 15 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">89</span><code class="line-text">### Turn on Optimize Storage on your Mac</code></div>
+<div class="diff-line current unchanged"><span class="line-number">89</span><code class="line-text">### Turn on Optimize Storage on your Mac</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">90</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">90</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">91</span><code class="line-text">- In the Photos app, from the Photos menu in the menu bar, choose Settings <mark class="inline-remove">(</mark>Preferences<mark class="inline-remove">)</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">91</span><code class="line-text">- In the Photos app, from the Photos menu in the menu bar, choose Settings <mark class="inline-add">or </mark>Preferences.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">92</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">92</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">93</span><code class="line-text">- Click the iCloud tab, then choose a storage setting.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">93</span><code class="line-text">- Click the iCloud tab, then choose a storage setting.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">95</span><code class="line-text">To keep your original, full-size photos and videos in iCloud and on your Mac, select Download Originals to this Mac.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">95</span><code class="line-text">To keep your original, full-size photos and videos in iCloud and on your Mac, select Download Originals to this Mac.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">97</span><code class="line-text">Photos and videos are stored in iCloud in their original formats at full resolution (HEIF, JPEG, RAW, PNG, GIF, TIFF, HEVC, and MP4), as well as special formats you capture with your iPhone or iPad, like slo-mo, time-lapse, 4K videos, and Live Photos. Depending on your internet speed, the time it takes to see your photos and videos across your devices and [iCloud.com](https://www.icloud.com) can vary.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">97</span><code class="line-text">## Pause library uploads to iCloud</code></div>
+<div class="diff-line current unchanged"><span class="line-number">99</span><code class="line-text">## Pause library uploads to iCloud</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">100</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">102</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">104</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">103</span><code class="line-text">- In iOS 26 or later, open the Photos app, then tap Collections. Tap the profile button, then tap Pause.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">105</span><code class="line-text">- In iOS 26 or later, open the Photos app, then tap Collections. Tap the profile button, then tap Pause.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">104</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">106</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">105</span><code class="line-text">- In iOS 18, open the Photos app, tap the profile button and tap Pause.</code></div>
+<div class="diff-line current added"><span class="line-number">107</span><code class="line-text">- In iOS 18, open the Photos app, tap the profile button<mark class="inline-add">,</mark> and tap Pause.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">106</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">108</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">107</span><code class="line-text">- In iOS 17 or earlier, open the Photos app. Tap Library. Select All Photos, then scroll down and tap Pause.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">109</span><code class="line-text">- In iOS 17 or earlier, open the Photos app. Tap Library. Select All Photos, then scroll down and tap Pause.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">108</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">110</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 21 lignes inchangées masquées</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
