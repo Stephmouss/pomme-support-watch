@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Turn Siri&#x27;s access to your Health app data on or off — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Turn Siri&#x27;s access to your Health app data on or off</h1></div>
+      <a class="source" href="https://support.apple.com/en-us/118493">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+33 ajouts</span>
+      <span class="badge removed">−13 suppressions</span>
+      <span class="badge">3 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="diff-line previous unchanged"><span class="line-number">1</span><code class="line-text"># Turn Siri&#x27;s access to your Health app data on or off</code></div>
+<div class="diff-line current unchanged"><span class="line-number">1</span><code class="line-text"># Turn Siri&#x27;s access to your Health app data on or off</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">3</span><code class="line-text">On supported devices and in supported languages, you can give Siri access to read and write certain Health app data, such as blood pressure<mark class="inline-remove"> or body temperature</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">3</span><code class="line-text">On supported devices and in supported languages, you can give Siri access to read and write certain Health app data, such as <mark class="inline-add">sleep or </mark>blood pressure.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">5</span><code class="line-text">## Availability of Siri requests related to Health app data</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">7</span><code class="line-text">To access and log Health app data using Siri, you need:</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">9</span><code class="line-text">- iPhone with iOS 17.2 or later, supported iPad models 1 with iPadOS 17.2 or later, or Apple Watch Series 9 or Apple Watch Ultra 2 with watchOS 10.2 or later</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">11</span><code class="line-text">- Siri language set to English (United States) or Mandarin Chinese (China mainland). To check your Siri language: Go to Settings and tap Siri &amp; Search. Then tap Language.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">13</span><code class="line-text">To access and log Health app data using Siri AI 2 , you need:</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">15</span><code class="line-text">- Apple Intelligence-capable iPhone or iPad with device language and Siri language set to a supported language with iOS 27.3 or later or iPadOS 27.3 or later</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">17</span><code class="line-text">- Siri AI enabled on your iPhone or iPad. [Learn more about how to get Siri AI](https://support.apple.com/en-us/127893) .</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">19</span><code class="line-text">- Available on iPad Pro 12.9-inch (3rd generation and later), iPad Pro 11-inch (1st generation and later), iPad Air (3rd generation and later), iPad mini (5th generation and later), and iPad (8th generation and later).</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">21</span><code class="line-text">- In China mainland, Siri AI and new [Apple Intelligence features](https://support.apple.com/en-us/127035) are not available.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">5</span><code class="line-text">## How to turn Siri&#x27;s access to Health app data on or off</code></div>
+<div class="diff-line current unchanged"><span class="line-number">23</span><code class="line-text">## How to turn Siri&#x27;s access to Health app data on or off</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">9</span><code class="line-text">- Open the Settings app.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">27</span><code class="line-text">- Open the Settings app.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">11</span><code class="line-text">- <mark class="inline-remove">Scroll down and t</mark>ap Apps<mark class="inline-remove">, then tap Health</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">29</span><code class="line-text">- <mark class="inline-add">T</mark>ap Apps.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">13</span><code class="line-text">- <mark class="inline-remove">T</mark>ap <mark class="inline-remove">Siri or App</mark>l<mark class="inline-remove">e In</mark>t<mark class="inline-remove">elligence &amp; Siri</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">31</span><code class="line-text">- <mark class="inline-add">Scroll down, then t</mark>ap <mark class="inline-add">Hea</mark>lt<mark class="inline-add">h</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">15</span><code class="line-text"><mark class="inline-remove">[Image:</mark> T<mark class="inline-remove">he Health </mark>ap<mark class="inline-remove">p settings screen on iPhone that lists options for Health Details, Medical ID, and</mark> Data Access &amp; Devices.<mark class="inline-remove">]</mark></code></div>
+<div class="diff-line current added"><span class="line-number">33</span><code class="line-text"><mark class="inline-add">-</mark> Tap Data Access &amp; Devices.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">17</span><code class="line-text">- <mark class="inline-remove">Tu</mark>rn <mark class="inline-remove">Lea</mark>r<mark class="inline-remove">n</mark> <mark class="inline-remove">f</mark>r<mark class="inline-remove">om this</mark> App <mark class="inline-remove">o</mark>n <mark class="inline-remove">o</mark>r<mark class="inline-remove"> off.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">35</span><code class="line-text">- <mark class="inline-add">Sc</mark>r<mark class="inline-add">oll dow</mark>n <mark class="inline-add">to Si</mark>r<mark class="inline-add">i</mark> <mark class="inline-add">o</mark>r App<mark class="inline-add">le</mark> <mark class="inline-add">I</mark>n<mark class="inline-add">telligence</mark> <mark class="inline-add">&amp; Si</mark>r<mark class="inline-add">i</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">19</span><code class="line-text"><mark class="inline-remove">If</mark> <mark class="inline-remove">you turn off Siri’s access to your Health </mark>ap<mark class="inline-remove">p data and you make a request that would require Siri to access that data, Siri prompts you</mark> to turn <mark class="inline-remove">back on a</mark>ccess<mark class="inline-remove"> to</mark> Health <mark class="inline-remove">app d</mark>ata.</code></div>
+<div class="diff-line current added"><span class="line-number">37</span><code class="line-text"><mark class="inline-add">-</mark> <mark class="inline-add">T</mark>ap to turn <mark class="inline-add">A</mark>ccess Health <mark class="inline-add">D</mark>ata<mark class="inline-add"> on or off</mark>.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">39</span><code class="line-text">If you separately add an app to Siri&#x27;s Excluded Apps list and do not want Siri to access Health app data from the app, you will still need to follow the steps above to turn Access Health Data off in Settings.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">21</span><code class="line-text">## About Siri&#x27;s access to Health app data and privacy</code></div>
+<div class="diff-line current unchanged"><span class="line-number">41</span><code class="line-text">## About Siri&#x27;s access to Health app data and privacy</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text">Siri and the Health app are designed to protect your privacy. The information you add about yourself in the Health app is yours to use and share. You can decide what information is placed in the Health app as well as who can access your data.</code></div>
+<div class="diff-line current added"><span class="line-number">43</span><code class="line-text">Siri and the Health app are designed to protect your privacy. The information you add about yourself in the Health app is yours to use and share. You can decide what information is placed in the Health app as well as who can access your data.<mark class="inline-add"> Review information that Siri adds or changes in the Health app to confirm it is accurate.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">25</span><code class="line-text">- Your Health app data is encrypted on your device with a passcode.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">45</span><code class="line-text">- Your Health app data is encrypted on your device with a passcode.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 7 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">35</span><code class="line-text">[Learn how certain data you might choose to share with Apple is collected and used](https://www.apple.com/legal/privacy/data/en/improve-health-activity/)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">55</span><code class="line-text">[Learn how certain data you might choose to share with Apple is collected and used](https://www.apple.com/legal/privacy/data/en/improve-health-activity/)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">37</span><code class="line-text">## A<mark class="inline-remove">vaila</mark>b<mark class="inline-remove">ili</mark>t<mark class="inline-remove">y of</mark> Siri <mark class="inline-remove">requests rel</mark>a<mark class="inline-remove">te</mark>d<mark class="inline-remove"> to</mark> Health app data</code></div>
+<div class="diff-line current added"><span class="line-number">57</span><code class="line-text">## Ab<mark class="inline-add">ou</mark>t Siri a<mark class="inline-add">n</mark>d Health app data</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">39</span><code class="line-text"><mark class="inline-remove">T</mark>o a<mark class="inline-remove">cc</mark>e<mark class="inline-remove">ss</mark> and<mark class="inline-remove"> log</mark> Health app data u<mark class="inline-remove">s</mark>i<mark class="inline-remove">ng</mark> Siri<mark class="inline-remove">,</mark> you need:</code></div>
+<div class="diff-line current added"><span class="line-number">59</span><code class="line-text"><mark class="inline-add">Siri can use the health information you choose t</mark>o <mark class="inline-add">sh</mark>a<mark class="inline-add">r</mark>e<mark class="inline-add"> to help</mark> an<mark class="inline-add">swer your requests. This inclu</mark>d<mark class="inline-add">es</mark> Health app data <mark class="inline-add">yo</mark>u<mark class="inline-add"> g</mark>i<mark class="inline-add">ve</mark> Siri<mark class="inline-add"> permission to access and information</mark> you <mark class="inline-add">share i</mark>n<mark class="inline-add"> your r</mark>e<mark class="inline-add">cent conversations with Siri. When you ask a health-relat</mark>ed<mark class="inline-add"> question</mark>:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">41</span><code class="line-text">- i<mark class="inline-remove">Ph</mark>one <mark class="inline-remove">wi</mark>th i<mark class="inline-remove">OS 17.2 </mark>or<mark class="inline-remove"> l</mark>ater<mark class="inline-remove">,</mark> <mark class="inline-remove">supp</mark>orted <mark class="inline-remove">iP</mark>a<mark class="inline-remove">d</mark> <mark class="inline-remove">mod</mark>el<mark class="inline-remove">s* wi</mark>th<mark class="inline-remove"> iPadOS 17</mark>.<mark class="inline-remove">2 or later, or Apple Watch Series 9 or Apple Watch Ultra 2 with watchOS 10.2 or later</mark></code></div>
+<div class="diff-line current added"><span class="line-number">61</span><code class="line-text">- <mark class="inline-add">S</mark>i<mark class="inline-add">ri may pr</mark>o<mark class="inline-add">vide ge</mark>ne<mark class="inline-add">ral</mark> <mark class="inline-add">heal</mark>th i<mark class="inline-add">nf</mark>or<mark class="inline-add">m</mark>at<mark class="inline-add">ion rath</mark>er <mark class="inline-add">than inf</mark>or<mark class="inline-add">ma</mark>t<mark class="inline-add">ion tailor</mark>ed <mark class="inline-add">to your person</mark>a<mark class="inline-add">l</mark> <mark class="inline-add">h</mark>e<mark class="inline-add">a</mark>lth.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">43</span><code class="line-text">- Siri <mark class="inline-remove">l</mark>an<mark class="inline-remove">guage se</mark>t <mark class="inline-remove">t</mark>o<mark class="inline-remove"> English (United States) or Mandarin Chinese (China mainland). To check</mark> your Siri<mark class="inline-remove"> language: Go to Settings</mark> and t<mark class="inline-remove">ap Siri &amp; Search. T</mark>hen tap <mark class="inline-remove">L</mark>a<mark class="inline-remove">ng</mark>ua<mark class="inline-remove">g</mark>e.</code></div>
+<div class="diff-line current added"><span class="line-number">63</span><code class="line-text">- Siri <mark class="inline-add">m</mark>a<mark class="inline-add">y </mark>n<mark class="inline-add">o</mark>t <mark class="inline-add">kn</mark>o<mark class="inline-add">w</mark> your <mark class="inline-add">complete medical history, including medical conditions, medications, or other information that is not in your Health app or that you have not shared recently with </mark>Siri<mark class="inline-add">,</mark> and the<mark class="inline-add"> informatio</mark>n <mark class="inline-add">i</mark>t<mark class="inline-add"> uses m</mark>a<mark class="inline-add">y be incom</mark>p<mark class="inline-add">lete</mark> <mark class="inline-add">or in</mark>a<mark class="inline-add">cc</mark>u<mark class="inline-add">r</mark>a<mark class="inline-add">t</mark>e.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">45</span><code class="line-text">- Rea<mark class="inline-remove">d</mark>in<mark class="inline-remove">g</mark> <mark class="inline-remove">H</mark>e<mark class="inline-remove">alth app data i</mark>s<mark class="inline-remove"> not available with Siri AI at this time</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">65</span><code class="line-text">- Re<mark class="inline-add">sponses m</mark>a<mark class="inline-add">y conta</mark>in e<mark class="inline-add">rror</mark>s.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">47</span><code class="line-text"><mark class="inline-remove">*Av</mark>a<mark class="inline-remove">i</mark>la<mark class="inline-remove">bl</mark>e on i<mark class="inline-remove">Pa</mark>d <mark class="inline-remove">P</mark>ro <mark class="inline-remove">12</mark>.<mark class="inline-remove">9-</mark>inc<mark class="inline-remove">h</mark> <mark class="inline-remove">(3</mark>r<mark class="inline-remove">d </mark>gener<mark class="inline-remove">ation and later), iPad Pro 11-inch (1st </mark>gener<mark class="inline-remove">ation and later), iPad Air (3rd generation and later), iPad mini (5th generation and later), and iPad (8th generation and later)</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">67</span><code class="line-text"><mark class="inline-add">- Siri does not di</mark>a<mark class="inline-add">gnose, treat, or rep</mark>la<mark class="inline-add">ce the advic</mark>e o<mark class="inline-add">f a healthcare professio</mark>n<mark class="inline-add">al.</mark> <mark class="inline-add">Always consult a qual</mark>i<mark class="inline-add">fie</mark>d <mark class="inline-add">healthcare p</mark>ro<mark class="inline-add">fessional</mark> <mark class="inline-add">about medical decisions</mark>.<mark class="inline-add"> If you are hav</mark>in<mark class="inline-add">g a medi</mark>c<mark class="inline-add">al</mark> <mark class="inline-add">eme</mark>rgen<mark class="inline-add">cy, contact your local em</mark>ergen<mark class="inline-add">cy numb</mark>er.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">49</span><code class="line-text">## Need more help?</code></div>
+<div class="diff-line current unchanged"><span class="line-number">69</span><code class="line-text">## Need more help?</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
