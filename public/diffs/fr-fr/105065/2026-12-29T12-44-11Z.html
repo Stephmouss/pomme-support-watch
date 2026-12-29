@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Suivre les commandes et les achats dans l’app Cartes d’Apple - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Suivre les commandes et les achats dans l’app Cartes d’Apple - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/105065">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+15 ajouts</span>
+      <span class="badge removed">−13 suppressions</span>
+      <span class="badge">4 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">5</span><code class="line-text">## Suivre les commandes dans l’app Cartes d’Apple</code></div>
+<div class="diff-line current unchanged"><span class="line-number">5</span><code class="line-text">## Suivre les commandes dans l’app Cartes d’Apple</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">7</span><code class="line-text">Vous pouvez utiliser le <mark class="inline-remove">s</mark>uivi des commandes dans l’app Cartes pour :</code></div>
+<div class="diff-line current added"><span class="line-number">7</span><code class="line-text">Vous pouvez utiliser le <mark class="inline-add">S</mark>uivi des commandes dans l’app Cartes pour :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">9</span><code class="line-text">- <mark class="inline-remove">Consult</mark>er l’état de <mark class="inline-remove">votre</mark> commande, <mark class="inline-remove">la dat</mark>e <mark class="inline-remove">d’</mark>arrivée estimée ou tout problème lié à votre commande</code></div>
+<div class="diff-line current added"><span class="line-number">9</span><code class="line-text">- <mark class="inline-add">Affich</mark>er l’état de <mark class="inline-add">la</mark> commande, <mark class="inline-add">un</mark>e arrivée estimée ou tout problème lié à votre commande</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">11</span><code class="line-text">- <mark class="inline-remove">Le cas é</mark>ch<mark class="inline-remove">éant, consult</mark>er les détails de votre commande et les liens de suivi de l<mark class="inline-remove">a l</mark>ivraison</code></div>
+<div class="diff-line current added"><span class="line-number">11</span><code class="line-text">- <mark class="inline-add">Affi</mark>cher les détails de votre commande et les liens de suivi de livraison<mark class="inline-add">, s’ils sont disponibles</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">13</span><code class="line-text">- Contacter le commerçant directement depuis l’app Cartes</code></div>
+<div class="diff-line current unchanged"><span class="line-number">13</span><code class="line-text">- Contacter le commerçant directement depuis l’app Cartes</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">21</span><code class="line-text">[Image: Un exemple du bouton « Suivre avec Cartes d’Apple »]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">21</span><code class="line-text">[Image: Un exemple du bouton « Suivre avec Cartes d’Apple »]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text">- Dans Mail : suivez les commandes dans l’app Mail sur les appareils c<mark class="inline-remove">om</mark>pa<mark class="inline-remove">tibles avec</mark> Apple Intelligence e<mark class="inline-remove">xé</mark>c<mark class="inline-remove">utant</mark> iOS 26 ou<mark class="inline-remove"> une</mark> version ultérieure.</code></div>
+<div class="diff-line current added"><span class="line-number">23</span><code class="line-text">- Dans Mail : suivez les commandes dans l’app Mail sur les appareils <mark class="inline-add">pris en </mark>c<mark class="inline-add">harge </mark>pa<mark class="inline-add">r</mark> Apple Intelligence <mark class="inline-add">av</mark>ec iOS 26 ou version ultérieure.<mark class="inline-add"> *</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">25</span><code class="line-text">Pour afficher les commandes passées sur vos autres appareils, vous devez être connecté avec le même compte Apple.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">25</span><code class="line-text">Pour afficher les commandes passées sur vos autres appareils, vous devez être connecté avec le même compte Apple.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">27</span><code class="line-text">## Suivre les achats et les commandes <mark class="inline-remove">Apple Pay </mark>dans<mark class="inline-remove"> l’app</mark> Cartes d’Apple</code></div>
+<div class="diff-line current added"><span class="line-number">27</span><code class="line-text">## Suivre les achats <mark class="inline-add">Apple Pay </mark>et les commandes dans Cartes d’Apple</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">29</span><code class="line-text">- Sur votre iPhone, ouvrez l’app Cartes.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">29</span><code class="line-text">- Sur votre iPhone, ouvrez l’app Cartes.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">31</span><code class="line-text">- Touchez le bouton Commandes , puis touchez une commande pour <mark class="inline-remove">aff</mark>i<mark class="inline-remove">che</mark>r plus de détails.</code></div>
+<div class="diff-line current added"><span class="line-number">31</span><code class="line-text">- Touchez le bouton Commandes , puis touchez une commande pour <mark class="inline-add">vo</mark>ir plus de détails.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">33</span><code class="line-text">- Pour plus d’informations ou d’aide :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">33</span><code class="line-text">- Pour plus d’informations ou d’aide :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">35</span><code class="line-text">- <mark class="inline-remove">L</mark>e <mark class="inline-remove">ca</mark>s<mark class="inline-remove"> échéa</mark>n<mark class="inline-remove">t</mark>, touchez Gérer la commande<mark class="inline-remove">,</mark> pour accéder au site web du commerçant.</code></div>
+<div class="diff-line current added"><span class="line-number">35</span><code class="line-text">- <mark class="inline-add">S’il </mark>e<mark class="inline-add">st</mark> <mark class="inline-add">di</mark>s<mark class="inline-add">po</mark>n<mark class="inline-add">ible</mark>, touchez<mark class="inline-add"> le bouton</mark> Gérer la commande pour accéder au site web du commerçant.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">37</span><code class="line-text">- <mark class="inline-remove">L</mark>e <mark class="inline-remove">ca</mark>s<mark class="inline-remove"> échéa</mark>n<mark class="inline-remove">t</mark>, touchez Envoyer un e-mail <mark class="inline-remove">à ce</mark> commerçant<mark class="inline-remove">,</mark> pour contacter<mark class="inline-remove"> le commerçant</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">37</span><code class="line-text">- <mark class="inline-add">S’il </mark>e<mark class="inline-add">st</mark> <mark class="inline-add">di</mark>s<mark class="inline-add">po</mark>n<mark class="inline-add">ible</mark>, touchez<mark class="inline-add"> le bouton</mark> Envoyer un e-mail <mark class="inline-add">au</mark> commerçant pour<mark class="inline-add"> le</mark> contacter.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">39</span><code class="line-text">- Touchez les e-mails répertoriés sous E-mail associé pour afficher les détails de l’e-mail.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">39</span><code class="line-text">- Touchez les e-mails répertoriés sous E-mail associé pour afficher les détails de l’e-mail.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">41</span><code class="line-text">- Suivez votre commande sur le site web de la compagnie d’expédition.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">41</span><code class="line-text">- Suivez votre commande sur le site web de la compagnie d’expédition.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">43</span><code class="line-text">Vous pouvez également toucher une transaction récente pour voir <mark class="inline-remove">l</mark>es détails d<mark class="inline-remove">u</mark> <mark class="inline-remove">s</mark>uivi de<mark class="inline-remove"> la</mark> commande.</code></div>
+<div class="diff-line current added"><span class="line-number">43</span><code class="line-text">Vous pouvez également toucher une transaction récente pour voir <mark class="inline-add">s</mark>es détails d<mark class="inline-add">e</mark> <mark class="inline-add">S</mark>uivi de<mark class="inline-add">s</mark> commande<mark class="inline-add">s</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">45</span><code class="line-text">- Sur votre iPhone, ouvrez l’app Cartes.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">45</span><code class="line-text">- Sur votre iPhone, ouvrez l’app Cartes.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">49</span><code class="line-text">- Touchez ensuite une transaction récente.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">49</span><code class="line-text">- Touchez ensuite une transaction récente.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">51</span><code class="line-text">Le <mark class="inline-remove">s</mark>uivi des commandes peut ne pas être disponible pour toutes les commandes. Cela peut dépendre du commerçant ou <mark class="inline-remove">du fa</mark>i<mark class="inline-remove">t que</mark> les détails de votre commande se trouvent dans Mail ou Photos.</code></div>
+<div class="diff-line current added"><span class="line-number">51</span><code class="line-text">Le <mark class="inline-add">S</mark>uivi des commandes peut ne pas être disponible pour toutes les commandes. Cela peut dépendre du commerçant<mark class="inline-add">,</mark> ou <mark class="inline-add">s</mark>i les détails de votre commande se trouvent dans Mail ou Photos.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">53</span><code class="line-text">## Suivre les achats et les commandes dans Mail</code></div>
+<div class="diff-line current unchanged"><span class="line-number">53</span><code class="line-text">## Suivre les achats et les commandes dans Mail</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">55</span><code class="line-text">Vous pouvez également suivre les achats et les commandes dans l’app Mail à l’aide d’Apple Intelligence.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">55</span><code class="line-text">Vous pouvez également suivre les achats et les commandes dans l’app Mail à l’aide d’Apple Intelligence.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">57</span><code class="line-text">- Ouvrez Réglages<mark class="inline-remove">,</mark> <mark class="inline-remove">puis</mark> touchez Cartes et Apple Pay.</code></div>
+<div class="diff-line current added"><span class="line-number">57</span><code class="line-text">- Ouvrez Réglages <mark class="inline-add">et</mark> touchez Cartes et Apple Pay.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">59</span><code class="line-text">- Touchez Suivi des commandes et assurez-vous que <mark class="inline-remove">l’option </mark>Mail est activé<mark class="inline-remove">e</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">59</span><code class="line-text">- Touchez Suivi des commandes et assurez-vous que Mail est activé.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">61</span><code class="line-text">- Dans <mark class="inline-remove">l’</mark>e-mail <mark class="inline-remove">re</mark>l<mark class="inline-remove">at</mark>i<mark class="inline-remove">f</mark> à <mark class="inline-remove">votre</mark> commande, touchez Suivre. <mark class="inline-remove">Vous</mark> se<mark class="inline-remove">rez</mark> peut<mark class="inline-remove">-êtr</mark>e invit<mark class="inline-remove">é</mark> à toucher Autoriser.</code></div>
+<div class="diff-line current added"><span class="line-number">61</span><code class="line-text">- Dans <mark class="inline-add">votre </mark>e-mail li<mark class="inline-add">é</mark> à <mark class="inline-add">la</mark> commande, touchez Suivre. <mark class="inline-add">Il</mark> se peut<mark class="inline-add"> qu’un m</mark>e<mark class="inline-add">ssage vous</mark> invit<mark class="inline-add">e</mark> à toucher Autoriser.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">63</span><code class="line-text">## En cas de problèmes avec vos informations de suivi de commande</code></div>
+<div class="diff-line current unchanged"><span class="line-number">63</span><code class="line-text">## En cas de problèmes avec vos informations de suivi de commande</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 4 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">69</span><code class="line-text">Expliquez-nous ce qui se passe en détail, et nous vous proposerons les options à votre disposition.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">69</span><code class="line-text">Expliquez-nous ce qui se passe en détail, et nous vous proposerons les options à votre disposition.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">71</span><code class="line-text">[Obtenir des suggestions](https://getsupport.apple.com/?caller=ikb)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">71</span><code class="line-text">[Obtenir des suggestions](https://getsupport.apple.com/?caller=ikb)</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">73</span><code class="line-text">* En Chine continentale, le suivi des commandes dans l’app Mail à l’aide d’Apple Intelligence n’est pas disponible.</code></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
