@@ -46,6 +46,7 @@ class Event:
     reference_models: list[str] = field(default_factory=list)
     reference_context: str = ""
     reference_page: str | None = None
+    support_signal: str = ""
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -70,6 +71,7 @@ class Event:
             "reference_models": self.reference_models,
             "reference_context": self.reference_context,
             "reference_page": self.reference_page,
+            **({"support_signal": self.support_signal} if self.support_signal else {}),
         }
 
     @classmethod

@@ -8,8 +8,10 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from .audit import age_hours, freshness, retry_due, record_failure, record_success, select_content_audit
 from .diffing import unified_changes, write_html_diff
 from .discovery import linked_candidates, merge_candidates, publication_date, search_candidates
+from .editorial import classify_new, classify_update, write_editorial_feed
 from .extract import article_id_from_url, extract_article
 from .feeds import write_feed
 from .http import HttpClient
@@ -32,7 +34,9 @@ def load_json(path: Path, default: Any) -> Any:
 
 def save_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    temporary.replace(path)
 
 
 class Watcher:
@@ -49,6 +53,7 @@ class Watcher:
             config["user_agent"], config["request_timeout_seconds"], config["request_delay_seconds"]
         )
         self.created_events: list[Event] = []
+        self.attempted_urls: set[str] = set()
 
     def _state_path(self, locale: str) -> Path:
         return self.state_dir / f"{locale}.json"
@@ -125,6 +130,8 @@ class Watcher:
                 record["baselined"] = False
                 record["new_pending"] = False
                 record["last_checked"] = ""
+                record.pop("last_content_success", None)
+                record.pop("retry_after", None)
             normalized[canonical] = record
 
         if migrated:
@@ -149,13 +156,18 @@ class Watcher:
                 return url
         return None
 
+    def _content_due(self, record: dict, timestamp: str) -> bool:
+        return record["url"] not in self.attempted_urls and retry_due(record, timestamp)
+
     def _record_new(self, source: Source, record: dict, lastmod: str | None, timestamp: str,
                     article: Article | None = None) -> Event | None:
+        self.attempted_urls.add(record["url"])
         try:
             article = article or self._fetch_article(record["url"], source.locale)
         except Exception as exc:
-            record["last_error"] = str(exc)
+            record_failure(record, timestamp, exc)
             return None
+        record_success(record, timestamp)
         snapshot = self._snapshot_path(source.locale, article.article_id)
         snapshot.parent.mkdir(parents=True, exist_ok=True)
         if not self.dry_run:
@@ -184,6 +196,7 @@ class Watcher:
             sitemap_lastmod=lastmod,
             published_date=article.published_date,
             description=article.description,
+            support_signal=classify_new(article.published_date, timestamp),
         )
 
     def _discover_recent(self, source: Source, state: dict, ids: list[str], timestamp: str,
@@ -197,9 +210,12 @@ class Watcher:
                 del deferred[url]
 
         urls = [f"https://support.apple.com/{source.locale}/{article_id}" for article_id in ids]
-        unseen = [url for url in urls if url not in records and url not in deferred]
+        secondary_retries = state.get("secondary_retries", {})
+        unseen = [url for url in urls if url not in records and url not in deferred
+                  and retry_due(secondary_retries.get(url, {}), timestamp)]
         limit = int(self.config.get("discovery_batch_size", 30)) if batch_size is None else batch_size
-        for url in unseen[:limit]:
+        for url in [u for u in unseen if u not in self.attempted_urls][:limit]:
+            self.attempted_urls.add(url)
             try:
                 article = extract_article(self.client.get_text(url), url, source.locale, verify_canonical=True)
             except Exception:
@@ -221,30 +237,45 @@ class Watcher:
                          events: list[Event], initial: bool) -> None:
         today = date.fromisoformat(timestamp[:10])
         checked = state.setdefault("secondary_checked", {})
+        retries = state.setdefault("secondary_retries", {})
         for url, day in list(checked.items()):
             if day != today.isoformat():
                 del checked[url]
+        # Unknown candidate failures need retry state too. Bound their lifetime.
+        for url, record in list(retries.items()):
+            attempted = age_hours(record.get("last_attempt"), timestamp)
+            if attempted is not None and attempted > 35 * 24:
+                del retries[url]
 
         records = state["articles"]
         budget = 12
         for url in urls:
             record = records.get(url)
-            if url in checked or (record and record.get("last_checked") == timestamp):
+            retry_record = record if record is not None else retries.get(url, {})
+            if url in checked or url in self.attempted_urls or not retry_due(retry_record, timestamp):
                 continue
             if budget == 0:
                 break
             budget -= 1
-            checked[url] = today.isoformat()
+            self.attempted_urls.add(url)
             try:
                 article = extract_article(self.client.get_text(url), url, source.locale, verify_canonical=True)
-            except Exception:
+            except Exception as exc:
+                record_failure(retry_record, timestamp, exc)
+                if record is None:
+                    retries[url] = retry_record
                 continue
+            checked[url] = today.isoformat()
+            retries.pop(url, None)
             published = publication_date(article.published_date)
-            if published is None or not today - timedelta(days=14) <= published <= today + timedelta(days=1):
-                continue
+            # Known pages may have changed without a recent publisher date.
             if record and not record.get("new_pending"):
+                if not record.get("active", True):
+                    record.update(active=True, missing_count=0, outside_sitemap=True)
                 event = self._check_content(source, record, timestamp, emit=not initial, article=article)
             else:
+                if record is None and (published is None or not today - timedelta(days=14) <= published <= today + timedelta(days=1)):
+                    continue
                 record = record or {"url": url, "first_seen": timestamp, "active": True,
                                     "missing_count": 0, "outside_sitemap": True}
                 event = self._record_new(source, record, record.get("sitemap_lastmod"), timestamp, article=article)
@@ -255,11 +286,13 @@ class Watcher:
 
     def _check_content(self, source: Source, record: dict, timestamp: str, emit: bool = True,
                        *, article: Article | None = None) -> Event | None:
+        self.attempted_urls.add(record["url"])
         try:
             article = article or self._fetch_article(record["url"], source.locale)
         except Exception as exc:
-            record["last_error"] = str(exc)
+            record_failure(record, timestamp, exc)
             return None
+        record_success(record, timestamp)
         snapshot = self._snapshot_path(source.locale, article.article_id)
         old = snapshot.read_text(encoding="utf-8") if snapshot.exists() else ""
         old_hash = record.get("hash")
@@ -303,16 +336,24 @@ class Watcher:
             removed=removed,
             diff_excerpt=excerpt,
             diff_page=relative,
+            support_signal=classify_update(old, article.markdown),
         )
 
     def run(self) -> dict[str, Any]:
         timestamp = now_iso()
+        self.attempted_urls.clear()
         sources = [Source(**item) for item in self.config["sources"]]
         states = {source.locale: load_json(self._state_path(source.locale), {}) for source in sources}
         fetched_maps: dict[str, dict[str, str | None]] = {}
+        sitemap_errors: dict[str, str] = {}
 
         for source in sources:
-            fetched_maps[source.locale] = fetch_articles(self.client, source.index, source.locale)
+            # One failed locale must not erase the other locale's progress
+            # or count as evidence that articles were removed.
+            try:
+                fetched_maps[source.locale] = fetch_articles(self.client, source.index, source.locale)
+            except Exception as exc:
+                sitemap_errors[source.locale] = str(exc)
 
         candidate_ids, discovery_errors = search_candidates(self.client, self.config.get("discovery_queries", []))
         localized: dict[str, list[str]] = {}
@@ -341,8 +382,9 @@ class Watcher:
             discovery_errors["web-audit"] = str(exc)
 
         for source in sources:
-            current = fetched_maps[source.locale]
+            current = fetched_maps.get(source.locale)
             state = states[source.locale]
+            state["last_sitemap_attempt"] = timestamp
             migrated = self._normalize_state(state)
             initial = not bool(state.get("initialized"))
             previous_count = int(state.get("sitemap_count", 0))
@@ -350,15 +392,26 @@ class Watcher:
                 # The old count included several device-type variants of the
                 # same article and cannot be compared with the canonical count.
                 previous_count = 0
-            if previous_count and len(current) < previous_count * 0.8:
-                raise ValueError(
+            if current is not None and previous_count and len(current) < previous_count * 0.8:
+                sitemap_errors[source.locale] = (
                     f"Refusing unusually large sitemap shrink for {source.locale}: "
                     f"{previous_count} to {len(current)}"
                 )
+                current = None
+            if current is None:
+                state["last_sitemap_error"] = sitemap_errors[source.locale]
+            else:
+                state["last_sitemap_error"] = None
+                state["last_success"] = timestamp
+                state["last_sitemap_success"] = timestamp
+                state["sitemap_count"] = len(current)
             records = state.setdefault("articles", {})
             events = self._load_events(source.locale)
 
-            if initial:
+            if current is None:
+                # A failed sitemap does not create, reactivate or retire records.
+                pass
+            elif initial:
                 for url, lastmod in current.items():
                     records[url] = {
                         "url": url,
@@ -396,12 +449,17 @@ class Watcher:
                         record.pop("outside_sitemap", None)
                         record["missing_count"] = 0
                         record["sitemap_lastmod"] = lastmod
-                        if record.get("new_pending"):
+                        if record.get("new_pending") and self._content_due(record, timestamp):
                             event = self._record_new(source, record, lastmod, timestamp)
                             if event:
                                 events.insert(0, event)
                                 self.created_events.append(event)
+                        elif record.get("new_pending"):
+                            continue
                         elif lastmod != prior_lastmod:
+                            if not self._content_due(record, timestamp):
+                                record["sitemap_lastmod"] = prior_lastmod
+                                continue
                             event = self._check_content(source, record, timestamp, emit=True)
                             if record.get("last_error"):
                                 record["sitemap_lastmod"] = prior_lastmod
@@ -424,6 +482,7 @@ class Watcher:
                 if record.get("active", True)
                 and not record.get("baselined")
                 and not record.get("new_pending")
+                and self._content_due(record, timestamp)
             ]
             pending.sort(key=lambda item: item.get("sitemap_lastmod") or "", reverse=True)
             for record in pending[: int(self.config["bootstrap_batch_size"])]:
@@ -441,10 +500,11 @@ class Watcher:
                 for record in records.values()
                 if record.get("active", True)
                 and record.get("baselined")
-                and record.get("last_checked") != timestamp
+                and self._content_due(record, timestamp)
             ]
-            audited.sort(key=lambda item: item.get("last_checked") or "")
-            for record in audited[: int(self.config["audit_batch_size"])]:
+            audit_budget = int(self.config["audit_batch_size"])
+            hot_budget = int(self.config.get("audit_hot_batch_size", 0))
+            for record in select_content_audit(audited, timestamp, audit_budget, hot_budget):
                 event = self._check_content(source, record, timestamp, emit=not initial)
                 if event:
                     events.insert(0, event)
@@ -456,8 +516,6 @@ class Watcher:
             ids = merge_candidates(localized.get(source.locale, []), candidate_ids)
             if ids:
                 self._discover_recent(source, state, ids, timestamp, events)
-            state["last_success"] = timestamp
-            state["sitemap_count"] = len(current)
             if not self.dry_run:
                 save_json(self._state_path(source.locale), state)
                 self._save_events(source.locale, events)
@@ -470,7 +528,10 @@ class Watcher:
             if not self.dry_run:
                 self._save_events(locale, events)
 
-        status = {"last_success": timestamp, "sources": {},
+        # Keep the last complete sitemap collection distinct from today's attempt.
+        previous_status = load_json(self.public_dir / "status.json", {})
+        status = {"last_success": timestamp if not sitemap_errors else previous_status.get("last_success"),
+                  "last_attempt": timestamp, "sitemap_complete": not sitemap_errors, "sources": {},
                   "discovery": {"candidates": len(candidate_ids),
                                 "localized_candidates": {locale: len(ids) for locale, ids in localized.items()},
                                 "index_candidates": len(linked_ids),
@@ -478,7 +539,16 @@ class Watcher:
                                 "web_audit_candidates": len(audit_urls), "errors": discovery_errors}}
         for source in sources:
             records = states[source.locale].get("articles", {})
+            state = states[source.locale]
+            active = [r for r in records.values() if r.get("active", True)]
+            last_sitemap_success = state.get("last_sitemap_success") or state.get("last_success")
             status["sources"][source.locale] = {
+                "last_sitemap_attempt": timestamp,
+                "last_sitemap_success": last_sitemap_success,
+                "sitemap_lag_hours": age_hours(last_sitemap_success, timestamp),
+                "sitemap_error": sitemap_errors.get(source.locale),
+                "secondary_errors": len(state.get("secondary_retries", {})),
+                **freshness(active, timestamp),
                 "active": sum(1 for record in records.values() if record.get("active", True)),
                 "baselined": sum(1 for record in records.values() if record.get("baselined")),
                 "pending": sum(1 for record in records.values() if record.get("active", True) and not record.get("baselined")),
@@ -502,6 +572,10 @@ class Watcher:
                     self.site_url,
                     int(self.config["feed_item_limit"]),
                 )
+        if not self.dry_run:
+            editorial_events = [event for source in sources for event in self._load_events(source.locale)]
+            write_editorial_feed(self.public_dir / "feeds" / "support-editorial.xml", editorial_events,
+                                 self.site_url, int(self.config["feed_item_limit"]))
         thematic = ThematicWatcher(
             self.root, self.config, self.client, self.site_url, dry_run=self.dry_run
         )
