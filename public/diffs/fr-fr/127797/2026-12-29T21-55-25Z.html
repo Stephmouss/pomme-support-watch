@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Utiliser Contexte d’appel dans l’app Téléphone - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Utiliser Contexte d’appel dans l’app Téléphone - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/127797">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+9 ajouts</span>
+      <span class="badge removed">−9 suppressions</span>
+      <span class="badge">1 bloc modifié</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="diff-line previous unchanged"><span class="line-number">1</span><code class="line-text"># Utiliser Contexte d’appel dans l’app Téléphone</code></div>
+<div class="diff-line current unchanged"><span class="line-number">1</span><code class="line-text"># Utiliser Contexte d’appel dans l’app Téléphone</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">3</span><code class="line-text">Avec Contexte d’appel, vous pouvez c<mark class="inline-remove">onsult</mark>er des informations pertinentes lorsque vous appelez certaines entreprises. <mark class="inline-remove">I</mark>l peut <mark class="inline-remove">s’ag</mark>ir de billets, de commandes et de numéros de confirmation.</code></div>
+<div class="diff-line current added"><span class="line-number">3</span><code class="line-text">Avec Contexte d’appel, vous pouvez <mark class="inline-add">affi</mark>c<mark class="inline-add">h</mark>er des informations pertinentes lorsque vous appelez certaines entreprises. <mark class="inline-add">Ce</mark>l<mark class="inline-add">a</mark> peut i<mark class="inline-add">nclu</mark>r<mark class="inline-add">e</mark> de<mark class="inline-add">s</mark> billets, de<mark class="inline-add">s</mark> commandes et de<mark class="inline-add">s</mark> numéros de confirmation.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">5</span><code class="line-text">- Mettez à jour votre appareil <mark class="inline-remove">avec la [dernière </mark>vers<mark class="inline-remove">ion</mark> logicielle](https://support.apple.com/fr-fr/118575) .</code></div>
+<div class="diff-line current added"><span class="line-number">5</span><code class="line-text">- Mettez à jour votre appareil vers <mark class="inline-add">le [</mark>logiciel<mark class="inline-add"> </mark>le<mark class="inline-add"> plus récent</mark>](https://support.apple.com/fr-fr/118575) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">7</span><code class="line-text">- Vérifiez vos [réglages d<mark class="inline-remove">’Appl</mark>e<mark class="inline-remove"> Intelligence et</mark> Siri](https://support.apple.com/guide/iphone/<mark class="inline-remove">tur</mark>n-siri-s<mark class="inline-remove">ugg</mark>e<mark class="inline-remove">s</mark>ti<mark class="inline-remove">o</mark>ns<mark class="inline-remove">-on-or-off</mark>-iph<mark class="inline-remove">6f94af</mark>28<mark class="inline-remove">7/</mark>2<mark class="inline-remove">6</mark>/ios<mark class="inline-remove">/26</mark>) pour l’app Téléphone. Dans Réglages, touchez <mark class="inline-remove">A</mark>p<mark class="inline-remove">p</mark>s, puis Téléphone<mark class="inline-remove">, puis</mark> A<mark class="inline-remove">pple Intelligence et Siri. Sous Suggestions, a</mark>ssurez-vous que l’option Afficher <mark class="inline-remove">pen</mark>dan<mark class="inline-remove">t</mark> l’appel est activée.</code></div>
+<div class="diff-line current added"><span class="line-number">7</span><code class="line-text">- Vérifiez vos [réglages de Siri](https://support.apple.com/guide/iphone/<mark class="inline-add">cha</mark>n<mark class="inline-add">ge</mark>-siri-se<mark class="inline-add">t</mark>tin<mark class="inline-add">g</mark>s-iph<mark class="inline-add">c</mark>28<mark class="inline-add">6</mark>2<mark class="inline-add">4b81abc</mark>/ios) pour l’app Téléphone. Dans Réglages, touchez <mark class="inline-add">Siri, </mark>p<mark class="inline-add">uis Suggestion</mark>s, puis Téléphone<mark class="inline-add">.</mark> Assurez-vous que l’option Afficher dan<mark class="inline-add">s</mark> l’app<mark class="inline-add"> et lors des app</mark>el<mark class="inline-add">s</mark> est activée.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">9</span><code class="line-text">- Accédez à l’app Téléphone et [passez un appel](https://support.apple.com/guide/iphone/make-a-call-iph3c993cbc/ios) à une entreprise. Par exemple, vous pouvez appeler une compagnie aérienne pour <mark class="inline-remove">p</mark>oser<mark class="inline-remove"> des questions</mark> sur votre vol. Contexte d’appel utilise le numéro de téléphone que vous composez pour identifier l’entreprise, puis recherche des informations c<mark class="inline-remove">onnex</mark>es dans Mail, Messages, Cartes et Calendrier.</code></div>
+<div class="diff-line current added"><span class="line-number">9</span><code class="line-text">- Accédez à l’app Téléphone et [passez un appel<mark class="inline-add"> téléphonique</mark>](https://support.apple.com/guide/iphone/make-a-call-iph3c993cbc/ios) à une entreprise. Par exemple, vous pouvez appeler une compagnie aérienne pour <mark class="inline-add">v</mark>o<mark class="inline-add">us ren</mark>se<mark class="inline-add">igne</mark>r sur votre vol. Contexte d’appel utilise le numéro de téléphone que vous composez pour identifier l’entreprise, puis recherche des informations <mark class="inline-add">asso</mark>c<mark class="inline-add">ié</mark>es dans Mail, Messages, Cartes et Calendrier.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">11</span><code class="line-text">- Pendant l’appel, consultez les détails de la <mark class="inline-remove">fi</mark>c<mark class="inline-remove">h</mark>e Contexte d’appel qui peuvent <mark class="inline-remove">s’</mark>a<mark class="inline-remove">ffiche</mark>r<mark class="inline-remove"> sur vo</mark>tre écran. Par exemple, vous pou<mark class="inline-remove">rri</mark>ez voir les détails de votre réservation de vol à l’écran pendant que vous parlez <mark class="inline-remove">à</mark> un <mark class="inline-remove">ag</mark>en<mark class="inline-remove">t</mark> de la compagnie aérienne. Vous pouvez également toucher la <mark class="inline-remove">fi</mark>c<mark class="inline-remove">h</mark>e pour afficher les informations dans l’app c<mark class="inline-remove">orrespondant</mark>e.</code></div>
+<div class="diff-line current added"><span class="line-number">11</span><code class="line-text">- Pendant l’appel<mark class="inline-add"> téléphonique en cours</mark>, consultez les détails de la c<mark class="inline-add">art</mark>e Contexte d’appel qui peuvent a<mark class="inline-add">ppa</mark>r<mark class="inline-add">aî</mark>tre <mark class="inline-add">à l’</mark>écran. Par exemple, vous pou<mark class="inline-add">v</mark>ez voir les détails de votre réservation de vol à l’écran pendant que vous parlez <mark class="inline-add">avec</mark> un <mark class="inline-add">m</mark>e<mark class="inline-add">mbre du perso</mark>n<mark class="inline-add">nel</mark> de la compagnie aérienne. Vous pouvez également toucher la c<mark class="inline-add">art</mark>e pour afficher les informations dans l’app <mark class="inline-add">asso</mark>c<mark class="inline-add">ié</mark>e.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">13</span><code class="line-text">[Image: <mark class="inline-remove">É</mark>cran d<mark class="inline-remove">e</mark> l<mark class="inline-remove">’iP</mark>hone affich<mark class="inline-remove">ant</mark> les détails d<mark class="inline-remove">’un</mark>e réservation de vol pendant un appel avec une compagnie aérienne.]</code></div>
+<div class="diff-line current added"><span class="line-number">13</span><code class="line-text">[Image: <mark class="inline-add">L’é</mark>cran d<mark class="inline-add">u</mark> <mark class="inline-add">té</mark>l<mark class="inline-add">ép</mark>hone affich<mark class="inline-add">e</mark> les détails de<mark class="inline-add"> la</mark> réservation de vol pendant un appel avec une compagnie aérienne.]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">15</span><code class="line-text">- Si vous souhaitez désactiver cette fonctionnalité, revenez à vos [réglages d<mark class="inline-remove">’Appl</mark>e<mark class="inline-remove"> Intelligence et</mark> Siri](https://support.apple.com/guide/iphone/iphc28624b81abc/ios) pour l’app Téléphone, <mark class="inline-remove">et</mark> désactivez <mark class="inline-remove">l’option </mark>Afficher <mark class="inline-remove">pen</mark>dan<mark class="inline-remove">t</mark> l’appel.</code></div>
+<div class="diff-line current added"><span class="line-number">15</span><code class="line-text">- Si vous souhaitez désactiver cette fonctionnalité, revenez à vos [réglages de Siri](https://support.apple.com/guide/iphone/iphc28624b81abc/ios) pour l’app Téléphone, <mark class="inline-add">puis</mark> désactivez Afficher dan<mark class="inline-add">s</mark> l’app<mark class="inline-add"> et lors des app</mark>el<mark class="inline-add">s</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">17</span><code class="line-text">Si l’entreprise vous met en attente pendant l’appel et que vous utilisez [Assistance de mise en attente](https://support.apple.com/fr-fr/127521) , un<mark class="inline-remove">e estimation du</mark> temps d’attente pou<mark class="inline-remove">rr</mark>ai<mark class="inline-remove">t égalem</mark>ent<mark class="inline-remove"> s’affich</mark>e<mark class="inline-remove">r</mark>. La transcription en temps réel est entièrement traitée sur l’appareil, est supprimée lorsque l’appel se connecte et n’est pas stockée par Apple.</code></div>
+<div class="diff-line current added"><span class="line-number">17</span><code class="line-text">Si l’entreprise vous met en attente pendant l’appel et que vous utilisez [Assistance de mise en attente](https://support.apple.com/fr-fr/127521) , <mark class="inline-add">vous pouvez également voir </mark>un temps d’attente <mark class="inline-add">estimé </mark>p<mark class="inline-add">endant que v</mark>ou<mark class="inline-add">s p</mark>a<mark class="inline-add">t</mark>iente<mark class="inline-add">z</mark>. La transcription en temps réel est entièrement traitée sur l’appareil, est supprimée lorsque l’appel se connecte et n’est pas stockée par Apple.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">19</span><code class="line-text">Contexte d’appel est disponible <mark class="inline-remove">sou</mark>s [iOS 27 et iPadOS 27](https://www.apple.com/ios/feature-availability/) , ainsi que <mark class="inline-remove">sou</mark>s [macOS 27 Golden Gate](https://www.apple.com/macos/feature-availability/) . Cette fonctionnalité <mark class="inline-remove">néc</mark>e<mark class="inline-remove">ss</mark>it<mark class="inline-remove">e</mark> un appareil compatible avec Apple Intelligence configuré dans une langue prise en charge. [En savoir plus sur la disponibilité d’Apple Intelligence](https://support.apple.com/fr-fr/121115) .</code></div>
+<div class="diff-line current added"><span class="line-number">19</span><code class="line-text">Contexte d’appel est disponible <mark class="inline-add">dan</mark>s [iOS 27 et iPadOS 27](https://www.apple.com/ios/feature-availability/) , ainsi que <mark class="inline-add">dan</mark>s [macOS 27 Golden Gate](https://www.apple.com/macos/feature-availability/) . Cette fonctionnalité <mark class="inline-add">r</mark>e<mark class="inline-add">qu</mark>i<mark class="inline-add">er</mark>t un appareil compatible avec Apple Intelligence configuré dans une langue prise en charge. [En savoir plus sur la disponibilité d’Apple Intelligence](https://support.apple.com/fr-fr/121115) .<mark class="inline-add"> En Chine continentale, Contexte d’appel n’est pas disponible.</mark></code></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
