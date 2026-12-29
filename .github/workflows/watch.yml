@@ -9,8 +9,15 @@ on:
       - "tests/**"
       - "requirements.txt"
       - "config/**"
+  pull_request:
+    paths:
+      - ".github/workflows/watch.yml"
+      - "apple_support_watch/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "config/**"
   schedule:
-    - cron: "17 */2 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,11 +26,29 @@ permissions:
   id-token: write
 
 concurrency:
-  group: apple-support-watch
+  group: ${{ github.event_name == 'pull_request' && format('apple-support-watch-{0}', github.ref) || 'apple-support-watch' }}
   cancel-in-progress: false
 
 jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+
   watch:
+    if: github.event_name != 'pull_request'
+    outputs:
+      collect: ${{ steps.guard.outputs.collect }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -31,19 +56,46 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Skip redundant scheduled collections
+        id: guard
+        env:
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          from datetime import datetime, timezone
+          collect = True
+          if os.environ["TRIGGER"] == "schedule":
+              try:
+                  state = json.loads(Path("public/status.json").read_text())
+                  stamp = state.get("last_attempt") or state["last_success"]
+                  age = (datetime.now(timezone.utc) - datetime.fromisoformat(stamp.replace("Z", "+00:00"))).total_seconds() / 60
+                  collect = not 0 <= age < 45
+              except (OSError, KeyError, ValueError, TypeError):
+                  pass
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"collect={str(collect).lower()}", file=out)
+          PYTHON
+
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.collect == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install -r requirements.txt
+        if: steps.guard.outputs.collect == 'true'
       - run: python -m unittest discover -s tests -v
+        if: steps.guard.outputs.collect == 'true'
       - name: Check Apple Support
+        if: steps.guard.outputs.collect == 'true'
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: python -m apple_support_watch run
 
       - name: Commit state and generated files
+        if: steps.guard.outputs.collect == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,12 +106,15 @@ jobs:
           fi
 
       - uses: actions/configure-pages@v5
+        if: steps.guard.outputs.collect == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.guard.outputs.collect == 'true'
         with:
           path: public
 
   deploy:
     needs: watch
+    if: needs.watch.outputs.collect == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
