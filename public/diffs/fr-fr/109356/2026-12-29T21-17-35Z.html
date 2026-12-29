@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Accédez à votre Apple Music Replay - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Accédez à votre Apple Music Replay - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/109356">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+29 ajouts</span>
+      <span class="badge removed">−21 suppressions</span>
+      <span class="badge">4 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="diff-line previous removed"><span class="line-number">1</span><code class="line-text"># Accéde<mark class="inline-remove">r</mark> à votre Apple Music Replay</code></div>
+<div class="diff-line current added"><span class="line-number">1</span><code class="line-text"># Accéde<mark class="inline-add">z</mark> à votre Apple Music Replay</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">3</span><code class="line-text">Découvrez comment fonctionne Apple Music Replay, comment obtenir des informations sur la musique que vous écoutez et comment procéder si vous ne voyez pas votre Apple Music Replay.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">3</span><code class="line-text">Découvrez comment fonctionne Apple Music Replay, comment obtenir des informations sur la musique que vous écoutez et comment procéder si vous ne voyez pas votre Apple Music Replay.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">5</span><code class="line-text">## Comment fonctionne Apple Music Replay</code></div>
+<div class="diff-line current unchanged"><span class="line-number">5</span><code class="line-text">## Comment fonctionne Apple Music Replay</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">7</span><code class="line-text">Apple Music Replay identifie vos chansons, albums, artistes, playlists, <mark class="inline-remove">genres et </mark>stations préférés d’après les informations suivantes :</code></div>
+<div class="diff-line current added"><span class="line-number">7</span><code class="line-text">Apple Music Replay identifie vos chansons, albums, artistes, playlists, station<mark class="inline-add">s et genre</mark>s préférés d’après les informations suivantes :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">9</span><code class="line-text">- Votre historique d’écoute dans Apple Music</code></div>
+<div class="diff-line current unchanged"><span class="line-number">9</span><code class="line-text">- Votre historique d’écoute dans Apple Music</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">13</span><code class="line-text">- Le temps que vous avez passé à écouter une chanson, un artiste, un album, une playlist, un genre et une station</code></div>
+<div class="diff-line current unchanged"><span class="line-number">13</span><code class="line-text">- Le temps que vous avez passé à écouter une chanson, un artiste, un album, une playlist, un genre et une station</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">15</span><code class="line-text">## Obten<mark class="inline-remove">ir</mark> votre Apple Music Replay dans l’app Musique ou Apple Music sur votre iPhone, iPad ou appareil Android</code></div>
+<div class="diff-line current added"><span class="line-number">15</span><code class="line-text">## Obten<mark class="inline-add">ez</mark> votre Apple Music Replay dans l’app Musique ou Apple Music sur votre iPhone, iPad ou appareil Android</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">17</span><code class="line-text">- [Mettez à jour votre iPhone ou iPad vers la dernière version d’iOS ou d’iPadOS](https://support.apple.com/fr-fr/118575) , ou mettez à jour votre appareil Android vers la dernière version de son système d’exploitation.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">17</span><code class="line-text">- [Mettez à jour votre iPhone ou iPad vers la dernière version d’iOS ou d’iPadOS](https://support.apple.com/fr-fr/118575) , ou mettez à jour votre appareil Android vers la dernière version de son système d’exploitation.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">19</span><code class="line-text">- Ouvrez l’app Musique et accédez à l’onglet Accueil.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">19</span><code class="line-text">- Ouvrez l’app Musique et accédez à l’onglet Accueil.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">21</span><code class="line-text">- Faites défiler l’écran vers le bas jusqu’à <mark class="inline-remove">la section</mark> Replay: Your Top Music (Replay : votre classement musical).</code></div>
+<div class="diff-line current added"><span class="line-number">21</span><code class="line-text">- Faites défiler l’écran vers le bas jusqu’à <mark class="inline-add">«</mark> Replay: Your Top Music (Replay : votre classement musical)<mark class="inline-add"> »</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text">- Touchez <mark class="inline-remove">« Go back in time » (</mark>Re<mark class="inline-remove">tour</mark> <mark class="inline-remove">dans le temps)</mark> pour <mark class="inline-remove">accéde</mark>r<mark class="inline-remove"> à</mark> vos statistiques d’écoute Replay. [Vous ne voyez pas votre Replay actuel ?](https://support.apple.com/fr-fr/109356#replay)</code></div>
+<div class="diff-line current added"><span class="line-number">23</span><code class="line-text">- Touchez Re<mark class="inline-add">play</mark> <mark class="inline-add">2026</mark> pour <mark class="inline-add">ouv</mark>r<mark class="inline-add">ir</mark> vos statistiques d’écoute Replay<mark class="inline-add">. Vous pouvez également utiliser le bouton de menu local en haut à droite pour sélectionner votre Replay d’une autre année</mark>. [Vous ne voyez pas votre Replay actuel ?](https://support.apple.com/fr-fr/109356#replay)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">25</span><code class="line-text">## Obten<mark class="inline-remove">ir</mark> votre Apple Music Replay sur le Web</code></div>
+<div class="diff-line current added"><span class="line-number">25</span><code class="line-text">## Obten<mark class="inline-add">ez</mark> votre Apple Music Replay sur le Web</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">27</span><code class="line-text">- Sur votre iPhone, iPad, appareil Android, Mac ou PC, rendez-vous sur [replay.music.apple.com](https://replay.music.apple.com) .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">27</span><code class="line-text">- Sur votre iPhone, iPad, appareil Android, Mac ou PC, rendez-vous sur [replay.music.apple.com](https://replay.music.apple.com) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">31</span><code class="line-text">- Touchez ou cliquez sur Découvrez-le.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">31</span><code class="line-text">- Touchez ou cliquez sur Découvrez-le.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">33</span><code class="line-text">## Consulte<mark class="inline-remove">r</mark> vos statistiques d’écoute Apple Music Replay</code></div>
+<div class="diff-line current added"><span class="line-number">33</span><code class="line-text">## Consulte<mark class="inline-add">z</mark> vos statistiques d’écoute Apple Music Replay</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">35</span><code class="line-text">Votre Apple Music Replay contient vos informations d’écoute pour toute l’année, et peut également être ventilé par mois.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">35</span><code class="line-text">Votre Apple Music Replay contient vos informations d’écoute pour toute l’année, et peut également être ventilé par mois.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">37</span><code class="line-text">- Obtenir des informations tous les mois : une fois que vous êtes éligible, vous pouvez chaque mois découvrir vos artistes, albums et morceaux préférés. Ces données se basent sur le nombre de lectures et le temps d’écoute. Vous pouvez également voir les étapes que vous avez franchies en écoutant de la musique.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">37</span><code class="line-text">- Obtenir des informations tous les mois : une fois que vous êtes éligible, vous pouvez chaque mois découvrir vos artistes, albums et morceaux préférés. Ces données se basent sur le nombre de lectures et le temps d’écoute. Vous pouvez également voir les étapes que vous avez franchies en écoutant de la musique.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">39</span><code class="line-text">- Consulter votre Replay Tout l’historique : découvrez ce que vous écoutez le plus depuis le tout début. Votre Replay Tout l’historique contient les morceaux préférés, artistes et albums de tout votre historique d’abonnement à Apple Music.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">39</span><code class="line-text">- Voir votre Replay de fin d’année : à la fin de l’année civile, vous pouvez voir vos chansons, artistes, albums, genres, playlists et stations préférés, ainsi que leurs totaux, le nombre de lectures et le temps que vous avez passé à les écouter.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">41</span><code class="line-text">- Voir votre Replay de fin d’année : à la fin de l’année civile, vous pouvez voir vos chansons, artistes, albums, genres, playlists et stations préférés, ainsi que leurs totaux, le nombre de lectures et le temps que vous avez passé à les écouter.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">41</span><code class="line-text">- Écouter une sélection de vos morceaux préférés à la fin de l’année : fêtez votre année musicale grâce à un récapitulatif audio et visuel de la musique que vous avez le plus écoutée.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">43</span><code class="line-text">- Écouter une sélection de vos morceaux préférés à la fin de l’année : fêtez votre année musicale grâce à un récapitulatif audio et visuel de la musique que vous avez le plus écoutée.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">43</span><code class="line-text">- Partager des <mark class="inline-remove">info</mark>r<mark class="inline-remove">mation</mark>s : touchez ou cliquez sur le bouton Partager pour partager vos <mark class="inline-remove">info</mark>r<mark class="inline-remove">mation</mark>s d’écoute personnalisé<mark class="inline-remove">e</mark>s, <mark class="inline-remove">le</mark>s artistes <mark class="inline-remove">que vous avez le </mark>p<mark class="inline-remove">lus </mark>é<mark class="inline-remove">cout</mark>és, <mark class="inline-remove">le</mark>s étapes<mark class="inline-remove"> que vous avez</mark> franchies, <mark class="inline-remove">de</mark>s comparaisons et plus encore dans un message et sur les réseaux sociaux. Sous iOS ou Android, vous pouvez partager des vidéos personnalisées à partir de la <mark class="inline-remove">pellicule. Choisissez Partager la vidéo, et une fois la préparation de la vidéo terminée, touchez à nouveau le bouton Partager et </mark>sélection<mark class="inline-remove">nez la méthode de partage</mark> de votre<mark class="inline-remove"> choix.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">45</span><code class="line-text">- Partager des <mark class="inline-add">ape</mark>r<mark class="inline-add">çu</mark>s : touchez ou cliquez sur le bouton Partager pour partager vos <mark class="inline-add">ape</mark>r<mark class="inline-add">çu</mark>s d’écoute personnalisés, <mark class="inline-add">vo</mark>s artistes p<mark class="inline-add">r</mark>é<mark class="inline-add">fér</mark>és, <mark class="inline-add">vo</mark>s étapes franchies, <mark class="inline-add">vo</mark>s comparaisons et plus encore dans un message et sur les réseaux sociaux. Sous iOS ou Android, vous <mark class="inline-add">[</mark>pouvez partager des vidéos personnalisées à partir de la sélection de vo<mark class="inline-add">s morceaux préférés.](h</mark>t<mark class="inline-add">tps://support.apple.com/fr-fr/109356#sha</mark>re<mark class="inline-add">)</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">45</span><code class="line-text"><mark class="inline-remove">[I</mark>mage<mark class="inline-remove">:</mark> <mark class="inline-remove">n</mark>ull<mark class="inline-remove">]</mark></code></div>
+<div class="diff-line current added"><span class="line-number">47</span><code class="line-text"><mark class="inline-add">- Meilleurs auditeurs : Apple Music Replay vous indiquera si vous faites partie des 100, 500 ou 1 000 </mark>m<mark class="inline-add">eilleurs </mark>a<mark class="inline-add">uditeurs pour l’un de vos artistes ou </mark>ge<mark class="inline-add">nres</mark> <mark class="inline-add">préférés parmi les </mark>u<mark class="inline-add">ti</mark>l<mark class="inline-add">isateurs d’App</mark>l<mark class="inline-add">e Music.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">47</span><code class="line-text"><mark class="inline-remove">- Meille</mark>u<mark class="inline-remove">r</mark>s a<mark class="inline-remove">uditeur</mark>s <mark class="inline-remove">: Appl</mark>e<mark class="inline-remove"> Music</mark> Replay <mark class="inline-remove">v</mark>o<mark class="inline-remove">us indiquera si vous faites pa</mark>rt<mark class="inline-remove">ie des 100, 500 ou 1 000 meilleurs </mark>a<mark class="inline-remove">uditeurs de l’un de vos artistes ou genres préférés parmi les utilisateurs et utilisatrices d’A</mark>pple<mark class="inline-remove"> Musi</mark>c<mark class="inline-remove">.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">49</span><code class="line-text"><mark class="inline-add">[Vo</mark>us <mark class="inline-add">ne voyez p</mark>as <mark class="inline-add">votr</mark>e Replay <mark class="inline-add">?](https://supp</mark>ort<mark class="inline-add">.</mark>apple<mark class="inline-add">.</mark>c<mark class="inline-add">om/fr-fr/109356#replay)</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">49</span><code class="line-text"><mark class="inline-remove">[V</mark>o<mark class="inline-remove">u</mark>s <mark class="inline-remove">n</mark>e vo<mark class="inline-remove">y</mark>e<mark class="inline-remove">z pas</mark> Replay <mark class="inline-remove">?](https://support.</mark>a<mark class="inline-remove">ppl</mark>e<mark class="inline-remove">.com/fr-fr/109356#replay)</mark></code></div>
+<div class="diff-line current added"><span class="line-number">51</span><code class="line-text"><mark class="inline-add">## C</mark>o<mark class="inline-add">mment partager le</mark>s <mark class="inline-add">temps forts d</mark>e vo<mark class="inline-add">tr</mark>e Replay <mark class="inline-add">de fin d’</mark>a<mark class="inline-add">nné</mark>e</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">53</span><code class="line-text">- [Ouvrez votre Apple Music Replay](https://support.apple.com/fr-fr/109356#get) .</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">55</span><code class="line-text">- À la fin de vos statistiques Replay, touchez ou cliquez sur le bouton Partager .</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">57</span><code class="line-text">- Vous pouvez ensuite effectuer les opérations suivantes :</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">59</span><code class="line-text">- Partager l’image : sélectionnez les images contenant les statistiques que vous souhaitez partager, puis touchez ou cliquez sur Partager.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">61</span><code class="line-text">- Partager la vidéo : partagez une vidéo dynamique de vos statistiques Replay. Une fois la préparation de la vidéo terminée, touchez ou cliquez sur Partager.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">63</span><code class="line-text">- Sélectionnez l’endroit où vous souhaitez la partager à partir de la feuille partagée.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">51</span><code class="line-text">## Comment trouver et partager votre playlist Replay</code></div>
+<div class="diff-line current unchanged"><span class="line-number">65</span><code class="line-text">## Comment trouver et partager votre playlist Replay</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">59</span><code class="line-text">- Ouvrir la playlist Replay de cette année pour voir vos morceaux préférés dans une playlist mise à jour chaque semaine.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">73</span><code class="line-text">- Ouvrir la playlist Replay de cette année pour voir vos morceaux préférés dans une playlist mise à jour chaque semaine.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">61</span><code class="line-text">- Écouter <mark class="inline-remove">la</mark> playlist <mark class="inline-remove">A</mark>l<mark class="inline-remove">l Time (Votre </mark>historique<mark class="inline-remove">),</mark> <mark class="inline-remove">qu</mark>i<mark class="inline-remove"> </mark>c<mark class="inline-remove">onti</mark>e<mark class="inline-remove">nt</mark> les morceaux les plus écoutés d<mark class="inline-remove">e</mark> votre historique Apple Music.</code></div>
+<div class="diff-line current added"><span class="line-number">75</span><code class="line-text">- Écouter <mark class="inline-add">votre</mark> playlist <mark class="inline-add">Tout </mark>l<mark class="inline-add">’</mark>historique <mark class="inline-add">et aff</mark>ic<mark class="inline-add">h</mark>e<mark class="inline-add">r</mark> le<mark class="inline-add">s statistiques de vo</mark>s morceaux les plus écoutés d<mark class="inline-add">ans</mark> votre historique Apple Music.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">76</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">63</span><code class="line-text">- Consulter vos playlists Replay des années précédentes.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">77</span><code class="line-text">- Consulter vos playlists Replay des années précédentes.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">78</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">65</span><code class="line-text">- Ajouter votre playlist Replay à votre bibliothèque. Ouvrez une playlist Replay, puis touchez le bouton Ajouter ou cliquez sur +Ajouter.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">79</span><code class="line-text">- Ajouter votre playlist Replay à votre bibliothèque. Ouvrez une playlist Replay, puis touchez le bouton Ajouter ou cliquez sur +Ajouter.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">80</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">67</span><code class="line-text">[Image: null]</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">69</span><code class="line-text">- [Partagez votre playlist Replay sur Instagram, Facebook ou d’autres réseaux sociaux](https://support.apple.com/fr-fr/118235) .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">81</span><code class="line-text">- [Partagez votre playlist Replay sur Instagram, Facebook ou d’autres réseaux sociaux](https://support.apple.com/fr-fr/118235) .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">71</span><code class="line-text"><mark class="inline-remove">[V</mark>ous ne voyez pas Replay<mark class="inline-remove"> ?](https://support.apple.com/fr-fr/109356#replay)</mark></code></div>
+<div class="diff-line current added"><span class="line-number">83</span><code class="line-text"><mark class="inline-add">## Si v</mark>ous ne voyez pas <mark class="inline-add">votre </mark>Replay</code></div>
+<div class="diff-line previous removed"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">73</span><code class="line-text">## Si vous ne voyez pas Replay</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">75</span><code class="line-text">Dès que vous en aurez écouté suffisamment, vous recevrez une notification indiquant que votre Replay est prêt.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">85</span><code class="line-text">Dès que vous en aurez écouté suffisamment, vous recevrez une notification indiquant que votre Replay est prêt.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">76</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">77</span><code class="line-text">Si vous ne voyez toujours pas Replay, assurez-vous que l’option Utiliser l’historique d’écoute est activée sur tous vos appareils :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">87</span><code class="line-text">Si vous ne voyez toujours pas Replay, assurez-vous que l’option Utiliser l’historique d’écoute est activée sur tous vos appareils :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">78</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">79</span><code class="line-text">- Sur votre iPhone ou<mark class="inline-remove"> votre</mark> iPad : accédez à Réglages <mark class="inline-remove">&gt;</mark> Apps <mark class="inline-remove">&gt;</mark>Musique et activez Utiliser l’historique d’écoute.</code></div>
+<div class="diff-line current added"><span class="line-number">89</span><code class="line-text">- Sur votre iPhone ou iPad : accédez à Réglages<mark class="inline-add">,</mark> <mark class="inline-add">puis à</mark> Apps<mark class="inline-add">,</mark> <mark class="inline-add">choisissez </mark>Musique et activez Utiliser l’historique d’écoute.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">80</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">90</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">81</span><code class="line-text">- Sur votre Mac : dans l’app Musi<mark class="inline-remove">que</mark>, s<mark class="inline-remove">élect</mark>i<mark class="inline-remove">onn</mark>ez Musique <mark class="inline-remove">&gt;</mark> Réglages, cliquez sur l’onglet Général, puis sélectionnez Utiliser l’historique d’écoute.</code></div>
+<div class="diff-line current added"><span class="line-number">91</span><code class="line-text">- Sur votre Mac : dans l’app <mark class="inline-add">Apple </mark>Musi<mark class="inline-add">c</mark>, <mark class="inline-add">choi</mark>si<mark class="inline-add">ss</mark>ez Musique<mark class="inline-add">,</mark> <mark class="inline-add">puis</mark> Réglages, cliquez sur l’onglet Général, puis sélectionnez Utiliser l’historique d’écoute.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">92</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">83</span><code class="line-text">- Sur votre appareil Android : en haut de l’app Apple Music, touchez le bouton Plus , touchez Réglages, puis activez Utiliser l’historique d’écoute.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">93</span><code class="line-text">- Sur votre appareil Android : en haut de l’app Apple Music, touchez le bouton Plus , touchez Réglages, puis activez Utiliser l’historique d’écoute.</code></div>
+<div class="diff-line previous removed"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">85</span><code class="line-text">[Image: null]</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">87</span><code class="line-text">## Service Apple Music et confidentialité</code></div>
+<div class="diff-line current unchanged"><span class="line-number">95</span><code class="line-text">## Service Apple Music et confidentialité</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 7 lignes inchangées masquées</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
