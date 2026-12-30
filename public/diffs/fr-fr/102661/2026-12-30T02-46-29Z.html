@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Diffuser des vidéos ou recopier l’écran de votre iPhone ou iPad à l’aide d’AirPlay - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Diffuser des vidéos ou recopier l’écran de votre iPhone ou iPad à l’aide d’AirPlay - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/102661">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+15 ajouts</span>
+      <span class="badge removed">−20 suppressions</span>
+      <span class="badge">7 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="diff-line previous unchanged"><span class="line-number">1</span><code class="line-text"># Diffuser des vidéos ou recopier l’écran de votre iPhone ou iPad à l’aide d’AirPlay</code></div>
+<div class="diff-line current unchanged"><span class="line-number">1</span><code class="line-text"># Diffuser des vidéos ou recopier l’écran de votre iPhone ou iPad à l’aide d’AirPlay</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">3</span><code class="line-text">AirPlay <mark class="inline-remove">v</mark>ou<mark class="inline-remove">s pe</mark>r<mark class="inline-remove">met de</mark> diffuser ou<mark class="inline-remove"> de</mark> partager du contenu depuis vos appareils Apple s<mark class="inline-remove">ur</mark> votre Apple TV, vot<mark class="inline-remove">re smart TV</mark> compatible avec AirPlay ou votre Mac.<mark class="inline-remove"> Diffusez une vidéo en continu, partagez vos photos ou recopiez l’intégralité de l’écran de votre appareil.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">3</span><code class="line-text"><mark class="inline-add">Utilisez </mark>AirPlay <mark class="inline-add">p</mark>our diffuser ou partager du contenu depuis vos appareils Apple <mark class="inline-add">ver</mark>s votre Apple TV, <mark class="inline-add">un télé</mark>v<mark class="inline-add">iseur c</mark>o<mark class="inline-add">nnec</mark>t<mark class="inline-add">é</mark> compatible avec AirPlay<mark class="inline-add">, Apple HomeView</mark> ou votre Mac.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">5</span><code class="line-text">- [Diffuser des vidéos manuellement à partir d’un iPhone ou d’un iPad](https://support.apple.com/fr-fr/102661#iOS)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">5</span><code class="line-text">- [Diffuser des vidéos manuellement à partir d’un iPhone ou d’un iPad](https://support.apple.com/fr-fr/102661#iOS)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">11</span><code class="line-text">## Diffuser des vidéos manuellement à partir d’un iPhone ou d’un iPad</code></div>
+<div class="diff-line current unchanged"><span class="line-number">11</span><code class="line-text">## Diffuser des vidéos manuellement à partir d’un iPhone ou d’un iPad</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">13</span><code class="line-text">- Connectez votre appareil au même réseau Wi-Fi que votre Apple<mark class="inline-remove"> </mark>TV, vot<mark class="inline-remove">re smart TV</mark> compatible <mark class="inline-remove">avec </mark>AirPlay ou<mark class="inline-remove"> votre</mark> Mac.</code></div>
+<div class="diff-line current added"><span class="line-number">13</span><code class="line-text">- Connectez votre appareil au même réseau Wi-Fi que votre Apple<mark class="inline-add">¬</mark>TV, <mark class="inline-add">télé</mark>v<mark class="inline-add">iseur c</mark>o<mark class="inline-add">nnec</mark>t<mark class="inline-add">é</mark> compatible AirPlay<mark class="inline-add">, Apple¬HomeView</mark> ou Mac.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">15</span><code class="line-text">- Recherchez la vidéo que vous souhaitez diffuser.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">15</span><code class="line-text">- Recherchez la vidéo que vous souhaitez diffuser.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">19</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">19</span><code class="line-text">[Image: Aucun texte de remplacement pour l’image]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">21</span><code class="line-text">[Image: null]</code></div>
+<div class="diff-line current added"><span class="line-number">21</span><code class="line-text">[Image: <mark class="inline-add">Le bouto</mark>n<mark class="inline-add"> AirPlay apparaît en s</mark>u<mark class="inline-add">rbri</mark>ll<mark class="inline-add">ance dans le coin supérieur gauche de l’écran de l’iPhone pendant la lecture vidéo.</mark>]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text"><mark class="inline-remove">[Imag</mark>e<mark class="inline-remove">:</mark> Auc<mark class="inline-remove">u</mark>n te<mark class="inline-remove">xte de remplacement pour l’image]</mark></code></div>
+<div class="diff-line current added"><span class="line-number">23</span><code class="line-text"><mark class="inline-add">- Choisiss</mark>e<mark class="inline-add">z votre téléviseur, votre</mark> A<mark class="inline-add">pple HomeView o</mark>u<mark class="inline-add"> votre Ma</mark>c<mark class="inline-add"> da</mark>n<mark class="inline-add">s</mark> <mark class="inline-add">la lis</mark>te<mark class="inline-add">.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">25</span><code class="line-text">[Image: <mark class="inline-remove">Bout</mark>on AirPlay <mark class="inline-remove">mis</mark> <mark class="inline-remove">en évidence d</mark>a<mark class="inline-remove">ns </mark>l<mark class="inline-remove">’angle inféri</mark>eur<mark class="inline-remove"> droit de l’écran</mark> de l’iPhone <mark class="inline-remove">p</mark>e<mark class="inline-remove">nd</mark>ant <mark class="inline-remove">la </mark>lecture <mark class="inline-remove">d’</mark>une <mark class="inline-remove">v</mark>i<mark class="inline-remove">dé</mark>o.]</code></div>
+<div class="diff-line current added"><span class="line-number">25</span><code class="line-text">[Image: <mark class="inline-add">L’iPh</mark>on<mark class="inline-add">e affichant le menu de sélection d’appareil</mark> AirPlay<mark class="inline-add">.</mark> <mark class="inline-add">«</mark> <mark class="inline-add">H</mark>a<mark class="inline-add">ut-par</mark>leur de l’iPhone <mark class="inline-add">» </mark>e<mark class="inline-add">st </mark>a<mark class="inline-add">ctuelleme</mark>nt <mark class="inline-add">sé</mark>lect<mark class="inline-add">ionné, et « Télévise</mark>u<mark class="inline-add">r Chamb</mark>re <mark class="inline-add">» et « Télévise</mark>u<mark class="inline-add">r Salo</mark>n<mark class="inline-add"> » sont également répertoriés comm</mark>e <mark class="inline-add">opt</mark>io<mark class="inline-add">ns</mark>.]</code></div>
+<div class="diff-line previous removed"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">27</span><code class="line-text">- Sélectionnez votre TV ou votre Mac dans la liste.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">29</span><code class="line-text">[Image: Les appareils disponibles peuvent être sélectionnés sous Haut-parleurs et téléviseurs.]</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">31</span><code class="line-text">Pour arrêter la diffusion, touchez le bouton AirPlay dans l’app que vous utilisez, puis touchez votre iPhone ou iPad dans la liste.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">27</span><code class="line-text">Pour arrêter la diffusion, touchez le bouton AirPlay dans l’app que vous utilisez, puis touchez votre iPhone ou iPad dans la liste.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">39</span><code class="line-text">Pour ajuster vos réglages AirPlay et Continuité :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">35</span><code class="line-text">Pour ajuster vos réglages AirPlay et Continuité :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">41</span><code class="line-text">- Accédez à Réglages sur votre iPhone ou iPad doté de la dernière version d’iOS.</code></div>
+<div class="diff-line current added"><span class="line-number">37</span><code class="line-text">- Accédez à Réglages sur votre iPhone ou iPad doté de la dernière version d’iOS<mark class="inline-add"> ou d’iPadOS</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">43</span><code class="line-text">- Touchez Général.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">39</span><code class="line-text">- Touchez Général.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">45</span><code class="line-text">- Touchez AirPlay et Continuité, puis AirPlay automatique.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">41</span><code class="line-text">- Touchez AirPlay et Continuité, puis AirPlay automatique.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">47</span><code class="line-text">[Image: <mark class="inline-remove">Captur</mark>e <mark class="inline-remove">d’écra</mark>n<mark class="inline-remove"> de</mark>s r<mark class="inline-remove">ég</mark>l<mark class="inline-remove">ages</mark> AirPlay e<mark class="inline-remove">t</mark> Continuit<mark class="inline-remove">é d’un iPhone, montrant l’option « Automatique »</mark> s<mark class="inline-remove">él</mark>e<mark class="inline-remove">ctio</mark>n<mark class="inline-remove">née pour le réglage AirPlay automatique</mark>.]</code></div>
+<div class="diff-line current added"><span class="line-number">43</span><code class="line-text">[Image: <mark class="inline-add">iPhon</mark>e <mark class="inline-add">setti</mark>n<mark class="inline-add">g</mark>s <mark class="inline-add">showing &quot;Automatic&quot; selected fo</mark>r<mark class="inline-add"> Automatica</mark>l<mark class="inline-add">ly</mark> AirPlay <mark class="inline-add">on th</mark>e<mark class="inline-add"> AirPlay &amp;</mark> Continuit<mark class="inline-add">y</mark> s<mark class="inline-add">cr</mark>e<mark class="inline-add">e</mark>n.]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">49</span><code class="line-text">- Choisissez un réglage.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">45</span><code class="line-text">- Choisissez un réglage.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">53</span><code class="line-text">- Demander : recevez des notifications sur des connexions AirPlay suggérées. Touchez la notification de connexion AirPlay suggérée pour établir la connexion. Vous pouvez aussi la rejeter ou l’ignorer et choisir manuellement un autre appareil pour AirPlay.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">49</span><code class="line-text">- Demander : recevez des notifications sur des connexions AirPlay suggérées. Touchez la notification de connexion AirPlay suggérée pour établir la connexion. Vous pouvez aussi la rejeter ou l’ignorer et choisir manuellement un autre appareil pour AirPlay.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">55</span><code class="line-text">- Automatique : recevez des notifications de connexions AirPlay suggérées et automatiques. <mark class="inline-remove">R</mark>e<mark class="inline-remove">jet</mark>ez ou ignorez la notification de connexion AirPlay automatique, puis touchez L<mark class="inline-remove">i</mark>re dans l’app <mark class="inline-remove">qu</mark>e <mark class="inline-remove">v</mark>ou<mark class="inline-remove">s</mark> utilise<mark class="inline-remove">z pour établi</mark>r la connexion.<mark class="inline-remove"> Sinon, touchez le bouton Annuler pour vous déconnecter rapidement et choisir manuellement un autre appareil pour AirPlay.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">51</span><code class="line-text">- Automatique : recevez des notifications de connexions AirPlay suggérées et automatiques. <mark class="inline-add">F</mark>e<mark class="inline-add">rm</mark>ez ou ignorez la notification de connexion AirPlay automatique, puis touchez L<mark class="inline-add">ectu</mark>re dans l’app <mark class="inline-add">activ</mark>e <mark class="inline-add">p</mark>ou<mark class="inline-add">r</mark> utiliser la connexion.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">52</span><code class="line-text">Ou touchez le bouton Annuler pour vous déconnecter rapidement et choisir manuellement un autre appareil pour AirPlay.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">53</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">57</span><code class="line-text">[Image: Aucun texte <mark class="inline-remove">d</mark>e r<mark class="inline-remove">emplaceme</mark>n<mark class="inline-remove">t</mark> pour l’image]</code></div>
+<div class="diff-line current added"><span class="line-number">54</span><code class="line-text">[Image: Aucun texte <mark class="inline-add">alt</mark>e<mark class="inline-add">rnatif</mark> <mark class="inline-add">fou</mark>rn<mark class="inline-add">i</mark> pour l’image]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">55</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">59</span><code class="line-text">Votre iPhone ou iPad et votre appareil compatible avec AirPlay doivent être connectés au même réseau Wi-Fi pour que vous puissiez établir les connexions AirPlay automatiques et suggérées. Pour obtenir des connexions AirPlay automatiques et suggérées <mark class="inline-remove">à</mark> votre Apple TV o<mark class="inline-remove">u</mark> HomePod, assurez-vous de vous connecter au même compte <mark class="inline-remove">iCloud sur votre </mark>Apple <mark class="inline-remove">TV ou HomePod </mark>que sur votre iPhone ou iPad.</code></div>
+<div class="diff-line current added"><span class="line-number">56</span><code class="line-text">Votre iPhone ou iPad et votre appareil compatible avec AirPlay doivent être connectés au même réseau Wi-Fi pour que vous puissiez établir les connexions AirPlay automatiques et suggérées. Pour obtenir des connexions AirPlay automatiques et suggérées <mark class="inline-add">vers</mark> votre Apple TV<mark class="inline-add">,</mark> <mark class="inline-add">v</mark>o<mark class="inline-add">tre</mark> HomePod<mark class="inline-add"> ou votre Apple HomeView</mark>, assurez-vous de vous connecter au même compte Apple que<mark class="inline-add"> celui utilisé</mark> sur votre iPhone ou iPad.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">57</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">61</span><code class="line-text">## Recopier l’écran de votre iPhone ou de votre iPad sur une TV ou un Mac</code></div>
+<div class="diff-line current unchanged"><span class="line-number">58</span><code class="line-text">## Recopier l’écran de votre iPhone ou de votre iPad sur une TV ou un Mac</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">59</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 7 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">67</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">71</span><code class="line-text">- Touchez le bouton Recopie de l’écran .</code></div>
+<div class="diff-line current unchanged"><span class="line-number">68</span><code class="line-text">- Touchez le bouton Recopie de l’écran .</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">69</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">73</span><code class="line-text">[Image: null]</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">75</span><code class="line-text">[Image: Bouton Recopie de l’écran mis en évidence au sein des modules du centre de contrôle.]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">70</span><code class="line-text">[Image: Bouton Recopie de l’écran mis en évidence au sein des modules du centre de contrôle.]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">76</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">71</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">77</span><code class="line-text">- Sélectionnez votre TV ou votre Mac dans la liste.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">72</span><code class="line-text">- Sélectionnez votre TV ou votre Mac dans la liste.</code></div>
+<div class="fold"><span>••• 4 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">77</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">83</span><code class="line-text">Pour arrêter la recopie d’écran de votre iPhone ou de votre iPad, ouvrez le centre de contrôle, touchez Recopie de l’écran, puis Ne plus recopier. Vous pouvez également appuyer sur le bouton Menu de votre Apple TV Remote.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">78</span><code class="line-text">Pour arrêter la recopie d’écran de votre iPhone ou de votre iPad, ouvrez le centre de contrôle, touchez Recopie de l’écran, puis Ne plus recopier. Vous pouvez également appuyer sur le bouton Menu de votre Apple TV Remote.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">79</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">85</span><code class="line-text">- Il est possible que certaines apps vidéo ne prennent pas en charge AirPlay. Si vous ne pouvez pas utiliser AirPlay avec une app vidéo, consultez l’App Store sur votre Apple TV pour voir si cette app est disponible.</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">87</span><code class="line-text">- [Identifiez les versions de macOS et les modèles de Mac compatibles avec AirPlay vers le Mac](https://support.apple.com/fr-fr/108046) et découvrez comment [configurer le Mac en tant que récepteur AirPlay](https://support.apple.com/guide/mac-help/stream-video-and-audio-with-airplay-mchld7e543a0/mac) .</code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line current empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">89</span><code class="line-text">## Besoin d’aide supplémentaire ?</code></div>
+<div class="diff-line current unchanged"><span class="line-number">80</span><code class="line-text">## Besoin d’aide supplémentaire ?</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">90</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">81</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">91</span><code class="line-text">Expliquez-nous ce qui se passe en détail, et nous vous proposerons les options à votre disposition.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">82</span><code class="line-text">Expliquez-nous ce qui se passe en détail, et nous vous proposerons les options à votre disposition.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">92</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">83</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">93</span><code class="line-text">[Obtenir des suggestions](https://getsupport.apple.com/?caller=ikb)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">84</span><code class="line-text">[Obtenir des suggestions](https://getsupport.apple.com/?caller=ikb)</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">85</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">86</span><code class="line-text">- Il est possible que certaines apps vidéo ne prennent pas en charge AirPlay. Si vous ne pouvez pas utiliser AirPlay avec une app vidéo, consultez l’App Store sur votre Apple TV pour voir si cette app est disponible.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">87</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">88</span><code class="line-text">- [Identifiez les versions de macOS et les modèles de Mac compatibles avec AirPlay vers le Mac](https://support.apple.com/fr-fr/108046) et découvrez comment [configurer le Mac en tant que récepteur AirPlay](https://support.apple.com/guide/mac-help/stream-video-and-audio-with-airplay-mchld7e543a0/mac) .</code></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
