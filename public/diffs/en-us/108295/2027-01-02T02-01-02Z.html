@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Avoid system overloads in Logic Pro for Mac — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Avoid system overloads in Logic Pro for Mac</h1></div>
+      <a class="source" href="https://support.apple.com/en-us/108295">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+43 ajouts</span>
+      <span class="badge removed">−27 suppressions</span>
+      <span class="badge">3 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">3</span><code class="line-text">Learn what to do if a system overload alert interrupts playback or recording in Logic Pro.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">3</span><code class="line-text">Learn what to do if a system overload alert interrupts playback or recording in Logic Pro.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">5</span><code class="line-text">If your Logic Pro project has a lot of audio tracks, software instruments, <mark class="inline-remove">or </mark>plug-ins, you might get a system overload alert that interrupts playback or recording. System overloads can occur when your Mac doesn&#x27;t have enough processing power to play back or record audio.<mark class="inline-remove"> Use the techniques in this article to avoid system overloads.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">5</span><code class="line-text">If your Logic Pro project has a lot of audio tracks, software instruments, plug-ins<mark class="inline-add">, or automation</mark>, you might get a system overload alert that interrupts playback or recording. System overloads can occur when your Mac doesn&#x27;t have enough processing power to play back or record audio.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">7</span><code class="line-text">## Configure your system</code></div>
+<div class="diff-line current unchanged"><span class="line-number">7</span><code class="line-text">## Configure your system</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">9</span><code class="line-text"><mark class="inline-remove">F</mark>ollow t<mark class="inline-remove">hese</mark> guidelines when configuring your system<mark class="inline-remove"> for use with Logic Pro:</mark></code></div>
+<div class="diff-line current added"><span class="line-number">9</span><code class="line-text"><mark class="inline-add">You can avoid system overloads by f</mark>ollow<mark class="inline-add">ing</mark> <mark class="inline-add">cer</mark>t<mark class="inline-add">ain</mark> guidelines when configuring your system<mark class="inline-add">.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">11</span><code class="line-text">- Quit other apps when using Logic Pro, except for the control or mixer software used by your audio interface.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">11</span><code class="line-text">- Quit other apps when using Logic Pro, except for the control or mixer software used by your audio interface.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">13</span><code class="line-text">- <mark class="inline-remove">Make sure your Mac has enough RAM, especially i</mark>f your projects <mark class="inline-remove">usually</mark> include many plug-ins or multiple instances of the Sampler.</code></div>
+<div class="diff-line current added"><span class="line-number">13</span><code class="line-text">- <mark class="inline-add">I</mark>f your projects <mark class="inline-add">often</mark> include many plug-ins or multiple instances of the Sampler<mark class="inline-add">, consider a Mac with more RAM</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">15</span><code class="line-text">- Save projects with high track counts to a <mark class="inline-remove">d</mark>e<mark class="inline-remove">dica</mark>te<mark class="inline-remove">d</mark> storage device such as an external USB-C solid-state drive (SSD) instead of saving projects to the Startup Disk of your Mac.</code></div>
+<div class="diff-line current added"><span class="line-number">15</span><code class="line-text">- Save projects with high track counts to a<mark class="inline-add">n</mark> e<mark class="inline-add">x</mark>te<mark class="inline-add">rnal</mark> storage device such as an external USB-C solid-state drive (SSD) instead of saving projects to the Startup Disk of your Mac.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">17</span><code class="line-text">- If your projects include multiple instances of the Sampler, use a dedicated storage device to store samples. Always use a dedicated d<mark class="inline-remove">r</mark>i<mark class="inline-remove">v</mark>e if you use the [Virtual Memory option](https://support.apple.com/guide/logicpro/sampler-memory-management-lgsidfa7eea2/mac) with the Sampler.</code></div>
+<div class="diff-line current added"><span class="line-number">17</span><code class="line-text">- If your projects include multiple instances of the Sampler, use a dedicated storage device to store samples. Always use a dedicated <mark class="inline-add">storage </mark>d<mark class="inline-add">ev</mark>i<mark class="inline-add">c</mark>e if you use the [Virtual Memory option](https://support.apple.com/guide/logicpro/sampler-memory-management-lgsidfa7eea2/mac) with the Sampler.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">19</span><code class="line-text">- Format<mark class="inline-remove"> hard disks, flash drives, or other</mark> storage devices used with Logic Pro <mark class="inline-remove">in the</mark> APFS or Mac OS Extended (Journaled)<mark class="inline-remove"> format</mark>. [Learn more about which file system is best for you](https://support.apple.com/guide/disk-utility/file-system-formats-available-in-disk-utility-dsku19ed921c/mac)</code></div>
+<div class="diff-line current added"><span class="line-number">19</span><code class="line-text">- Format storage devices used with Logic Pro <mark class="inline-add">as</mark> APFS or Mac OS Extended (Journaled). [Learn more about which file system is best for you](https://support.apple.com/guide/disk-utility/file-system-formats-available-in-disk-utility-dsku19ed921c/mac)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">21</span><code class="line-text">## Monitor system performance</code></div>
+<div class="diff-line current unchanged"><span class="line-number">21</span><code class="line-text">## Monitor system performance</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text"><mark class="inline-remove">Use the meters in t</mark>he Performance Meter<mark class="inline-remove"> to</mark> monitor system performance while working on a project.<mark class="inline-remove"> To view the Performance Meter:</mark></code></div>
+<div class="diff-line current added"><span class="line-number">23</span><code class="line-text"><mark class="inline-add">T</mark>he Performance Meter<mark class="inline-add">s</mark> monitor system performance while <mark class="inline-add">you&#x27;re </mark>working on a project.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">25</span><code class="line-text">- Choose Logic Pro &gt; Settings (or Preferences) &gt; Advanced Tools, then select Enable Complete Features. Choose any other additional options to streamline your workflow.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">25</span><code class="line-text">- Choose Logic Pro &gt; Settings (or Preferences) &gt; Advanced Tools, then select Enable Complete Features. Choose any other additional options to streamline your workflow.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">27</span><code class="line-text">- Click the Display Mode disclosure triangle on the right side of the display in the toolbar, then choose Custom. The CPU and <mark class="inline-remove">H</mark>D meters appear <mark class="inline-remove">o</mark>n<mark class="inline-remove"> the right side of</mark> the display.</code></div>
+<div class="diff-line current added"><span class="line-number">27</span><code class="line-text">- Click the Display Mode disclosure triangle on the right side of the display in the toolbar, then choose Custom. The CPU and D<mark class="inline-add">rive I/O</mark> meters appear <mark class="inline-add">i</mark>n the display.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">29</span><code class="line-text">- Double-click a CPU or <mark class="inline-remove">H</mark>D meter to open the Performance Meter window.</code></div>
+<div class="diff-line current added"><span class="line-number">29</span><code class="line-text">- Double-click a CPU or D<mark class="inline-add">rive I/O</mark> meter to open the Performance Meter window.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">31</span><code class="line-text">[Image: Logic Pro Performance Meter displaying Processing Threads and Drive I/O usage for monitoring system performance.]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">31</span><code class="line-text">[Image: Logic Pro Performance Meter displaying Processing Threads and Drive I/O usage for monitoring system performance.]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">33</span><code class="line-text">The Performance Meter window has two sets of meters:</code></div>
+<div class="diff-line current unchanged"><span class="line-number">33</span><code class="line-text">The Performance Meter window has two sets of meters:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">35</span><code class="line-text">Processing Threads<mark class="inline-remove">:</mark> <mark class="inline-remove">S</mark>hows the amount of CPU<mark class="inline-remove"> and RAM</mark> processing power Logic Pro is using on each processing thread in your Mac. On Intel-based Mac computers with processors that support Hyper-Threading, two meters are shown for each thread.</code></div>
+<div class="diff-line current added"><span class="line-number">35</span><code class="line-text"><mark class="inline-add">- </mark>Processing Threads <mark class="inline-add">s</mark>hows the amount of CPU processing power Logic Pro is using on each processing thread in your Mac. On Intel-based Mac computers with processors that support Hyper-Threading, two meters are shown for each thread.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">37</span><code class="line-text">Drive I/O<mark class="inline-remove">:</mark> <mark class="inline-remove">S</mark>hows the amount of disk bandwidth used by Logic Pro.</code></div>
+<div class="diff-line current added"><span class="line-number">37</span><code class="line-text"><mark class="inline-add">- </mark>Drive I/O <mark class="inline-add">s </mark>hows the amount of disk bandwidth used by Logic Pro.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">39</span><code class="line-text">Watch the meters as the project plays back, noting when the meters are full. When a meter is full, the CPU or the disk has reached the limit of its processing capability. System overload alerts can appear when any of these meters peak. <mark class="inline-remove">You can use t</mark>his information <mark class="inline-remove">t</mark>o make adjustments to your project or your system configuration.</code></div>
+<div class="diff-line current added"><span class="line-number">39</span><code class="line-text">Watch the meters as the project plays back, noting when the meters are full. When a meter is full, the CPU or the disk has reached the limit of its processing capability. System overload alerts can appear when any of these meters peak. <mark class="inline-add">T</mark>his information <mark class="inline-add">can help y</mark>o<mark class="inline-add">u</mark> make adjustments to your project or your system configuration<mark class="inline-add"> that minimize system overloads</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">41</span><code class="line-text">[Learn more about the Processing Threads setting in Logic Pro and how to change the number of processing threads Logic Pro uses](https://support.apple.com/en-us/101921)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">41</span><code class="line-text">[Learn more about the Processing Threads setting in Logic Pro and how to change the number of processing threads Logic Pro uses](https://support.apple.com/en-us/101921)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">43</span><code class="line-text">## Set audio device options</code></div>
+<div class="diff-line current unchanged"><span class="line-number">43</span><code class="line-text">## Set audio device options</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">45</span><code class="line-text">Choose Logic Pro <mark class="inline-remove">&gt;</mark> Settings<mark class="inline-remove"> (or Preferences) &gt; Audio, click Devices</mark>, then <mark class="inline-remove">adju</mark>s<mark class="inline-remove">t th</mark>e <mark class="inline-remove">f</mark>o<mark class="inline-remove">llowing settings:</mark></code></div>
+<div class="diff-line current added"><span class="line-number">45</span><code class="line-text"><mark class="inline-add">- </mark>Choose Logic Pro <mark class="inline-add">from the menu bar, choose</mark> Settings, then <mark class="inline-add">choo</mark>se <mark class="inline-add">Audi</mark>o<mark class="inline-add">.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">47</span><code class="line-text">- <mark class="inline-remove">I/O Buffer S</mark>i<mark class="inline-remove">ze: Increase the I/O buffer size to the next highest setting, then play your session ba</mark>ck<mark class="inline-remove">.</mark> <mark class="inline-remove">If you st</mark>i<mark class="inline-remove">ll experience interruptions, increase the buffer size until they no longer occur. A larger I/O buffer size redu</mark>ces<mark class="inline-remove"> the load on the CPU of your Mac</mark>.<mark class="inline-remove"> However, a larger I/O buffer size increases latency when recording. The optimal I/O buffer size also depends on the nature of the project. A small I/O buffer size might work well for a project with a few plug-ins and software instruments but might not work as well for a bigger, more DSP-intensive project.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">47</span><code class="line-text">- <mark class="inline-add">Cl</mark>ick <mark class="inline-add">Dev</mark>ices.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">49</span><code class="line-text"><mark class="inline-remove">To</mark> <mark class="inline-remove">avoi</mark>d<mark class="inline-remove"> latency and sy</mark>st<mark class="inline-remove">em overload alerts, decrease</mark> the <mark class="inline-remove">I/O bu</mark>f<mark class="inline-remove">fer size </mark>w<mark class="inline-remove">hen recording, then increase it when mixing. If you&#x27;re record</mark>ing <mark class="inline-remove">audio and not </mark>s<mark class="inline-remove">oftware instruments, you can monitor your audio directly from the source. Choose Logic Pro &gt; S</mark>ettings<mark class="inline-remove"> (or Preferences) &gt; Audio &gt; General, and deselect Software Monitoring. You can then set the I/O buffer size to 256 samples and leave it there for both recording and mixing.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">49</span><code class="line-text"><mark class="inline-add">-</mark> <mark class="inline-add">A</mark>d<mark class="inline-add">ju</mark>st the f<mark class="inline-add">ollo</mark>wing settings<mark class="inline-add">:</mark></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">51</span><code class="line-text">- I/O Buffer Size: Increase the I/O buffer size to the next highest setting, then play your session back. If you still experience interruptions, increase the buffer size until there are no interruptions. A larger I/O buffer size reduces the load on the CPU of your Mac. However, a larger I/O buffer size increases latency when recording. Depending on what you&#x27;re doing or the nature of your project, the optimal buffer setting can vary:</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">53</span><code class="line-text">- When recording, use a smaller buffer to reduce latency.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">55</span><code class="line-text">- When mixing, use a larger buffer to reduce CPU load.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">57</span><code class="line-text">- If you&#x27;re recording audio only and not software instruments, monitor your audio directly from the source to improve performance. Choose Logic Pro &gt; Settings &gt; Audio, click the General tab, then deselect Software Monitoring. Set the I/O buffer size to 256 samples for both mixing and recording.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">59</span><code class="line-text">- For projects with a few plug-ins and software instruments, use a smaller I/O buffer size.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">61</span><code class="line-text">- For projects with many tracks, plug-ins, and software instruments, use a larger buffer size.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">51</span><code class="line-text">- Process Buffer Range: Set this option to Large. As with the I/O buffers, higher settings increase latency.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">63</span><code class="line-text">- Process Buffer Range: Set this option to Large. As with the I/O buffers, higher settings increase latency.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">53</span><code class="line-text">- Multithreading: Multithreading affects how Logic distributes the DSP resources of your Mac. [Learn more about how to use the Multithreading setting to optimize performance](https://support.apple.com/en-us/101975)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">65</span><code class="line-text">- Multithreading: Multithreading affects how Logic distributes the DSP resources of your Mac. [Learn more about how to use the Multithreading setting to optimize performance](https://support.apple.com/en-us/101975)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">55</span><code class="line-text">- ReWire Behavior:<mark class="inline-remove"> If you aren&#x27;t using ReWire, then set this option to Off. If you are using ReWire, set this option to Playback Mode. This option is only available in Logic Pro on Intel-based Mac computers.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">67</span><code class="line-text">- ReWire Behavior:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">57</span><code class="line-text"><mark class="inline-remove">[</mark>I<mark class="inline-remove">m</mark>a<mark class="inline-remove">ge: Sc</mark>re<mark class="inline-remove">e</mark>n<mark class="inline-remove">sho</mark>t <mark class="inline-remove">of Logic Pro X a</mark>u<mark class="inline-remove">dio device </mark>s<mark class="inline-remove">ett</mark>ing<mark class="inline-remove">s, showing I/O Buffer Size, Process Buffer Range, Multithreading, and</mark> ReWire <mark class="inline-remove">B</mark>eh<mark class="inline-remove">av</mark>i<mark class="inline-remove">or</mark> option<mark class="inline-remove">s, used</mark> to <mark class="inline-remove">optimize per</mark>f<mark class="inline-remove">ormance and avoid system overloads</mark>.<mark class="inline-remove">]</mark></code></div>
+<div class="diff-line current added"><span class="line-number">69</span><code class="line-text"><mark class="inline-add">- </mark>I<mark class="inline-add">f you </mark>aren<mark class="inline-add">&#x27;</mark>t using ReWire<mark class="inline-add">,</mark> <mark class="inline-add">th</mark>e<mark class="inline-add">n set t</mark>hi<mark class="inline-add">s</mark> option to <mark class="inline-add">O</mark>f<mark class="inline-add">f</mark>.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">71</span><code class="line-text">- If you are using ReWire, set this option to Playback Mode. This option is only available in Logic Pro on Intel-based Mac computers.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">59</span><code class="line-text">## Set automation options</code></div>
+<div class="diff-line current unchanged"><span class="line-number">73</span><code class="line-text">## Set automation options</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">61</span><code class="line-text"><mark class="inline-remove">If</mark> <mark class="inline-remove">y</mark>o<mark class="inline-remove">ur</mark> <mark class="inline-remove">p</mark>ro<mark class="inline-remove">ject</mark> <mark class="inline-remove">doesn&#x27;t include aut</mark>om<mark class="inline-remove">ation, or</mark> the a<mark class="inline-remove">u</mark>t<mark class="inline-remove">oma</mark>ti<mark class="inline-remove">o</mark>n<mark class="inline-remove"> doe</mark>s<mark class="inline-remove">n&#x27;t need to be sample accurate</mark>,<mark class="inline-remove"> you can reduce</mark> the <mark class="inline-remove">CPU l</mark>o<mark class="inline-remove">ad by turning </mark>o<mark class="inline-remove">ff Sample Accurat</mark>e Au<mark class="inline-remove">tomat</mark>io<mark class="inline-remove">n</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">75</span><code class="line-text"><mark class="inline-add">-</mark> <mark class="inline-add">Ch</mark>o<mark class="inline-add">ose</mark> <mark class="inline-add">Logic P</mark>ro <mark class="inline-add">fr</mark>om the <mark class="inline-add">menu b</mark>a<mark class="inline-add">r, choose Se</mark>ttin<mark class="inline-add">g</mark>s, the<mark class="inline-add">n</mark> <mark class="inline-add">ch</mark>oo<mark class="inline-add">s</mark>e Au<mark class="inline-add">d</mark>io.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">76</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">63</span><code class="line-text">- C<mark class="inline-remove">hoose Log</mark>ic<mark class="inline-remove"> Pro &gt; Settings (or Preferences) &gt; Audio,</mark> the<mark class="inline-remove">n click</mark> General.</code></div>
+<div class="diff-line current added"><span class="line-number">77</span><code class="line-text">- C<mark class="inline-add">l</mark>ic<mark class="inline-add">k</mark> the General<mark class="inline-add"> tab</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">78</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">65</span><code class="line-text">- <mark class="inline-remove">From</mark> the Sample Accurate Automation pop-up menu, choose <mark class="inline-remove">Off.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">79</span><code class="line-text">- <mark class="inline-add">Click</mark> the Sample Accurate Automation pop-up menu, <mark class="inline-add">then </mark>choose <mark class="inline-add">an option:</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">80</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">67</span><code class="line-text">If your project does include automation, <mark class="inline-remove">ch</mark>o<mark class="inline-remove">ose</mark> th<mark class="inline-remove">e option that includes only the parameters you&#x27;r</mark>e automating.</code></div>
+<div class="diff-line current added"><span class="line-number">81</span><code class="line-text"><mark class="inline-add">- </mark>If your project does<mark class="inline-add">n&#x27;t</mark> include automation, o<mark class="inline-add">r</mark> the automati<mark class="inline-add">on doesn&#x27;t need to be sample accurate, choose Off. Turni</mark>ng<mark class="inline-add"> off Sample Accurate Automation can reduce sampler load</mark>.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">83</span><code class="line-text">- If your project includes automation, choose the option that includes only the parameters you&#x27;re automating.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">69</span><code class="line-text">## Choose the best sample rate for your project</code></div>
+<div class="diff-line current unchanged"><span class="line-number">85</span><code class="line-text">## Choose the best sample rate for your project</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">71</span><code class="line-text">Projects with higher sample rates create larger audio files, which can increase the load on the CPU and disk. Plug-ins also require more CPU power to process audio files at higher sample rates. <mark class="inline-remove">When choosing the sample rate for your project, balance the considerations of a</mark>udio quality, the anticipated format of the final product, and the performance of your Mac. If disk activity is causing system overload alerts, <mark class="inline-remove">try </mark>choos<mark class="inline-remove">ing</mark> lower sample rates for your projects.</code></div>
+<div class="diff-line current added"><span class="line-number">87</span><code class="line-text">Projects with higher sample rates create larger audio files, which can increase the load on the CPU and disk. Plug-ins also require more CPU power to process audio files at higher sample rates. <mark class="inline-add">A</mark>udio quality, the anticipated format of the final product, and the performance of your Mac<mark class="inline-add"> are important considerations</mark>. If disk activity is causing system overload alerts, choos<mark class="inline-add">e</mark> lower sample rates for your projects.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">72</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">73</span><code class="line-text">## Use send effects</code></div>
+<div class="diff-line current unchanged"><span class="line-number">89</span><code class="line-text">## Use send effects</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">74</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">90</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">76</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">92</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">77</span><code class="line-text">Avoid inserting effect plug-ins on individual tracks in a project. If you need to insert reverb plug-ins on individual tracks, try less CPU-intensive reverbs like the SilverVerb and PlatinumVerb.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">93</span><code class="line-text">Avoid inserting effect plug-ins on individual tracks in a project. If you need to insert reverb plug-ins on individual tracks, try less CPU-intensive reverbs like the SilverVerb and PlatinumVerb.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">78</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">79</span><code class="line-text">## Optimize software instruments</code></div>
+<div class="diff-line current added"><span class="line-number">95</span><code class="line-text">## Optimize<mark class="inline-add"> for</mark> software instruments</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">80</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">81</span><code class="line-text"><mark class="inline-remove">Use</mark> <mark class="inline-remove">these</mark> <mark class="inline-remove">gu</mark>idel<mark class="inline-remove">ine</mark>s when <mark class="inline-remove">work</mark>ing<mark class="inline-remove"> with</mark> software instruments<mark class="inline-remove">:</mark></code></div>
+<div class="diff-line current added"><span class="line-number">97</span><code class="line-text"><mark class="inline-add">You</mark> <mark class="inline-add">can</mark> <mark class="inline-add">avo</mark>id<mark class="inline-add"> syst</mark>e<mark class="inline-add">m over</mark>l<mark class="inline-add">oad</mark>s when <mark class="inline-add">us</mark>ing software instruments<mark class="inline-add"> using specific techniques and settings.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">82</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">83</span><code class="line-text">- Select an empty track when playing back your project. Selecting a software instrument track or the header of a track stack when playing your project back can put more strain on the CPU of your Mac.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">99</span><code class="line-text">- Select an empty track when playing back your project. Selecting a software instrument track or the header of a track stack when playing your project back can put more strain on the CPU of your Mac.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">84</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">100</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">85</span><code class="line-text">- To see if a selected software instrument track is causing the overload, open the Performance Meter, select the software instrument track, then begin playback. If the rightmost meter in the Processing Threads section is full, then selecting that software instrument track during playback can cause an overload.<mark class="inline-remove">*</mark></code></div>
+<div class="diff-line current added"><span class="line-number">101</span><code class="line-text">- To see if a selected software instrument track is causing the overload, open the Performance Meter, select the software instrument track, then begin playback. If the rightmost meter in the Processing Threads section is full, then selecting that software instrument track during playback can cause an overload.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">86</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">102</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">87</span><code class="line-text">- [Freeze tracks](https://support.apple.com/guide/logicpro/freeze-tracks-lgcpf1cbfd51/mac) , especially tracks with a lot of plug-ins. However, if system overload alerts coincide with peaks in the Drive I/O meter, avoid freezing Software Instrument tracks. Freezing software instrument tracks can increase the load on the disk, increasing the likelihood of encountering a system overload alert.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">103</span><code class="line-text">- [Freeze tracks](https://support.apple.com/guide/logicpro/freeze-tracks-lgcpf1cbfd51/mac) , especially tracks with a lot of plug-ins. However, if system overload alerts coincide with peaks in the Drive I/O meter, avoid freezing Software Instrument tracks. Freezing software instrument tracks can increase the load on the disk, increasing the likelihood of encountering a system overload alert.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">88</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">104</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 5 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">94</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">110</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">95</span><code class="line-text">- Choose Logic Pro &gt; Settings, then select Audio.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">111</span><code class="line-text">- Choose Logic Pro &gt; Settings, then select Audio.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">96</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">112</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">97</span><code class="line-text">- Click Sampler, then click <mark class="inline-remove">the </mark>Virtual Memory<mark class="inline-remove"> tab</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">113</span><code class="line-text">- Click Sampler, then click Virtual Memory.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">98</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">114</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">99</span><code class="line-text">- Adjust the following settings:</code></div>
+<div class="diff-line current unchanged"><span class="line-number">115</span><code class="line-text">- Adjust the following settings:</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">100</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">116</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">101</span><code class="line-text">- Active: If most of your system overload alerts coincide with peaks in the Processing Threads meters, select this option. If the alerts coincide with peaks in the Drive I/O meter, deselect it. When you turn on<mark class="inline-remove"> Sampler virtual memory</mark>, only the <mark class="inline-remove">ini</mark>t<mark class="inline-remove">i</mark>al attack<mark class="inline-remove">s of audio samples are</mark> load<mark class="inline-remove">ed</mark> into <mark class="inline-remove">th</mark>e <mark class="inline-remove">computer RAM; t</mark>he rest <mark class="inline-remove">of the sample is </mark>stream<mark class="inline-remove">ed in real-time</mark> from t<mark class="inline-remove">h</mark>e <mark class="inline-remove">h</mark>a<mark class="inline-remove">rd</mark> <mark class="inline-remove">dr</mark>i<mark class="inline-remove">ve</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">117</span><code class="line-text">- Active: If most of your system overload alerts coincide with peaks in the Processing Threads meters, select this option. If the alerts coincide with peaks in the Drive I/O meter, deselect it. When you turn <mark class="inline-add">this setting </mark>on, only the <mark class="inline-add">s</mark>ta<mark class="inline-add">rt of each samp</mark>l<mark class="inline-add">e (the</mark> attack<mark class="inline-add">)</mark> load<mark class="inline-add">s</mark> into <mark class="inline-add">m</mark>e<mark class="inline-add">mory.</mark> <mark class="inline-add">T</mark>he rest stream<mark class="inline-add">s</mark> from <mark class="inline-add">your s</mark>t<mark class="inline-add">orag</mark>e <mark class="inline-add">device </mark>a<mark class="inline-add">s</mark> i<mark class="inline-add">t plays</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">102</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">118</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">103</span><code class="line-text">- Buffer Range pop-up menu: This setting determines the size of the buffer used for processing audio samples. You can choose between Small, Medium, and Large buffer sizes.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">119</span><code class="line-text">- Buffer Range pop-up menu: This setting determines the size of the buffer used for processing audio samples. You can choose between Small, Medium, and Large buffer sizes.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">104</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">120</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 7 lignes inchangées masquées</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
