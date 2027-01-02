@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Activer ou désactiver l’accès de Siri aux données de votre app Santé - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Activer ou désactiver l’accès de Siri aux données de votre app Santé - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/118493">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+34 ajouts</span>
+      <span class="badge removed">−14 suppressions</span>
+      <span class="badge">3 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="diff-line previous unchanged"><span class="line-number">1</span><code class="line-text"># Activer ou désactiver l’accès de Siri aux données de votre app Santé</code></div>
+<div class="diff-line current unchanged"><span class="line-number">1</span><code class="line-text"># Activer ou désactiver l’accès de Siri aux données de votre app Santé</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">3</span><code class="line-text">S<mark class="inline-remove">i</mark> <mark class="inline-remove">votr</mark>e appareil et l<mark class="inline-remove">a</mark> langue c<mark class="inline-remove">onfi</mark>g<mark class="inline-remove">uré</mark>e<mark class="inline-remove"> sont compatibles</mark>, vous pouvez a<mark class="inline-remove">cc</mark>or<mark class="inline-remove">d</mark>er<mark class="inline-remove"> à</mark> Siri <mark class="inline-remove">l’accès en</mark> l<mark class="inline-remove">ectu</mark>re et <mark class="inline-remove">en</mark> écri<mark class="inline-remove">tu</mark>re<mark class="inline-remove"> à</mark> certaines données de l’app Santé, telles que la pression artérielle<mark class="inline-remove"> ou la température corporelle</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">3</span><code class="line-text">S<mark class="inline-add">ur</mark> <mark class="inline-add">l</mark>e<mark class="inline-add">s</mark> appareil<mark class="inline-add">s pris en charge</mark> et <mark class="inline-add">dans </mark>l<mark class="inline-add">es</mark> langue<mark class="inline-add">s prises en</mark> c<mark class="inline-add">har</mark>ge, vous pouvez a<mark class="inline-add">ut</mark>or<mark class="inline-add">is</mark>er Siri <mark class="inline-add">à</mark> l<mark class="inline-add">i</mark>re et <mark class="inline-add">à</mark> écrire certaines données de l’app Santé, telles que l<mark class="inline-add">e sommeil ou l</mark>a pression artérielle.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">5</span><code class="line-text">## Disponibilité des demandes adressées à Siri concernant les données de l’app Santé</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">7</span><code class="line-text">Pour accéder aux données de l’app Santé et les alimenter avec Siri :</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">9</span><code class="line-text">- Un iPhone avec iOS 17.2 ou version ultérieure, des modèles d’iPad pris en charge 1 avec iPadOS 17.2 ou version ultérieure, ou une Apple Watch Series 9 ou Apple Watch Ultra 2 avec watchOS 10.2 ou version ultérieure</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">11</span><code class="line-text">- la langue de Siri doit être définie sur l’anglais (États-Unis) ou le mandarin (Chine continentale). Pour vérifier la langue de Siri : accédez à Réglages et touchez Siri et recherche. Puis touchez Langue.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">13</span><code class="line-text">Pour accéder aux données de l’app Santé et en enregistrer avec Siri AI 2 , vous devez disposer des éléments suivants :</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">15</span><code class="line-text">- Un iPhone ou iPad compatible avec Apple Intelligence dont la langue de l’appareil et la langue de Siri sont définies sur une langue prise en charge, avec iOS 27.3 ou version ultérieure ou iPadOS 27.3 ou version ultérieure</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">17</span><code class="line-text">- Siri AI activé sur votre iPhone ou iPad. [En savoir plus sur la façon d’obtenir Siri AI](https://support.apple.com/fr-fr/127893) .</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">19</span><code class="line-text">- Disponible sur iPad Pro 12,9 pouces (3e génération et modèles ultérieurs), iPad Pro 11 pouces (1re génération et modèles ultérieurs), iPad Air (3e génération et modèles ultérieurs), iPad mini (5e génération et modèles ultérieurs) et iPad (8e génération et modèles ultérieurs).</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">21</span><code class="line-text">- En Chine continentale, Siri AI et les nouvelles [fonctionnalités Apple Intelligence](https://support.apple.com/fr-fr/127035) ne sont pas disponibles.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">5</span><code class="line-text">## Activer ou désactiver l’accès de Siri aux données de l’app Santé</code></div>
+<div class="diff-line current unchanged"><span class="line-number">23</span><code class="line-text">## Activer ou désactiver l’accès de Siri aux données de l’app Santé</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">8</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">9</span><code class="line-text">- Ouvrez l’app Réglages.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">27</span><code class="line-text">- Ouvrez l’app Réglages.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">10</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">11</span><code class="line-text">- <mark class="inline-remove">Faites défiler l’écran vers le bas et t</mark>ouchez Apps<mark class="inline-remove">, puis Santé</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">29</span><code class="line-text">- <mark class="inline-add">T</mark>ouchez App<mark class="inline-add">lication</mark>s.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">12</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">13</span><code class="line-text">- <mark class="inline-remove">T</mark>ouchez S<mark class="inline-remove">iri ou Apple I</mark>nt<mark class="inline-remove">elligence et Siri</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">31</span><code class="line-text">- <mark class="inline-add">Faites défiler vers le bas, puis t</mark>ouchez S<mark class="inline-add">a</mark>nt<mark class="inline-add">é</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">14</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">15</span><code class="line-text"><mark class="inline-remove">[Image:</mark> <mark class="inline-remove">L’écran des réglages de l’app Santé s</mark>u<mark class="inline-remove">r un iPhone, avec des options relatives aux renseignements médicaux, à la fi</mark>che <mark class="inline-remove">médicale et à l’a</mark>ccès aux données et appareils.<mark class="inline-remove">]</mark></code></div>
+<div class="diff-line current added"><span class="line-number">33</span><code class="line-text"><mark class="inline-add">-</mark> <mark class="inline-add">To</mark>uche<mark class="inline-add">z</mark> <mark class="inline-add">A</mark>ccès aux données et appareils.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">16</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">17</span><code class="line-text">- <mark class="inline-remove">Ac</mark>tive<mark class="inline-remove">z</mark> ou <mark class="inline-remove">désactivez l’option </mark>App<mark class="inline-remove">r</mark>en<mark class="inline-remove">dr</mark>e <mark class="inline-remove">de c</mark>et<mark class="inline-remove">te</mark> <mark class="inline-remove">app.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">35</span><code class="line-text">- <mark class="inline-add">Fai</mark>t<mark class="inline-add">es déf</mark>i<mark class="inline-add">ler </mark>ve<mark class="inline-add">rs le bas jusqu’à Siri</mark> ou App<mark class="inline-add">le Intellig</mark>en<mark class="inline-add">c</mark>e et <mark class="inline-add">Siri</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">18</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">19</span><code class="line-text"><mark class="inline-remove">Si</mark> <mark class="inline-remove">v</mark>ou<mark class="inline-remove">s</mark> désactive<mark class="inline-remove">z</mark> <mark class="inline-remove">l’a</mark>cc<mark class="inline-remove">ès </mark>de<mark class="inline-remove"> Si</mark>r<mark class="inline-remove">i</mark> aux données <mark class="inline-remove">de votre app Santé et que vous faites une demande qui obligerait Siri à accéder à ces données, Siri vous invite à activer à nouveau son accès aux données de l’app </mark>Santé.</code></div>
+<div class="diff-line current added"><span class="line-number">37</span><code class="line-text"><mark class="inline-add">-</mark> <mark class="inline-add">T</mark>ou<mark class="inline-add">chez pour activer ou</mark> désactive<mark class="inline-add">r</mark> <mark class="inline-add">A</mark>cc<mark class="inline-add">é</mark>der aux données Santé.</code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous empty"><span class="line-number"></span><code class="line-text"></code></div>
+<div class="diff-line current added"><span class="line-number">39</span><code class="line-text">Si vous ajoutez séparément une app à la liste Apps exclues de Siri et que vous ne souhaitez pas que Siri accède aux données de l’app Santé à partir de cette app, vous devrez tout de même suivre les étapes ci-dessus pour désactiver Accéder aux données Santé dans Réglages.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">20</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">21</span><code class="line-text">## À propos de l’accès de Siri aux données de l’app Santé et de la confidentialité</code></div>
+<div class="diff-line current unchanged"><span class="line-number">41</span><code class="line-text">## À propos de l’accès de Siri aux données de l’app Santé et de la confidentialité</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">22</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">23</span><code class="line-text">Siri et l’app Santé sont conçus pour protéger votre vie privée. Vous fournissez des informations sur vous dans l’app Santé et c’est vous qui choisissez comment les utiliser et avec qui les partager. Vous pouvez décider des informations qui apparaissent dans l’app Santé ainsi que des personnes qui peuvent y accéder.</code></div>
+<div class="diff-line current added"><span class="line-number">43</span><code class="line-text">Siri et l’app Santé sont conçus pour protéger votre vie privée. Vous fournissez des informations sur vous dans l’app Santé et c’est vous qui choisissez comment les utiliser et avec qui les partager. Vous pouvez décider des informations qui apparaissent dans l’app Santé ainsi que des personnes qui peuvent y accéder.<mark class="inline-add"> Vérifiez les informations que Siri ajoute ou modifie dans l’app Santé pour confirmer qu’elles sont exactes.</mark></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">24</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">25</span><code class="line-text">- Les données de l’app Santé sont chiffrées sur votre appareil avec un code d’accès.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">45</span><code class="line-text">- Les données de l’app Santé sont chiffrées sur votre appareil avec un code d’accès.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">26</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">27</span><code class="line-text">- Si Siri reconnaît votre demande comme une demande de lecture ou d’écriture de données de l’app Santé, <mark class="inline-remove">vo</mark>s données de <mark class="inline-remove">l’</mark>app Santé ne sont n<mark class="inline-remove">i </mark>s<mark class="inline-remove">tock</mark>ées ni rendues accessibles à Apple.</code></div>
+<div class="diff-line current added"><span class="line-number">47</span><code class="line-text">- Si Siri reconnaît votre demande comme<mark class="inline-add"> étant</mark> une demande de lecture ou d’écriture de données de l’app Santé, <mark class="inline-add">le</mark>s données de <mark class="inline-add">votre </mark>app Santé ne sont <mark class="inline-add">pas co</mark>ns<mark class="inline-add">erv</mark>ées ni rendues accessibles à Apple.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">29</span><code class="line-text">- Si Siri ne reconnaît pas votre demande comme étant une demande de lecture ou d’écriture de données de l’app Santé, Siri traite la demande avec le comportement par défaut et toute information de santé que vous incluez dans la demande est envoyée aux serveurs Apple.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">49</span><code class="line-text">- Si Siri ne reconnaît pas votre demande comme étant une demande de lecture ou d’écriture de données de l’app Santé, Siri traite la demande avec le comportement par défaut et toute information de santé que vous incluez dans la demande est envoyée aux serveurs Apple.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">54</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">35</span><code class="line-text">[Découvrez comment certaines données que vous pouvez choisir de partager avec Apple sont collectées et utilisées.](https://www.apple.com/legal/privacy/data/fr/improve-health-activity/)</code></div>
+<div class="diff-line current unchanged"><span class="line-number">55</span><code class="line-text">[Découvrez comment certaines données que vous pouvez choisir de partager avec Apple sont collectées et utilisées.](https://www.apple.com/legal/privacy/data/fr/improve-health-activity/)</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">36</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">56</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">37</span><code class="line-text">## <mark class="inline-remove">Dis</mark>po<mark class="inline-remove">nibilité de</mark>s de<mark class="inline-remove">mandes adressées à</mark> Siri <mark class="inline-remove">conc</mark>e<mark class="inline-remove">rnan</mark>t <mark class="inline-remove">l</mark>es données de l’app Santé</code></div>
+<div class="diff-line current added"><span class="line-number">57</span><code class="line-text">## <mark class="inline-add">À pro</mark>pos de Siri et <mark class="inline-add">d</mark>es données de l’app Santé</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">58</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">39</span><code class="line-text"><mark class="inline-remove">P</mark>our a<mark class="inline-remove">ccé</mark>der au<mark class="inline-remove">x</mark> données de l’app Santé et les a<mark class="inline-remove">l</mark>i<mark class="inline-remove">m</mark>ente<mark class="inline-remove">r</mark> avec Siri :</code></div>
+<div class="diff-line current added"><span class="line-number">59</span><code class="line-text"><mark class="inline-add">Siri peut utiliser les informations sur la santé que vous choisissez de partager p</mark>our a<mark class="inline-add">i</mark>der <mark class="inline-add">à répondre à vos dem</mark>a<mark class="inline-add">ndes. Cela incl</mark>u<mark class="inline-add">t les</mark> données de l’app Santé <mark class="inline-add">auxquelles vous autorisez Siri à accéder </mark>et les <mark class="inline-add">inform</mark>a<mark class="inline-add">t</mark>i<mark class="inline-add">ons que vous partagez dans vos conversations réc</mark>ente<mark class="inline-add">s</mark> avec Siri<mark class="inline-add">. Lorsque vous posez une question liée à la santé</mark> :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">41</span><code class="line-text">- vo<mark class="inline-remove">us devez disposez d’un iPhon</mark>e <mark class="inline-remove">do</mark>té <mark class="inline-remove">d’iOS 17.2 ou v</mark>ers<mark class="inline-remove">i</mark>on<mark class="inline-remove"> u</mark>l<mark class="inline-remove">térieure, d’un modè</mark>le<mark class="inline-remove"> d’iPad compatible* doté d’iPadOS 17</mark>.<mark class="inline-remove">2 ou version ultérieure, d’une Apple Watch Series 9 ou d’une Apple Watch Ultra 2 doté de watchOS 10.2 ou version ultérieure ;</mark></code></div>
+<div class="diff-line current added"><span class="line-number">61</span><code class="line-text">-<mark class="inline-add"> Siri peut fournir des informations générales sur la santé plutôt que des informations adaptées à</mark> vo<mark class="inline-add">tr</mark>e <mark class="inline-add">san</mark>té <mark class="inline-add">p</mark>erson<mark class="inline-add">ne</mark>lle.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">43</span><code class="line-text">-<mark class="inline-remove"> la langue de</mark> Siri doit être <mark class="inline-remove">déf</mark>in<mark class="inline-remove">i</mark>e<mark class="inline-remove"> </mark>s<mark class="inline-remove">ur l’anglais (États-Unis)</mark> ou <mark class="inline-remove">le mandarin (Ch</mark>ine<mark class="inline-remove"> continentale). Pour vérifier la langue de Siri : </mark>ac<mark class="inline-remove">cédez à Réglag</mark>es<mark class="inline-remove"> et touchez Siri et recherche</mark>.<mark class="inline-remove"> Puis touchez Langue.</mark></code></div>
+<div class="diff-line current added"><span class="line-number">63</span><code class="line-text">- Siri <mark class="inline-add">peut ne pas connaître votre historique mé</mark>d<mark class="inline-add">ical c</mark>o<mark class="inline-add">mplet, y compr</mark>i<mark class="inline-add">s vos problèmes médicaux, vos traitements ou d’autres informations qui ne figurent pas dans votre app Santé ou que vous n’avez pas partagées récemment avec Siri, et les informations qu’il utilise peuven</mark>t être in<mark class="inline-add">complèt</mark>es ou ine<mark class="inline-add">x</mark>ac<mark class="inline-add">t</mark>es.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">45</span><code class="line-text">- L<mark class="inline-remove">a</mark> <mark class="inline-remove">l</mark>ect<mark class="inline-remove">u</mark>r<mark class="inline-remove">e</mark> des <mark class="inline-remove">donné</mark>e<mark class="inline-remove">s d</mark>e<mark class="inline-remove"> l’app Santé n’est pas disponible avec Siri AI po</mark>ur<mark class="inline-remove"> le moment</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">65</span><code class="line-text">- L<mark class="inline-add">es</mark> <mark class="inline-add">répons</mark>e<mark class="inline-add">s peuvent </mark>c<mark class="inline-add">on</mark>t<mark class="inline-add">eni</mark>r des e<mark class="inline-add">rr</mark>eur<mark class="inline-add">s</mark>.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">47</span><code class="line-text"><mark class="inline-remove">*</mark> <mark class="inline-remove">D</mark>isponi<mark class="inline-remove">b</mark>le sur <mark class="inline-remove">iPad</mark> <mark class="inline-remove">P</mark>ro <mark class="inline-remove">12,9</mark> pou<mark class="inline-remove">ces</mark> <mark class="inline-remove">(3</mark>e <mark class="inline-remove">g</mark>é<mark class="inline-remove">nérat</mark>ion e<mark class="inline-remove">t</mark> m<mark class="inline-remove">o</mark>d<mark class="inline-remove">è</mark>le<mark class="inline-remove">s ultérieurs)</mark>, <mark class="inline-remove">iP</mark>a<mark class="inline-remove">d</mark> <mark class="inline-remove">P</mark>ro <mark class="inline-remove">11 po</mark>uce<mark class="inline-remove">s</mark> <mark class="inline-remove">(1re génér</mark>a<mark class="inline-remove">tion et modè</mark>l<mark class="inline-remove">es ultérieurs), iPad Air (3e génération et modèles ultérieurs), iPad mini (5e génération et modèles ultérieurs) et iPad (8e génération et modèles ultérieurs)</mark>.</code></div>
+<div class="diff-line current added"><span class="line-number">67</span><code class="line-text"><mark class="inline-add">-</mark> <mark class="inline-add">Siri ne pose pas de diagnostic, ne traite pas et ne remplace pas l’av</mark>is<mark class="inline-add"> d’un </mark>p<mark class="inline-add">rofessi</mark>on<mark class="inline-add">nel ou d’une profess</mark>i<mark class="inline-add">onnel</mark>le <mark class="inline-add">de santé. Con</mark>su<mark class="inline-add">ltez toujou</mark>r<mark class="inline-add">s</mark> <mark class="inline-add">un</mark> <mark class="inline-add">p</mark>ro<mark class="inline-add">fessionnel</mark> <mark class="inline-add">de santé qualifié ou une professionnelle de santé qualifiée</mark> pou<mark class="inline-add">r</mark> <mark class="inline-add">tout</mark>e <mark class="inline-add">d</mark>é<mark class="inline-add">cis</mark>ion <mark class="inline-add">médical</mark>e<mark class="inline-add">. En cas d’urgence</mark> m<mark class="inline-add">é</mark>d<mark class="inline-add">ica</mark>le, <mark class="inline-add">cont</mark>a<mark class="inline-add">ctez</mark> <mark class="inline-add">votre numé</mark>ro <mark class="inline-add">d’</mark>u<mark class="inline-add">rgen</mark>ce <mark class="inline-add">loc</mark>al.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">68</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">49</span><code class="line-text">## Besoin d’aide supplémentaire ?</code></div>
+<div class="diff-line current unchanged"><span class="line-number">69</span><code class="line-text">## Besoin d’aide supplémentaire ?</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">70</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

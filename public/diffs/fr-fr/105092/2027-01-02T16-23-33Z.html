@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Régler le volume et le débit vocal de Siri - Assistance Apple (FR) — Apple Support Watch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --background: #f5f5f7; --panel: #fff; --text: #1d1d1f; --muted: #6e6e73;
+      --border: #d2d2d7; --gutter: #f0f0f2; --header: rgba(255,255,255,.94);
+      --removed: #fff1f0; --removed-strong: #ffc8c3; --removed-text: #8a1c13;
+      --added: #edfaef; --added-strong: #b9ebc1; --added-text: #176329;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); }
+    main { width: min(1800px, 100%); margin: 0 auto; padding: 32px; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 1100px; font-size: clamp(26px, 3vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+    .source { flex: 0 0 auto; border: 1px solid var(--border); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: #06c; font-weight: 600; text-decoration: none; }
+    .source:hover { text-decoration: underline; }
+    .summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .badge.added { border-color: var(--added-strong); color: var(--added-text); }
+    .badge.removed { border-color: var(--removed-strong); color: var(--removed-text); }
+    .diff-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    .diff-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 860px; }
+    .pane-header { position: sticky; top: 0; z-index: 2; padding: 11px 16px; background: var(--header); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); font-size: 13px; font-weight: 700; }
+    .pane-header.previous { border-right: 1px solid var(--border); }
+    .diff-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); min-width: 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+    .diff-line.previous { border-right: 1px solid var(--border); }
+    .diff-line.removed { background: var(--removed); }
+    .diff-line.added { background: var(--added); }
+    .diff-line.empty { background: color-mix(in srgb, var(--gutter) 55%, transparent); }
+    .line-number { min-height: 100%; padding: 7px 10px 7px 6px; background: color-mix(in srgb, var(--gutter) 82%, transparent); color: var(--muted); text-align: right; user-select: none; font: 12px/1.55 ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .line-text { min-width: 0; margin: 0; padding: 7px 12px; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    mark { color: inherit; border-radius: 3px; padding: 1px 0; }
+    .inline-remove { background: var(--removed-strong); text-decoration: line-through; text-decoration-thickness: 1px; }
+    .inline-add { background: var(--added-strong); }
+    .fold { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 7px 16px; background: var(--gutter); color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; text-align: center; }
+    .fold::before, .fold::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+    .no-change { grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root { --background: #151518; --panel: #1f1f23; --text: #f5f5f7; --muted: #a1a1a6; --border: #3a3a40; --gutter: #29292e; --header: rgba(31,31,35,.94); --removed: #3b2020; --removed-strong: #743630; --removed-text: #ffb4ad; --added: #183321; --added-strong: #285f37; --added-text: #9ee8ac; }
+      .source { color: #2997ff; }
+    }
+    @media (max-width: 700px) { main { padding: 18px 12px; } .page-header { display: block; } .source { display: inline-block; margin-top: 14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Apple Support Watch · Comparaison</p><h1>Régler le volume et le débit vocal de Siri - Assistance Apple (FR)</h1></div>
+      <a class="source" href="https://support.apple.com/fr-fr/105092">Voir l’article actuel ↗</a>
+    </header>
+    <div class="summary">
+      <span class="badge added">+7 ajouts</span>
+      <span class="badge removed">−7 suppressions</span>
+      <span class="badge">5 blocs modifiés</span>
+      <span class="badge">Le texte inchangé est replié</span>
+    </div>
+    <div class="diff-scroll">
+      <section class="diff-grid" aria-label="Comparaison des versions">
+        <div class="pane-header previous">Version précédente</div>
+        <div class="pane-header current">Version actuelle</div>
+        <div class="diff-line previous unchanged"><span class="line-number">1</span><code class="line-text"># Régler le volume et le débit vocal de Siri</code></div>
+<div class="diff-line current unchanged"><span class="line-number">1</span><code class="line-text"># Régler le volume et le débit vocal de Siri</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">2</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">3</span><code class="line-text">Découvrez comment <mark class="inline-remove">régl</mark>er le volume ou le débit de Siri sur votre iPhone, iPad, Apple Watch, Mac, HomePod et dans CarPlay. <mark class="inline-remove">V</mark>ous pouvez également ajuster le <mark class="inline-remove">délai d’at</mark>te<mark class="inline-remove">nte</mark> <mark class="inline-remove">d</mark>e Siri <mark class="inline-remove">avant que </mark>vous a<mark class="inline-remove">y</mark>e<mark class="inline-remove">z</mark> fini de parler.</code></div>
+<div class="diff-line current added"><span class="line-number">3</span><code class="line-text">Découvrez comment <mark class="inline-add">modifi</mark>er le volume ou le débit<mark class="inline-add"> vocal</mark> de Siri sur votre iPhone, iPad, Apple Watch, Mac, HomePod<mark class="inline-add">, Apple HomeView</mark> et dans CarPlay. <mark class="inline-add">Sur certains appareils, v</mark>ous pouvez également ajuster le te<mark class="inline-add">mps</mark> <mark class="inline-add">qu</mark>e Siri vous <mark class="inline-add">l</mark>a<mark class="inline-add">iss</mark>e<mark class="inline-add"> pour</mark> fini<mark class="inline-add">r</mark> de parler.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">4</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">5</span><code class="line-text">## Régler le volume de Siri</code></div>
+<div class="diff-line current unchanged"><span class="line-number">5</span><code class="line-text">## Régler le volume de Siri</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">6</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 21 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">28</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">29</span><code class="line-text">[Image: Curseur Son dans le Centre de contrôle sous macOS.]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">29</span><code class="line-text">[Image: Curseur Son dans le Centre de contrôle sous macOS.]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">30</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">31</span><code class="line-text">### <mark class="inline-remove">Régl</mark>er le volume de Siri sur votre HomePod</code></div>
+<div class="diff-line current added"><span class="line-number">31</span><code class="line-text">### <mark class="inline-add">Modifi</mark>er le volume de Siri sur votre <mark class="inline-add">Apple HomeView ou </mark>HomePod</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">32</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">33</span><code class="line-text">Vous pouvez demander à Siri de parler plus fort, plus doucement ou à un niveau spécifique. Prononcez « Dis Siri » et ajoutez quelque chose comme :</code></div>
+<div class="diff-line current unchanged"><span class="line-number">33</span><code class="line-text">Vous pouvez demander à Siri de parler plus fort, plus doucement ou à un niveau spécifique. Prononcez « Dis Siri » et ajoutez quelque chose comme :</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">34</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 3 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">38</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">39</span><code class="line-text">- « Règle ton volume sur 60 %. »</code></div>
+<div class="diff-line current unchanged"><span class="line-number">39</span><code class="line-text">- « Règle ton volume sur 60 %. »</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">40</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">41</span><code class="line-text">Le HomePod <mark class="inline-remove">règl</mark>e automatiquement le volume de réponse de Siri en fonction du niveau de bruit dans la pièce, de votre distance par rapport <mark class="inline-remove">a</mark>u<mark class="inline-remove"> HomePod</mark> et du <mark class="inline-remove">ni</mark>ve<mark class="inline-remove">au</mark> de votre voix. Vous pouvez activer ou désactiver le volume automatique en disant « Dis Siri, active le volume automatique Siri » ou « Dis Siri, désactive le volume automatique Siri ».</code></div>
+<div class="diff-line current added"><span class="line-number">41</span><code class="line-text">L<mark class="inline-add">’Apple HomeView et l</mark>e HomePod <mark class="inline-add">ajust</mark>e<mark class="inline-add">nt</mark> automatiquement le volume de réponse de Siri en fonction du niveau de bruit dans la pièce, de votre distance par rapport <mark class="inline-add">à e</mark>u<mark class="inline-add">x</mark> et du v<mark class="inline-add">olum</mark>e de votre voix<mark class="inline-add"> lorsque vous parlez à Siri</mark>. Vous pouvez activer ou désactiver le volume automatique en disant « Dis Siri, active le volume automatique <mark class="inline-add">de </mark>Siri » ou « Dis Siri, désactive le volume automatique <mark class="inline-add">de </mark>Siri ».</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">42</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">43</span><code class="line-text">### Régler le volume de Siri dans CarPlay</code></div>
+<div class="diff-line current unchanged"><span class="line-number">43</span><code class="line-text">### Régler le volume de Siri dans CarPlay</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">44</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 1 ligne inchangée masquée</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">46</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">47</span><code class="line-text">## Régler le débit vocal de Siri</code></div>
+<div class="diff-line current unchanged"><span class="line-number">47</span><code class="line-text">## Régler le débit vocal de Siri</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">48</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">49</span><code class="line-text"><mark class="inline-remove">A</mark>ve<mark class="inline-remove">c</mark> iOS 17 <mark class="inline-remove">et </mark>iPadOS 17 ou version<mark class="inline-remove">s</mark> ultérieures, vous pouvez modifier l<mark class="inline-remove">a</mark> v<mark class="inline-remove">itesse</mark> <mark class="inline-remove">à laquell</mark>e Siri<mark class="inline-remove"> parle sur un iPhone ou un iPad</mark>. La modification s’appliquera également aux Apple Watch jumelées et à CarPlay. Avec iOS 27 et iPadOS 27, vous pouvez également ajuster le temps de pause de Siri.</code></div>
+<div class="diff-line current added"><span class="line-number">49</span><code class="line-text"><mark class="inline-add">Si </mark>v<mark class="inline-add">ous dispos</mark>e<mark class="inline-add">z</mark> <mark class="inline-add">d’</mark>iOS 17<mark class="inline-add">,</mark> <mark class="inline-add">d’</mark>iPadOS 17 ou <mark class="inline-add">d’une </mark>version ultérieure<mark class="inline-add">, ain</mark>s<mark class="inline-add">i que sur l’Apple HomeView</mark>, vous pouvez modifier l<mark class="inline-add">e débit</mark> v<mark class="inline-add">ocal</mark> <mark class="inline-add">d</mark>e Siri. La modification s’appliquera également aux Apple Watch jumelées et à CarPlay. Avec iOS 27 et iPadOS 27, vous pouvez également ajuster le temps de pause de Siri.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">50</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">51</span><code class="line-text">- Ouvrez Réglages.</code></div>
+<div class="diff-line current unchanged"><span class="line-number">51</span><code class="line-text">- Ouvrez Réglages.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">52</span><code class="line-text"></code></div>
+<div class="fold"><span>••• 7 lignes inchangées masquées</span></div>
+<div class="diff-line previous unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">60</span><code class="line-text"></code></div>
+<div class="diff-line previous unchanged"><span class="line-number">61</span><code class="line-text">[Image: Curseur Débit vocal montrant un débit de 120 %.]</code></div>
+<div class="diff-line current unchanged"><span class="line-number">61</span><code class="line-text">[Image: Curseur Débit vocal montrant un débit de 120 %.]</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">62</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">63</span><code class="line-text">- Le débit vocal de Siri sur l’Apple Watch se met automatiquement à jour pour correspondre à celui défini sur un iPhone ou un iPad jumelé. <mark class="inline-remove">Il</mark> ne pe<mark class="inline-remove">ut</mark> pas <mark class="inline-remove">êtr</mark>e modifi<mark class="inline-remove">é</mark> directement sur l’Apple Watch.</code></div>
+<div class="diff-line current added"><span class="line-number">63</span><code class="line-text">- Le débit vocal de Siri sur l’Apple Watch se met automatiquement à jour pour correspondre à celui défini sur un iPhone ou un iPad jumelé. <mark class="inline-add">Vous</mark> ne p<mark class="inline-add">ouv</mark>e<mark class="inline-add">z</mark> pas <mark class="inline-add">l</mark>e modifi<mark class="inline-add">er</mark> directement sur l’Apple Watch.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">64</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">65</span><code class="line-text">- Le débit vocal de Siri dans CarPlay se met automatiquement à jour pour correspondre à celui défini sur un iPhone jumelé. <mark class="inline-remove">Il</mark> ne pe<mark class="inline-remove">ut</mark> pas <mark class="inline-remove">êtr</mark>e modifi<mark class="inline-remove">é</mark> directement dans CarPlay.</code></div>
+<div class="diff-line current added"><span class="line-number">65</span><code class="line-text">- Le débit vocal de Siri dans CarPlay se met automatiquement à jour pour correspondre à celui défini sur un iPhone jumelé. <mark class="inline-add">Vous</mark> ne p<mark class="inline-add">ouv</mark>e<mark class="inline-add">z</mark> pas <mark class="inline-add">l</mark>e modifi<mark class="inline-add">er</mark> directement dans CarPlay.</code></div>
+<div class="diff-line previous unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line current unchanged"><span class="line-number">66</span><code class="line-text"></code></div>
+<div class="diff-line previous removed"><span class="line-number">67</span><code class="line-text">Avec Siri AI (bêta), vous pouvez activer Voix expressives pour personnaliser le débit vocal et l’expressivité de Siri. Ouvrez Réglages et touchez Siri. Touchez Voix, puis utilisez le curseur Rythme pour modifier le débit vocal ou le curseur Expressivité pour ajuster d’autres aspects de la voix de Siri. [Siri<mark class="inline-remove"> AI nécessite iOS 27</mark>](https://support.apple.com/fr-fr/127893) <mark class="inline-remove">et est</mark> disponible dans [certaines langues et régions](https://support.apple.com/fr-fr/148218) .</code></div>
+<div class="diff-line current added"><span class="line-number">67</span><code class="line-text">Avec Siri AI (bêta), vous pouvez activer Voix expressives pour personnaliser le débit vocal et l’expressivité de Siri. Ouvrez Réglages et touchez Siri. Touchez Voix, puis utilisez le curseur Rythme pour modifier le débit vocal ou le curseur Expressivité pour ajuster d’autres aspects de la voix de Siri. [<mark class="inline-add">En savoir plus sur l’IA de </mark>Siri](https://support.apple.com/fr-fr/127893) <mark class="inline-add">,</mark> disponible<mark class="inline-add"> en version bêta</mark> dans [certaines langues et régions](https://support.apple.com/fr-fr/148218) .</code></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
